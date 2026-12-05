@@ -17,7 +17,7 @@ from common import oltp
 from common.clock import parse_date
 from common.contracts import FeatureRow, LeakageError, StageError, StageResult
 from common.logging import get_logger
-from common.stores import Gold, open_labels, read_table, silver_format
+from common.stores import open_labels, read_table, shared_gold, silver_format
 from common.util import sha256_obj, write_json
 from s3_features import registry as reg_mod
 from s3_features.transforms import Inputs, compute_features
@@ -51,7 +51,7 @@ class Loader:
 
     def __init__(self, cfg: dict, as_of: date):
         self.cfg, self.as_of, self.iso = cfg, as_of, as_of.isoformat()
-        self.gold = Gold(cfg)
+        self.gold = shared_gold(cfg)
 
     def close(self) -> None:
         self.gold.close()

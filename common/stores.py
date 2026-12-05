@@ -139,9 +139,12 @@ class Gold:
 
     def __init__(self, cfg: dict, create: bool = False):
         self.engine = gold_engine(cfg)
+        self.shared = False
         d = storage_dir(cfg)
         d.mkdir(parents=True, exist_ok=True)
         self.path = d / ("gold.duckdb" if self.engine == "duckdb" else "gold.sqlite")
+        if create:
+            _close_shared_at(self.path)               # a rebuild must not leave a reader on the old file
         if create and self.path.exists():
             self.path.unlink()
         if self.engine == "duckdb":
@@ -164,9 +167,55 @@ class Gold:
         return pd.read_sql_query(sql, self.con, params=params)
 
     def close(self) -> None:
+        if self.shared:                                  # owned by the run; released by close_shared_gold()
+            return
+        self._close()
+
+    def _close(self) -> None:
         if self.engine == "sqlite":
             self.con.commit()
         self.con.close()
+
+
+# One read connection per Gold file, shared by the readers of a run (feature loader, event listener).
+# Opening DuckDB costs ~50 ms and a batch used to open it 19 times. The orchestrator releases it at the
+# end of every run (releases_shared_gold), and Gold(create=True) releases it before rebuilding the file.
+_SHARED_GOLD: dict[str, Gold] = {}
+
+
+def shared_gold(cfg: dict) -> Gold:
+    probe = storage_dir(cfg) / ("gold.duckdb" if gold_engine(cfg) == "duckdb" else "gold.sqlite")
+    key = str(probe.resolve())
+    g = _SHARED_GOLD.get(key)
+    if g is None:
+        g = Gold(cfg)
+        g.shared = True
+        _SHARED_GOLD[key] = g
+    return g
+
+
+def _close_shared_at(path: Path) -> None:
+    g = _SHARED_GOLD.pop(str(Path(path).resolve()), None)
+    if g is not None:
+        g._close()
+
+
+def close_shared_gold() -> None:
+    for key in list(_SHARED_GOLD):
+        _SHARED_GOLD.pop(key)._close()
+
+
+def releases_shared_gold(fn):
+    """Decorator for run entry points: the shared Gold connection never outlives the run."""
+    import functools
+
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        try:
+            return fn(*args, **kwargs)
+        finally:
+            close_shared_gold()
+    return wrapper
 
 
 # --- Labels store (outcomes) --------------------------------------------------------------
