@@ -1,0 +1,5 @@
+case_id,employee_key,track,plan_id,version,modules,planned_hours,first_start,last_checkpoint,provisional,deadline_risk,uncovered_gaps,approval
+CASE-1,EK-13ef44dd255c,ONBOARDING,PLAN-EK-13ef44dd255c,1,8,74.0,2027-01-04,2027-05-20,True,False,[],PENDING_HUMAN_REVIEW
+CASE-2,EK-b228414a3c8f,PROMOTION,PLAN-EK-b228414a3c8f,1,6,50.0,2027-01-04,2027-03-12,False,False,[],PENDING_HUMAN_REVIEW
+CASE-3,EK-5cc6de3bb47e,STACK_SHIFT,PLAN-EK-5cc6de3bb47e,1,4,42.0,2027-01-04,2027-02-26,False,False,[],PENDING_HUMAN_REVIEW
+CASE-4,,,,0,0,0.0,,,False,False,[],NO_PLAN_QUARANTINED

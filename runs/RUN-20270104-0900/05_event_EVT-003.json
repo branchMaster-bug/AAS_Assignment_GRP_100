@@ -1,0 +1,45 @@
+{
+  "approval": "PENDING_HUMAN_REVIEW",
+  "case_id": "CASE-3",
+  "changes": [
+    {
+      "module_id": "MOD-015",
+      "new_end": "2027-02-10",
+      "new_start": "2027-01-20",
+      "old_end": "2027-02-02",
+      "old_start": "2027-01-20",
+      "reason": "EVT-003: 1.5 h/week, 2027-01-18 to 2027-01-29"
+    },
+    {
+      "module_id": "MOD-003",
+      "new_end": "2027-02-23",
+      "new_start": "2027-02-11",
+      "old_end": "2027-02-15",
+      "old_start": "2027-02-03",
+      "reason": "EVT-003: 1.5 h/week, 2027-01-18 to 2027-01-29"
+    },
+    {
+      "module_id": "MOD-007",
+      "new_end": "2027-03-04",
+      "new_start": "2027-02-24",
+      "old_end": "2027-02-24",
+      "old_start": "2027-02-16",
+      "reason": "EVT-003: 1.5 h/week, 2027-01-18 to 2027-01-29"
+    }
+  ],
+  "deadline_risk": true,
+  "employee_key": "EK-5cc6de3bb47e",
+  "event_id": "EVT-003",
+  "from_version": 1,
+  "hours_per_week": 1.5,
+  "kind": "POC_DEADLINE",
+  "modules_changed": 3,
+  "plan_id": "PLAN-EK-5cc6de3bb47e",
+  "received_at": "2027-01-11T10:10:00+05:30",
+  "status": "APPLIED",
+  "to_version": 2,
+  "window": [
+    "2027-01-18",
+    "2027-01-29"
+  ]
+}

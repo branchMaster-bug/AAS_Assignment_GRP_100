@@ -1,0 +1,4 @@
+plan_id,from_v,to_v,event_id,module_id,old_start,old_end,new_start,new_end,reason
+PLAN-EK-5cc6de3bb47e,1,2,EVT-003,MOD-003,2027-02-03,2027-02-15,2027-02-11,2027-02-23,"EVT-003: 1.5 h/week, 2027-01-18 to 2027-01-29"
+PLAN-EK-5cc6de3bb47e,1,2,EVT-003,MOD-007,2027-02-16,2027-02-24,2027-02-24,2027-03-04,"EVT-003: 1.5 h/week, 2027-01-18 to 2027-01-29"
+PLAN-EK-5cc6de3bb47e,1,2,EVT-003,MOD-015,2027-01-20,2027-02-02,2027-01-20,2027-02-10,"EVT-003: 1.5 h/week, 2027-01-18 to 2027-01-29"

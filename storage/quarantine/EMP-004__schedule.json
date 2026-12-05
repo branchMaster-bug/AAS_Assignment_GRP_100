@@ -1,0 +1,19 @@
+{
+  "case_id": "CASE-4",
+  "doc_type": "schedule",
+  "payload_masked": {
+    "calendar": [],
+    "feed_present": true,
+    "leave": [],
+    "shift": [
+      {
+        "from_date": "2026-01-01",
+        "shift_group": "DAY"
+      }
+    ]
+  },
+  "reasons": [
+    "G00_BUNDLE_HELD: profile record quarantined; employee bundle held"
+  ],
+  "record_id": "EMP-004:schedule"
+}

@@ -1,0 +1,67 @@
+{
+  "catalogue_version": "rubrics-2026-10",
+  "latest_versions": {
+    "RUB-DEMO": 2,
+    "RUB-HANDS": 2,
+    "RUB-LEAD": 2,
+    "RUB-POC": 2
+  },
+  "templates": [
+    {
+      "criteria": [
+        "Correctness of the solution",
+        "Applies the concept to a realistic work scenario",
+        "Quality and maintainability",
+        "Explains trade-offs and decisions"
+      ],
+      "effective_date": "2026-09-01",
+      "reviewer_role": "sme_assessor",
+      "task_template": "Complete a hands-on task for '{title}' covering {skills}; submit the working output and short notes.",
+      "task_type": "HANDS_ON_TASK",
+      "template_id": "RUB-HANDS",
+      "version": 2
+    },
+    {
+      "criteria": [
+        "Working demo",
+        "Clarity of explanation",
+        "Handles reviewer questions",
+        "Evidence of independent work"
+      ],
+      "effective_date": "2026-09-01",
+      "reviewer_role": "manager",
+      "task_template": "Give a 15-minute demo for '{title}' covering {skills} to the named reviewer.",
+      "task_type": "DEMO",
+      "template_id": "RUB-DEMO",
+      "version": 2
+    },
+    {
+      "criteria": [
+        "Meets the PoC acceptance criteria",
+        "Reproducible setup",
+        "Quality of the deliverable",
+        "Risks and next steps stated"
+      ],
+      "effective_date": "2026-09-01",
+      "reviewer_role": "manager",
+      "task_template": "Deliver a PoC component for '{title}' covering {skills} and walk the PoC manager through it.",
+      "task_type": "POC_DELIVERABLE",
+      "template_id": "RUB-POC",
+      "version": 2
+    },
+    {
+      "criteria": [
+        "Clarity of the case",
+        "Evidence of behaviour change",
+        "Stakeholder feedback",
+        "Plan for continued practice"
+      ],
+      "effective_date": "2026-09-01",
+      "reviewer_role": "ld_partner",
+      "task_template": "Submit a work-based case for '{title}' covering {skills} with feedback from one stakeholder.",
+      "task_type": "REFLECTIVE_CASE",
+      "template_id": "RUB-LEAD",
+      "version": 2
+    }
+  ]
+}

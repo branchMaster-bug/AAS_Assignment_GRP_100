@@ -1,0 +1,294 @@
+{
+  "catalogue_version": "modules-2026-11",
+  "modules": [
+    {
+      "description": "Hands-on SQL for analytics: query plans, indexing, window functions and joins at scale. SQL query tuning for data engineers.",
+      "effective_date": "2026-06-01",
+      "hours": 8,
+      "module_id": "MOD-001",
+      "prereqs": [],
+      "reviewer_role": "sme_assessor",
+      "rubric_template_id": "RUB-HANDS",
+      "rubric_version": 2,
+      "skills": {
+        "SKILL-002": 4
+      },
+      "title": "SQL Performance and Window Functions"
+    },
+    {
+      "description": "Design star and snowflake schemas, slowly changing dimensions, data modelling and schema design for warehouses.",
+      "effective_date": "2026-06-01",
+      "hours": 10,
+      "module_id": "MOD-002",
+      "prereqs": [
+        "MOD-001"
+      ],
+      "reviewer_role": "sme_assessor",
+      "rubric_template_id": "RUB-HANDS",
+      "rubric_version": 2,
+      "skills": {
+        "SKILL-003": 4
+      },
+      "title": "Dimensional Data Modelling"
+    },
+    {
+      "description": "Build reliable ETL and ELT data pipelines: ingestion, transformation, scheduling and pipeline orchestration basics.",
+      "effective_date": "2026-06-01",
+      "hours": 10,
+      "module_id": "MOD-003",
+      "prereqs": [],
+      "reviewer_role": "sme_assessor",
+      "rubric_template_id": "RUB-HANDS",
+      "rubric_version": 2,
+      "skills": {
+        "SKILL-019": 3
+      },
+      "title": "Data Pipeline Foundations"
+    },
+    {
+      "description": "Advanced data pipelines: idempotency, backfills, retries, pipeline orchestration at scale, monitoring and logging for pipelines.",
+      "effective_date": "2026-07-01",
+      "hours": 12,
+      "module_id": "MOD-004",
+      "prereqs": [
+        "MOD-003"
+      ],
+      "reviewer_role": "manager",
+      "rubric_template_id": "RUB-DEMO",
+      "rubric_version": 2,
+      "skills": {
+        "SKILL-019": 4,
+        "SKILL-023": 2
+      },
+      "title": "Advanced Pipeline Orchestration and Reliability"
+    },
+    {
+      "description": "Distributed data processing with Apache Spark and PySpark: dataframes, partitions and joins.",
+      "effective_date": "2026-06-01",
+      "hours": 10,
+      "module_id": "MOD-005",
+      "prereqs": [
+        "MOD-003"
+      ],
+      "reviewer_role": "sme_assessor",
+      "rubric_template_id": "RUB-HANDS",
+      "rubric_version": 2,
+      "skills": {
+        "SKILL-020": 3
+      },
+      "title": "Apache Spark Fundamentals"
+    },
+    {
+      "description": "Tune Apache Spark jobs: shuffles, skew, caching, partition strategy and cluster sizing with PySpark.",
+      "effective_date": "2026-06-01",
+      "hours": 12,
+      "module_id": "MOD-006",
+      "prereqs": [
+        "MOD-005"
+      ],
+      "reviewer_role": "sme_assessor",
+      "rubric_template_id": "RUB-HANDS",
+      "rubric_version": 2,
+      "skills": {
+        "SKILL-020": 4
+      },
+      "title": "Apache Spark Performance Tuning"
+    },
+    {
+      "description": "Observability for data and services: monitoring, alerting, logging and tracing, dashboards and service level objectives.",
+      "effective_date": "2026-07-01",
+      "hours": 8,
+      "module_id": "MOD-007",
+      "prereqs": [],
+      "reviewer_role": "manager",
+      "rubric_template_id": "RUB-DEMO",
+      "rubric_version": 2,
+      "skills": {
+        "SKILL-023": 3
+      },
+      "title": "Observability and Monitoring Essentials"
+    },
+    {
+      "description": "Automated testing with pytest: unit testing, data quality tests and test automation in CI.",
+      "effective_date": "2026-06-01",
+      "hours": 8,
+      "module_id": "MOD-008",
+      "prereqs": [],
+      "reviewer_role": "sme_assessor",
+      "rubric_template_id": "RUB-HANDS",
+      "rubric_version": 2,
+      "skills": {
+        "SKILL-009": 3
+      },
+      "title": "Test Automation for Data Pipelines"
+    },
+    {
+      "description": "Legacy Mainframe Batch operations: COBOL batch jobs, JCL reruns, legacy scheduler handoff and restart procedures.",
+      "effective_date": "2026-09-01",
+      "hours": 10,
+      "module_id": "MOD-009",
+      "prereqs": [],
+      "reviewer_role": "sme_assessor",
+      "rubric_template_id": "RUB-HANDS",
+      "rubric_version": 2,
+      "skills": {
+        "SKILL-018": 3
+      },
+      "title": "Mainframe Batch and JCL Handoff"
+    },
+    {
+      "description": "Stakeholder communication and stakeholder management: status updates, expectation setting and clear written updates for business partners.",
+      "effective_date": "2026-06-01",
+      "hours": 6,
+      "module_id": "MOD-010",
+      "prereqs": [],
+      "reviewer_role": "ld_partner",
+      "rubric_template_id": "RUB-LEAD",
+      "rubric_version": 2,
+      "skills": {
+        "SKILL-011": 3
+      },
+      "title": "Stakeholder Communication for Engineers"
+    },
+    {
+      "description": "Team leadership, people leadership, coaching and mentoring junior engineers, delegation and feedback.",
+      "effective_date": "2026-06-01",
+      "hours": 10,
+      "module_id": "MOD-011",
+      "prereqs": [
+        "MOD-010"
+      ],
+      "reviewer_role": "ld_partner",
+      "rubric_template_id": "RUB-LEAD",
+      "rubric_version": 2,
+      "skills": {
+        "SKILL-013": 3,
+        "SKILL-014": 3
+      },
+      "title": "Engineering Leadership and Mentoring"
+    },
+    {
+      "description": "Strategic thinking and architecture strategy, roadmap planning, sprint planning and prioritisation for engineering teams.",
+      "effective_date": "2026-06-01",
+      "hours": 10,
+      "module_id": "MOD-012",
+      "prereqs": [
+        "MOD-010"
+      ],
+      "reviewer_role": "ld_partner",
+      "rubric_template_id": "RUB-LEAD",
+      "rubric_version": 2,
+      "skills": {
+        "SKILL-012": 3,
+        "SKILL-015": 3
+      },
+      "title": "Technical Strategy and Roadmapping"
+    },
+    {
+      "description": "Budgeting and cost management for engineering teams: cloud cost, headcount planning and business cases.",
+      "effective_date": "2026-06-01",
+      "hours": 6,
+      "module_id": "MOD-013",
+      "prereqs": [],
+      "reviewer_role": "ld_partner",
+      "rubric_template_id": "RUB-LEAD",
+      "rubric_version": 2,
+      "skills": {
+        "SKILL-016": 2
+      },
+      "title": "Engineering Budgeting Basics"
+    },
+    {
+      "description": "Azure cloud services for engineers: resource groups, storage, Azure Data Factory, networking and identity basics.",
+      "effective_date": "2026-09-01",
+      "hours": 12,
+      "module_id": "MOD-014",
+      "prereqs": [],
+      "reviewer_role": "manager",
+      "rubric_template_id": "RUB-POC",
+      "rubric_version": 2,
+      "skills": {
+        "SKILL-021": 3
+      },
+      "title": "Azure Cloud Fundamentals for Engineers"
+    },
+    {
+      "description": "Infrastructure as Code with Terraform: modules, state, environments and automated cloud provisioning.",
+      "effective_date": "2026-09-01",
+      "hours": 12,
+      "module_id": "MOD-015",
+      "prereqs": [
+        "MOD-014"
+      ],
+      "reviewer_role": "manager",
+      "rubric_template_id": "RUB-POC",
+      "rubric_version": 2,
+      "skills": {
+        "SKILL-022": 3
+      },
+      "title": "Infrastructure as Code with Terraform"
+    },
+    {
+      "description": "Apache Spark cost tuning, legacy cluster sizing and spark cost reports.",
+      "effective_date": "2025-08-01",
+      "hours": 8,
+      "module_id": "MOD-016",
+      "prereqs": [
+        "MOD-005"
+      ],
+      "reviewer_role": "manager",
+      "rubric_template_id": "RUB-DEMO",
+      "rubric_version": 1,
+      "skills": {
+        "SKILL-020": 3
+      },
+      "title": "Spark Cost Tuning (legacy edition)"
+    },
+    {
+      "description": "Incident management and incident response: on-call rotations, triage, escalation and post-incident reviews.",
+      "effective_date": "2026-06-01",
+      "hours": 8,
+      "module_id": "MOD-017",
+      "prereqs": [],
+      "reviewer_role": "manager",
+      "rubric_template_id": "RUB-DEMO",
+      "rubric_version": 2,
+      "skills": {
+        "SKILL-017": 3
+      },
+      "title": "Incident Management and On-call"
+    },
+    {
+      "description": "Security basics for cloud engineers: secure coding, OWASP top risks and secrets handling.",
+      "effective_date": "2026-06-01",
+      "hours": 6,
+      "module_id": "MOD-018",
+      "prereqs": [],
+      "reviewer_role": "sme_assessor",
+      "rubric_template_id": "RUB-HANDS",
+      "rubric_version": 2,
+      "skills": {
+        "SKILL-024": 3
+      },
+      "title": "Secure Cloud Engineering Basics"
+    },
+    {
+      "description": "Build data pipelines on Azure: Azure Data Factory pipelines, pipeline orchestration and ingestion patterns.",
+      "effective_date": "2026-09-01",
+      "hours": 10,
+      "module_id": "MOD-019",
+      "prereqs": [
+        "MOD-003",
+        "MOD-014"
+      ],
+      "reviewer_role": "manager",
+      "rubric_template_id": "RUB-POC",
+      "rubric_version": 2,
+      "skills": {
+        "SKILL-019": 4,
+        "SKILL-021": 3
+      },
+      "title": "Cloud Data Pipelines on Azure"
+    }
+  ]
+}

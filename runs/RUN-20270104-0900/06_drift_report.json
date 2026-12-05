@@ -1,0 +1,96 @@
+{
+  "any_flag": true,
+  "jd_drift": [
+    {
+      "change_fraction": 0.4167,
+      "flag": true,
+      "from_version": 1,
+      "jd_id": "JD-LDE-03",
+      "levels_changed": [
+        "SKILL-003",
+        "SKILL-012",
+        "SKILL-013"
+      ],
+      "skills_added": [
+        "SKILL-017",
+        "SKILL-023"
+      ],
+      "skills_removed": [],
+      "to_version": 2
+    },
+    {
+      "change_fraction": 0.7273,
+      "flag": true,
+      "from_version": 1,
+      "jd_id": "JD-SDE-02",
+      "levels_changed": [
+        "SKILL-002",
+        "SKILL-019"
+      ],
+      "skills_added": [
+        "SKILL-004",
+        "SKILL-009",
+        "SKILL-010",
+        "SKILL-011",
+        "SKILL-013",
+        "SKILL-023"
+      ],
+      "skills_removed": [],
+      "to_version": 2
+    }
+  ],
+  "new_stack": [
+    {
+      "employee_key": "EK-5cc6de3bb47e",
+      "flag": true,
+      "new_stack_skills": [
+        "Azure Cloud Services"
+      ],
+      "ramp_up_skills": [
+        "Data Pipelines",
+        "Infrastructure as Code",
+        "Observability"
+      ]
+    }
+  ],
+  "schedule_slip": [
+    {
+      "case_id": "CASE-1",
+      "final_checkpoint_slip_days": 7,
+      "flag": true,
+      "max_slip_days": 7,
+      "modules": 8,
+      "modules_slipped": 8,
+      "plan_id": "PLAN-EK-13ef44dd255c",
+      "slip_rate": 1.0,
+      "versions": 2
+    },
+    {
+      "case_id": "CASE-3",
+      "final_checkpoint_slip_days": 10,
+      "flag": true,
+      "max_slip_days": 8,
+      "modules": 4,
+      "modules_slipped": 3,
+      "plan_id": "PLAN-EK-5cc6de3bb47e",
+      "slip_rate": 0.75,
+      "versions": 2
+    },
+    {
+      "case_id": "CASE-2",
+      "final_checkpoint_slip_days": 10,
+      "flag": true,
+      "max_slip_days": 12,
+      "modules": 6,
+      "modules_slipped": 5,
+      "plan_id": "PLAN-EK-b228414a3c8f",
+      "slip_rate": 0.8333,
+      "versions": 2
+    }
+  ],
+  "thresholds": {
+    "jd_change_threshold": 0.2,
+    "slip_days_threshold": 5,
+    "slip_rate_threshold": 0.5
+  }
+}

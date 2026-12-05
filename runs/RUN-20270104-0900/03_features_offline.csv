@@ -1,0 +1,4 @@
+employee_key,as_of,feature_set_version,fitment_score,req_skill_count,gap_skill_count,gap_total_severity,interview_strength_index,improvement_severity,unsaid_responsibility_delta,unsaid_conflict_count,promotion_readiness_gap,stack_delta_count,stack_delta_severity,ramp_up_urgency,weekly_hours_baseline,schedule_feed_present,avail_hours_next_4w,high_load_weeks_next_8w,prereq_depth_max
+EK-13ef44dd255c,2027-01-04,FS-4969eecd,0.6,12.0,7.0,24.0,0.75,0.7,16.0,1.0,0.0,0.0,0.0,0.0,4.0,0.0,16.0,0.0,2.0
+EK-5cc6de3bb47e,2027-01-04,FS-4969eecd,0.36,5.0,4.0,21.0,0.85,0.6,0.0,0.0,0.0,4.0,21.0,0.69,6.0,1.0,24.0,1.0,1.0
+EK-b228414a3c8f,2027-01-04,FS-4969eecd,0.82,12.0,7.0,15.5,0.86,0.56,0.0,0.0,0.18,0.0,0.0,0.0,6.0,1.0,21.6,2.0,1.0

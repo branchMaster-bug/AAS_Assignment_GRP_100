@@ -1,0 +1,29 @@
+{
+  "as_of": "2027-01-04",
+  "feature_set_version": "FS-4969eecd",
+  "labels_guard_blocks_feature_code": true,
+  "labels_store_read_by_features": false,
+  "pass": true,
+  "registry_violations": [],
+  "rows_excluded_after_as_of": {
+    "calendar": 0,
+    "employees": 0,
+    "evidence": 1,
+    "jd_skills": 0,
+    "leave": 0,
+    "mentions": 3,
+    "modules": 0,
+    "poc_targets": 0
+  },
+  "rows_total": {
+    "calendar": 3,
+    "employees": 3,
+    "evidence": 60,
+    "jd_skills": 56,
+    "leave": 1,
+    "mentions": 20,
+    "modules": 18,
+    "poc_targets": 5
+  },
+  "rule": "event_time <= as_of for every transactional table; catalogue rows effective_date <= as_of"
+}

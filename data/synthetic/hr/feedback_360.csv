@@ -1,0 +1,8 @@
+employee_id,source,skill_id,rating,polarity,comment,event_time
+EMP-002,360,SKILL-011,1,GAP,Stakeholders say updates arrive late and are unclear.,2026-12-05
+EMP-002,360,SKILL-015,2,GAP,Rarely proposes direction beyond the sprint.,2026-12-05
+EMP-002,360,SKILL-014,2,GAP,Prefers doing to delegating.,2026-12-05
+EMP-002,360,SKILL-016,1,GAP,No exposure to budgets.,2026-12-05
+EMP-002,360,SKILL-012,2,GAP,Team plans are made by others.,2026-12-05
+EMP-002,MENTOR,SKILL-013,3,STRENGTH,Mentors juniors well. Divya has seen steady results.,2026-12-05
+EMP-002,MENTOR,SKILL-014,4,STRENGTH,Led the release well after the review period.,2027-02-10

@@ -1,0 +1,57 @@
+jd_id,version,effective_date,role_title,skill_id,required_level,importance
+JD-DE-01,3,2026-04-01,Data Engineer,SKILL-001,3,3
+JD-DE-01,3,2026-04-01,Data Engineer,SKILL-002,3,3
+JD-DE-01,3,2026-04-01,Data Engineer,SKILL-019,3,3
+JD-DE-01,3,2026-04-01,Data Engineer,SKILL-003,2,2
+JD-DE-01,3,2026-04-01,Data Engineer,SKILL-007,2,1
+JD-DE-01,3,2026-04-01,Data Engineer,SKILL-009,2,2
+JD-DE-01,3,2026-04-01,Data Engineer,SKILL-004,2,2
+JD-DE-01,3,2026-04-01,Data Engineer,SKILL-023,1,1
+JD-DE-01,3,2026-04-01,Data Engineer,SKILL-020,2,2
+JD-SDE-02,2,2026-03-01,Senior Data Engineer,SKILL-001,4,3
+JD-SDE-02,2,2026-03-01,Senior Data Engineer,SKILL-002,4,3
+JD-SDE-02,2,2026-03-01,Senior Data Engineer,SKILL-019,4,3
+JD-SDE-02,2,2026-03-01,Senior Data Engineer,SKILL-003,3,2
+JD-SDE-02,2,2026-03-01,Senior Data Engineer,SKILL-020,3,2
+JD-SDE-02,2,2026-03-01,Senior Data Engineer,SKILL-009,3,2
+JD-SDE-02,2,2026-03-01,Senior Data Engineer,SKILL-010,3,1
+JD-SDE-02,2,2026-03-01,Senior Data Engineer,SKILL-013,2,1
+JD-SDE-02,2,2026-03-01,Senior Data Engineer,SKILL-011,2,2
+JD-SDE-02,2,2026-03-01,Senior Data Engineer,SKILL-023,2,1
+JD-SDE-02,2,2026-03-01,Senior Data Engineer,SKILL-004,3,2
+JD-SDE-02,1,2024-09-01,Senior Data Engineer,SKILL-001,4,3
+JD-SDE-02,1,2024-09-01,Senior Data Engineer,SKILL-002,3,3
+JD-SDE-02,1,2024-09-01,Senior Data Engineer,SKILL-019,3,3
+JD-SDE-02,1,2024-09-01,Senior Data Engineer,SKILL-003,3,2
+JD-SDE-02,1,2024-09-01,Senior Data Engineer,SKILL-020,3,2
+JD-LDE-03,2,2026-07-01,Lead Data Engineer,SKILL-001,4,2
+JD-LDE-03,2,2026-07-01,Lead Data Engineer,SKILL-002,4,2
+JD-LDE-03,2,2026-07-01,Lead Data Engineer,SKILL-019,4,3
+JD-LDE-03,2,2026-07-01,Lead Data Engineer,SKILL-003,4,3
+JD-LDE-03,2,2026-07-01,Lead Data Engineer,SKILL-015,3,3
+JD-LDE-03,2,2026-07-01,Lead Data Engineer,SKILL-014,3,3
+JD-LDE-03,2,2026-07-01,Lead Data Engineer,SKILL-013,3,2
+JD-LDE-03,2,2026-07-01,Lead Data Engineer,SKILL-011,3,3
+JD-LDE-03,2,2026-07-01,Lead Data Engineer,SKILL-012,3,2
+JD-LDE-03,2,2026-07-01,Lead Data Engineer,SKILL-016,2,1
+JD-LDE-03,2,2026-07-01,Lead Data Engineer,SKILL-023,3,2
+JD-LDE-03,2,2026-07-01,Lead Data Engineer,SKILL-017,3,2
+JD-LDE-03,1,2025-05-01,Lead Data Engineer,SKILL-001,4,2
+JD-LDE-03,1,2025-05-01,Lead Data Engineer,SKILL-002,4,2
+JD-LDE-03,1,2025-05-01,Lead Data Engineer,SKILL-019,4,3
+JD-LDE-03,1,2025-05-01,Lead Data Engineer,SKILL-003,3,3
+JD-LDE-03,1,2025-05-01,Lead Data Engineer,SKILL-015,3,3
+JD-LDE-03,1,2025-05-01,Lead Data Engineer,SKILL-014,3,3
+JD-LDE-03,1,2025-05-01,Lead Data Engineer,SKILL-013,2,2
+JD-LDE-03,1,2025-05-01,Lead Data Engineer,SKILL-011,3,3
+JD-LDE-03,1,2025-05-01,Lead Data Engineer,SKILL-012,2,2
+JD-LDE-03,1,2025-05-01,Lead Data Engineer,SKILL-016,2,1
+JD-BE-04,4,2026-05-15,Backend Engineer,SKILL-001,3,3
+JD-BE-04,4,2026-05-15,Backend Engineer,SKILL-008,4,3
+JD-BE-04,4,2026-05-15,Backend Engineer,SKILL-002,3,2
+JD-BE-04,4,2026-05-15,Backend Engineer,SKILL-009,3,2
+JD-BE-04,4,2026-05-15,Backend Engineer,SKILL-006,3,2
+JD-BE-04,4,2026-05-15,Backend Engineer,SKILL-007,3,1
+JD-BE-04,4,2026-05-15,Backend Engineer,SKILL-024,2,1
+JD-BE-04,4,2026-05-15,Backend Engineer,SKILL-005,2,1
+JD-BE-04,4,2026-05-15,Backend Engineer,SKILL-023,2,2

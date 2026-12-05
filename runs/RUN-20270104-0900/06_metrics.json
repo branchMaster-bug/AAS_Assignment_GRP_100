@@ -1,0 +1,48 @@
+{
+  "auditability": 1.0,
+  "fairness_counterfactual_max_change": 0.0,
+  "fairness_parity_gap": 0.0,
+  "gap_coverage": 1.0,
+  "latency_note": "schedule-update latency is measured per event in timing.json (wall clock, not hashed)",
+  "leakage_check_pass": true,
+  "per_case": {
+    "CASE-1": {
+      "gaps": 7,
+      "gaps_covered": 7,
+      "modules": 8,
+      "prereq_aware": 8,
+      "strict": 7
+    },
+    "CASE-2": {
+      "gaps": 7,
+      "gaps_covered": 7,
+      "modules": 6,
+      "prereq_aware": 6,
+      "strict": 6
+    },
+    "CASE-3": {
+      "gaps": 4,
+      "gaps_covered": 4,
+      "modules": 4,
+      "prereq_aware": 4,
+      "strict": 4
+    }
+  },
+  "plan_relevance_prereq_aware": 1.0,
+  "plan_relevance_strict": 0.9444,
+  "rubric_clarity": 1.0,
+  "targets": {
+    "auditability": 1.0,
+    "fairness_parity_gap_max": 0.05,
+    "plan_relevance": 0.9,
+    "rubric_clarity": 1.0,
+    "schedule_update_latency_ms": 5000
+  },
+  "targets_met": {
+    "auditability": true,
+    "fairness": true,
+    "latency": true,
+    "plan_relevance": true,
+    "rubric_clarity": true
+  }
+}

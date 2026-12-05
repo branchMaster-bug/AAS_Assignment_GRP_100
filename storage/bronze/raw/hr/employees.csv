@@ -1,0 +1,5 @@
+employee_id,case_id,track,full_name,email,phone,dob,address,aadhaar,pan,role_title,joining_date,current_jd_id,current_jd_version,target_jd_id,target_jd_version,record_time
+EMP-001,CASE-1,ONBOARDING,Meera Nair,meera.nair@example.test,+91 9000000001,1997-08-14,Flat 12 Sample Residency Testville 400000,,,Data Engineer,2026-12-28,,,JD-DE-01,3,2027-01-01
+EMP-002,CASE-2,PROMOTION,Rohan Iyer,rohan.iyer@example.test,+91 9000000002,1990-02-03,House 7 Demo Lane Testville 400001,,,Senior Data Engineer,2021-06-01,JD-SDE-02,2,JD-LDE-03,2,2026-12-15
+EMP-003,CASE-3,STACK_SHIFT,Kabir Shah,kabir.shah@example.test,+91 9000000003,1993-11-21,Plot 3 Mock Colony Testville 400002,,,Backend Engineer,2022-09-12,JD-BE-04,4,,,2026-12-20
+EMP-004,CASE-4,PROMOTION,Nitin Rao,nitin.rao@example.test,+91 9000000004,1988-05-30,Door 9 Fake Street Testville 400003,2345 6789 0123,ABCDE1234F,Senior Data Engineer,2027-03-01,JD-SDE-02,2,JD-LDE-03,,2026-12-18

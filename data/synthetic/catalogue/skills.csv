@@ -1,0 +1,26 @@
+skill_id,name,category,aliases
+SKILL-001,Python,Programming,python3
+SKILL-002,SQL,Data,sql queries|t-sql
+SKILL-003,Data Modelling,Data,dimensional modelling|schema design
+SKILL-004,AWS Cloud,Cloud,aws|amazon web services
+SKILL-005,Kubernetes,Platform,k8s
+SKILL-006,CI/CD,Engineering,ci cd|continuous integration|jenkins
+SKILL-007,Git Workflow,Engineering,git|version control
+SKILL-008,REST API Design,Engineering,rest api|api design
+SKILL-009,Test Automation,Engineering,automated testing|pytest|unit testing
+SKILL-010,Code Review,Engineering,peer review
+SKILL-011,Stakeholder Communication,Leadership,stakeholder management
+SKILL-012,Project Planning,Leadership,roadmap planning|sprint planning
+SKILL-013,Mentoring,Leadership,coaching
+SKILL-014,Team Leadership,Leadership,people leadership|team lead
+SKILL-015,Strategic Thinking,Leadership,architecture strategy
+SKILL-016,Budgeting,Leadership,cost management
+SKILL-017,Incident Management,Operations,on-call|incident response
+SKILL-018,Mainframe Batch,Legacy,cobol batch|jcl
+SKILL-019,Data Pipelines,Data,etl|elt|pipeline orchestration
+SKILL-020,Apache Spark,Data,spark|pyspark
+SKILL-021,Azure Cloud Services,Cloud,azure|azure data factory
+SKILL-022,Infrastructure as Code,Platform,terraform|iac
+SKILL-023,Observability,Operations,monitoring|logging and tracing
+SKILL-024,Security Basics,Engineering,secure coding|owasp
+SKILL-025,Agile Delivery,Leadership,scrum|agile

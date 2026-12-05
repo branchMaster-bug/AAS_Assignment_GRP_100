@@ -1,0 +1,103 @@
+{"ts":"2027-01-04T09:00:01+05:30","run_id":"RUN-20270104-0900","stage":"orchestrate","level":"INFO","event":"run_start","record_id":"RUN-20270104-0900","msg":"mode=batch events=True"}
+{"ts":"2027-01-04T09:00:02+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"stage_start","record_id":"","msg":"ingest begins"}
+{"ts":"2027-01-04T09:00:04+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"catalogue/skills.csv","msg":"category=catalogues bytes=1419"}
+{"ts":"2027-01-04T09:00:07+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"catalogue/jd_skills.csv","msg":"category=catalogues bytes=3162"}
+{"ts":"2027-01-04T09:00:09+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"catalogue/jd_catalogue.json","msg":"category=catalogues bytes=145"}
+{"ts":"2027-01-04T09:00:17+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"catalogue/modules.json","msg":"category=catalogues bytes=9113"}
+{"ts":"2027-01-04T09:00:19+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"catalogue/rubrics.json","msg":"category=catalogues bytes=2057"}
+{"ts":"2027-01-04T09:00:44+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"hr/employees.csv","msg":"category=profiles bytes=932"}
+{"ts":"2027-01-04T09:00:50+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"hr/people.csv","msg":"category=profiles bytes=288"}
+{"ts":"2027-01-04T09:00:52+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"hr/interview_feedback.csv","msg":"category=profiles bytes=766"}
+{"ts":"2027-01-04T09:00:55+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"hr/appraisals.csv","msg":"category=profiles bytes=2169"}
+{"ts":"2027-01-04T09:01:00+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"hr/feedback_360.csv","msg":"category=profiles bytes=634"}
+{"ts":"2027-01-04T09:01:03+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"docs/resumes/EK-13ef44dd255c_resume.md","msg":"category=profiles bytes=728"}
+{"ts":"2027-01-04T09:01:06+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"docs/resumes/EK-b228414a3c8f_resume.md","msg":"category=profiles bytes=475"}
+{"ts":"2027-01-04T09:01:09+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"docs/resumes/EK-5cc6de3bb47e_resume.md","msg":"category=profiles bytes=461"}
+{"ts":"2027-01-04T09:01:12+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"docs/resumes/EK-f741260bcb41_resume.md","msg":"category=profiles bytes=407"}
+{"ts":"2027-01-04T09:01:15+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"docs/notes/EK-13ef44dd255c_week1_note.md","msg":"category=profiles bytes=720"}
+{"ts":"2027-01-04T09:01:18+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"docs/poc/EK-5cc6de3bb47e_poc_brief.md","msg":"category=profiles bytes=581"}
+{"ts":"2027-01-04T09:01:21+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"docs/adhoc/KT_mainframe_batch_handoff.md","msg":"category=adhoc bytes=336"}
+{"ts":"2027-01-04T09:01:24+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"docs/adhoc/meeting_notes_poc_kickoff.md","msg":"category=adhoc bytes=328"}
+{"ts":"2027-01-04T09:01:27+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"docs/adhoc/promo_calibration_transcript.md","msg":"category=adhoc bytes=386"}
+{"ts":"2027-01-04T09:01:30+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"feeds/hrms_shift.csv","msg":"category=schedule bytes=110"}
+{"ts":"2027-01-04T09:01:31+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"WARN","event":"retry","record_id":"feeds/hrms_leave.csv","msg":"attempt 1 failed (simulated feed timeout reading feeds/hrms_leave.csv); back-off 0.5s"}
+{"ts":"2027-01-04T09:01:32+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"WARN","event":"retry","record_id":"feeds/hrms_leave.csv","msg":"attempt 2 failed (simulated feed timeout reading feeds/hrms_leave.csv); back-off 1.0s"}
+{"ts":"2027-01-04T09:01:34+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"feeds/hrms_leave.csv","msg":"category=schedule bytes=111"}
+{"ts":"2027-01-04T09:01:36+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"feeds/calendar.csv","msg":"category=schedule bytes=235"}
+{"ts":"2027-01-04T09:01:38+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"feeds/schedule_events.jsonl","msg":"category=schedule bytes=548"}
+{"ts":"2027-01-04T09:01:47+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"labels/outcomes.csv","msg":"category=labels bytes=177"}
+{"ts":"2027-01-04T09:01:49+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"file_ingested","record_id":"fairness/cohort.csv","msg":"category=fairness bytes=1107"}
+{"ts":"2027-01-04T09:02:45+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"stage_end","record_id":"","msg":"records=55 files=25 retries=2"}
+{"ts":"2027-01-04T09:02:46+05:30","run_id":"RUN-20270104-0900","stage":"orchestrate","level":"INFO","event":"stage_done","record_id":"ingest","msg":"ok"}
+{"ts":"2027-01-04T09:02:47+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"stage_start","record_id":"","msg":"gates begin (ruleset gates-v1.0)"}
+{"ts":"2027-01-04T09:02:49+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"CAT:skills","msg":""}
+{"ts":"2027-01-04T09:02:51+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"EK-13ef44dd255c:interview","msg":""}
+{"ts":"2027-01-04T09:02:53+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"EK-13ef44dd255c:kt_document:KT_mainframe_batch_handoff","msg":""}
+{"ts":"2027-01-04T09:02:55+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"EK-13ef44dd255c:profile","msg":""}
+{"ts":"2027-01-04T09:02:57+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"EK-13ef44dd255c:resume","msg":""}
+{"ts":"2027-01-04T09:02:59+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"WARN","event":"gate_pass_with_warning","record_id":"EK-13ef44dd255c:schedule","msg":"G06_MISSING_SCHEDULE_FEED"}
+{"ts":"2027-01-04T09:03:01+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"WARN","event":"gate_pass_with_warning","record_id":"EK-13ef44dd255c:week1_note","msg":"G07_PII_DETECTED"}
+{"ts":"2027-01-04T09:03:03+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"WARN","event":"gate_pass_with_warning","record_id":"EK-b228414a3c8f:appraisal","msg":"G05_FEEDBACK_CONFLICT"}
+{"ts":"2027-01-04T09:03:05+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"WARN","event":"gate_pass_with_warning","record_id":"EK-b228414a3c8f:feedback360","msg":"G05_FEEDBACK_CONFLICT"}
+{"ts":"2027-01-04T09:03:07+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"EK-b228414a3c8f:profile","msg":""}
+{"ts":"2027-01-04T09:03:09+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"EK-b228414a3c8f:resume","msg":""}
+{"ts":"2027-01-04T09:03:11+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"EK-b228414a3c8f:schedule","msg":""}
+{"ts":"2027-01-04T09:03:13+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"EK-b228414a3c8f:transcript:promo_calibration_transcript","msg":""}
+{"ts":"2027-01-04T09:03:15+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"EK-5cc6de3bb47e:appraisal","msg":""}
+{"ts":"2027-01-04T09:03:17+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"EK-5cc6de3bb47e:meeting_notes:meeting_notes_poc_kickoff","msg":""}
+{"ts":"2027-01-04T09:03:19+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"EK-5cc6de3bb47e:poc_brief","msg":""}
+{"ts":"2027-01-04T09:03:21+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"EK-5cc6de3bb47e:profile","msg":""}
+{"ts":"2027-01-04T09:03:23+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"EK-5cc6de3bb47e:resume","msg":""}
+{"ts":"2027-01-04T09:03:25+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"EK-5cc6de3bb47e:schedule","msg":""}
+{"ts":"2027-01-04T09:03:27+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"ERROR","event":"gate_quarantine","record_id":"EK-f741260bcb41:appraisal","msg":"G01_SCHEMA_INVALID,G04_CONTRADICTORY_FIELDS"}
+{"ts":"2027-01-04T09:03:29+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"ERROR","event":"gate_quarantine","record_id":"EK-f741260bcb41:profile","msg":"G02_MANDATORY_MISSING,G04_CONTRADICTORY_FIELDS"}
+{"ts":"2027-01-04T09:03:31+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"ERROR","event":"gate_quarantine","record_id":"EK-f741260bcb41:resume","msg":"G00_BUNDLE_HELD"}
+{"ts":"2027-01-04T09:03:33+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"ERROR","event":"gate_quarantine","record_id":"EK-f741260bcb41:schedule","msg":"G00_BUNDLE_HELD"}
+{"ts":"2027-01-04T09:03:35+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"EVT:EVT-001","msg":""}
+{"ts":"2027-01-04T09:03:37+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"EVT:EVT-002","msg":""}
+{"ts":"2027-01-04T09:03:39+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"EVT:EVT-003","msg":""}
+{"ts":"2027-01-04T09:03:41+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"JD:JD-BE-04@v4","msg":""}
+{"ts":"2027-01-04T09:03:43+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"JD:JD-DE-01@v3","msg":""}
+{"ts":"2027-01-04T09:03:45+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"JD:JD-LDE-03@v1","msg":""}
+{"ts":"2027-01-04T09:03:47+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"JD:JD-LDE-03@v2","msg":""}
+{"ts":"2027-01-04T09:03:49+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"JD:JD-SDE-02@v1","msg":""}
+{"ts":"2027-01-04T09:03:51+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"JD:JD-SDE-02@v2","msg":""}
+{"ts":"2027-01-04T09:03:53+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"MOD:MOD-001","msg":""}
+{"ts":"2027-01-04T09:03:55+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"MOD:MOD-002","msg":""}
+{"ts":"2027-01-04T09:03:57+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"MOD:MOD-003","msg":""}
+{"ts":"2027-01-04T09:03:59+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"MOD:MOD-004","msg":""}
+{"ts":"2027-01-04T09:04:01+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"MOD:MOD-005","msg":""}
+{"ts":"2027-01-04T09:04:03+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"MOD:MOD-006","msg":""}
+{"ts":"2027-01-04T09:04:05+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"MOD:MOD-007","msg":""}
+{"ts":"2027-01-04T09:04:07+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"MOD:MOD-008","msg":""}
+{"ts":"2027-01-04T09:04:09+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"MOD:MOD-009","msg":""}
+{"ts":"2027-01-04T09:04:11+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"MOD:MOD-010","msg":""}
+{"ts":"2027-01-04T09:04:13+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"MOD:MOD-011","msg":""}
+{"ts":"2027-01-04T09:04:15+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"MOD:MOD-012","msg":""}
+{"ts":"2027-01-04T09:04:17+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"MOD:MOD-013","msg":""}
+{"ts":"2027-01-04T09:04:19+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"MOD:MOD-014","msg":""}
+{"ts":"2027-01-04T09:04:21+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"MOD:MOD-015","msg":""}
+{"ts":"2027-01-04T09:04:23+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"ERROR","event":"gate_quarantine","record_id":"MOD:MOD-016","msg":"G03_STALE_VERSION"}
+{"ts":"2027-01-04T09:04:25+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"MOD:MOD-017","msg":""}
+{"ts":"2027-01-04T09:04:27+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"MOD:MOD-018","msg":""}
+{"ts":"2027-01-04T09:04:29+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"MOD:MOD-019","msg":""}
+{"ts":"2027-01-04T09:04:31+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"RUB:RUB-DEMO","msg":""}
+{"ts":"2027-01-04T09:04:33+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"RUB:RUB-HANDS","msg":""}
+{"ts":"2027-01-04T09:04:35+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"RUB:RUB-LEAD","msg":""}
+{"ts":"2027-01-04T09:04:37+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"gate_pass","record_id":"RUB:RUB-POC","msg":""}
+{"ts":"2027-01-04T09:04:38+05:30","run_id":"RUN-20270104-0900","stage":"s2_quality","level":"INFO","event":"stage_end","record_id":"","msg":"records=55 quarantined=5"}
+{"ts":"2027-01-04T09:04:39+05:30","run_id":"RUN-20270104-0900","stage":"orchestrate","level":"INFO","event":"stage_done","record_id":"gates","msg":"ok"}
+{"ts":"2027-01-04T09:04:40+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"materialize_start","record_id":"","msg":"gold=duckdb silver=parquet"}
+{"ts":"2027-01-04T09:04:41+05:30","run_id":"RUN-20270104-0900","stage":"s1_ingest","level":"INFO","event":"materialize_end","record_id":"","msg":"silver tables=17 vector docs=29 employees=3"}
+{"ts":"2027-01-04T09:04:42+05:30","run_id":"RUN-20270104-0900","stage":"orchestrate","level":"INFO","event":"stage_done","record_id":"storage","msg":"ok"}
+{"ts":"2027-01-04T09:04:43+05:30","run_id":"RUN-20270104-0900","stage":"s3_features","level":"INFO","event":"features_start","record_id":"","msg":"as_of=2027-01-04 feature_set=FS-4969eecd"}
+{"ts":"2027-01-04T09:04:47+05:30","run_id":"RUN-20270104-0900","stage":"s3_features","level":"INFO","event":"features_end","record_id":"","msg":"employees=3 gaps=29 mismatches=0 fairness_pass=True"}
+{"ts":"2027-01-04T09:04:48+05:30","run_id":"RUN-20270104-0900","stage":"orchestrate","level":"INFO","event":"stage_done","record_id":"features","msg":"ok"}
+{"ts":"2027-01-04T09:04:52+05:30","run_id":"RUN-20270104-0900","stage":"s4_plan","level":"INFO","event":"plans_end","record_id":"","msg":"plans=3 quarantined_cases=CASE-4"}
+{"ts":"2027-01-04T09:04:53+05:30","run_id":"RUN-20270104-0900","stage":"orchestrate","level":"INFO","event":"stage_done","record_id":"plans","msg":"ok"}
+{"ts":"2027-01-04T09:04:55+05:30","run_id":"RUN-20270104-0900","stage":"s5_schedule","level":"INFO","event":"event_applied","record_id":"EVT-001","msg":"PLAN-EK-13ef44dd255c v1 -> v2, 8 modules moved"}
+{"ts":"2027-01-04T09:04:57+05:30","run_id":"RUN-20270104-0900","stage":"s5_schedule","level":"INFO","event":"event_applied","record_id":"EVT-002","msg":"PLAN-EK-b228414a3c8f v1 -> v2, 5 modules moved"}
+{"ts":"2027-01-04T09:04:59+05:30","run_id":"RUN-20270104-0900","stage":"s5_schedule","level":"INFO","event":"event_applied","record_id":"EVT-003","msg":"PLAN-EK-5cc6de3bb47e v1 -> v2, 3 modules moved"}
+{"ts":"2027-01-04T09:05:00+05:30","run_id":"RUN-20270104-0900","stage":"orchestrate","level":"INFO","event":"stage_done","record_id":"schedule","msg":"ok"}
+{"ts":"2027-01-04T09:05:01+05:30","run_id":"RUN-20270104-0900","stage":"orchestrate","level":"INFO","event":"stage_done","record_id":"evidence","msg":"ok"}
+{"ts":"2027-01-04T09:05:02+05:30","run_id":"RUN-20270104-0900","stage":"orchestrate","level":"INFO","event":"run_end","record_id":"RUN-20270104-0900","msg":"status=COMPLETED"}

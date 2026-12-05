@@ -1,0 +1,9 @@
+{
+  "catalogue_version": "jd-2026-12",
+  "latest_versions": {
+    "JD-BE-04": 4,
+    "JD-DE-01": 3,
+    "JD-LDE-03": 2,
+    "JD-SDE-02": 2
+  }
+}

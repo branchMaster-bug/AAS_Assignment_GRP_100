@@ -1,0 +1,16 @@
+{
+  "event_latency_ms": {
+    "EVT-001": 151,
+    "EVT-002": 130,
+    "EVT-003": 123
+  },
+  "stage_ms": {
+    "evidence": 55,
+    "features": 517,
+    "gates": 307,
+    "ingest": 92,
+    "plans": 239,
+    "schedule": 446,
+    "storage": 454
+  }
+}

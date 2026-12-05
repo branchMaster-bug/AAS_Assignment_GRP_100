@@ -1,0 +1,10 @@
+person_id,full_name,role
+EMP-001,Meera Nair,employee
+EMP-002,Rohan Iyer,employee
+EMP-003,Kabir Shah,employee
+EMP-004,Nitin Rao,employee
+MGR-001,Priya Menon,manager
+INT-001,Sanjay Kulkarni,interviewer
+MEN-001,Divya Pillai,mentor
+COL-001,Ravi Shetty,colleague
+COL-002,Anita Desai,colleague

@@ -1,0 +1,86 @@
+# === common --- Owner: A --- contract v1 ===
+# Single source of paths, thresholds, seed and the simulation clock.
+# Nothing in the logic reads the wall clock; SIM_NOW below is "today".
+seed: 42
+sim_now: "2027-01-04T09:00:00+05:30"   # Monday
+timezone: "Asia/Kolkata"
+
+run:
+  run_id: auto            # auto = RUN-<yyyymmdd>-<hhmm> derived from sim_now (reproducible)
+
+paths:                    # relative to the prototype root unless absolute
+  data: data/synthetic
+  storage: storage
+  runs: runs
+
+storage:
+  silver_format: auto     # auto | parquet | csv   (auto = parquet if pyarrow is importable)
+  gold_engine: auto       # auto | duckdb | sqlite (auto = duckdb if importable)
+  strict: false           # true = refuse the CSV / SQLite fallbacks (use on your own machine once installed)
+
+logging:
+  echo: true              # mirror JSON log lines to stdout
+
+privacy:
+  salt: "synthetic-demo-salt-v1"     # synthetic value; real deployments use a secret manager
+  hash_len: 12
+
+ingest:
+  attempts: 3
+  backoff_base_s: 0.5
+  real_sleep: false       # back-off is logged; set true to actually sleep
+  flaky_feed:             # simulated unreliable HRMS feed: fails the first N reads
+    name: hrms_leave.csv
+    fail_first_n: 2
+  parser_version: "parsers-v1.0"
+
+gates:
+  ruleset_version: "gates-v1.0"
+  stale_months: 12
+  conflict_min_diff: 2
+
+capacity:
+  baseline_hours_per_week: 6
+  fallback_hours_per_week: 4
+  working_weekdays: [0, 1, 2, 3, 4]   # Mon-Fri
+  horizon_days: 800                    # safety stop for the scheduler
+
+plan:
+  ruleset_version: "plan-v1.0"
+  checkpoint_working_days: 2
+  retrieval:
+    top_k: 5
+    min_similarity: 0.20
+  start_offset_days: 0                 # plan starts on the sim date (a working day)
+
+rubric:
+  scale_min: 1
+  scale_max: 5
+  pass_mean: 3.5
+  pass_min_criterion: 3
+
+features:
+  resume_claim_cap: 2                  # unverified resume claims count at most "working"
+  default_unsaid_level: 2
+  urgency_severity_per_week: 4
+  capacity_window_days: 28
+  load_window_days: 56
+
+fairness:
+  parity_max_gap: 0.05
+
+metrics_targets:
+  plan_relevance: 0.9
+  rubric_clarity: 1.0
+  schedule_update_latency_ms: 5000
+  auditability: 1.0
+
+drift:
+  jd_change_threshold: 0.20
+  slip_days_threshold: 5
+  slip_rate_threshold: 0.5
+
+chaos:
+  fail_stage: null        # set to a stage name in tests to prove fail-fast behaviour
+  mode: transient         # transient = fails `times` attempts then succeeds; hard = fails immediately
+  times: 2

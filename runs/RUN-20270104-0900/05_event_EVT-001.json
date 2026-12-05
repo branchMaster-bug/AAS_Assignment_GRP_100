@@ -1,0 +1,85 @@
+{
+  "approval": "PENDING_HUMAN_REVIEW",
+  "case_id": "CASE-1",
+  "changes": [
+    {
+      "module_id": "MOD-009",
+      "new_end": "2027-01-27",
+      "new_start": "2027-01-04",
+      "old_end": "2027-01-20",
+      "old_start": "2027-01-04",
+      "reason": "EVT-001: leave (0 h/week), 2027-01-18 to 2027-01-22"
+    },
+    {
+      "module_id": "MOD-017",
+      "new_end": "2027-02-10",
+      "new_start": "2027-01-28",
+      "old_end": "2027-02-03",
+      "old_start": "2027-01-21",
+      "reason": "EVT-001: leave (0 h/week), 2027-01-18 to 2027-01-22"
+    },
+    {
+      "module_id": "MOD-010",
+      "new_end": "2027-02-22",
+      "new_start": "2027-02-11",
+      "old_end": "2027-02-15",
+      "old_start": "2027-02-04",
+      "reason": "EVT-001: leave (0 h/week), 2027-01-18 to 2027-01-22"
+    },
+    {
+      "module_id": "MOD-003",
+      "new_end": "2027-03-11",
+      "new_start": "2027-02-23",
+      "old_end": "2027-03-04",
+      "old_start": "2027-02-16",
+      "reason": "EVT-001: leave (0 h/week), 2027-01-18 to 2027-01-22"
+    },
+    {
+      "module_id": "MOD-001",
+      "new_end": "2027-03-25",
+      "new_start": "2027-03-12",
+      "old_end": "2027-03-18",
+      "old_start": "2027-03-05",
+      "reason": "EVT-001: leave (0 h/week), 2027-01-18 to 2027-01-22"
+    },
+    {
+      "module_id": "MOD-002",
+      "new_end": "2027-04-15",
+      "new_start": "2027-03-30",
+      "old_end": "2027-04-08",
+      "old_start": "2027-03-23",
+      "reason": "EVT-001: leave (0 h/week), 2027-01-18 to 2027-01-22"
+    },
+    {
+      "module_id": "MOD-005",
+      "new_end": "2027-05-04",
+      "new_start": "2027-04-16",
+      "old_end": "2027-04-27",
+      "old_start": "2027-04-09",
+      "reason": "EVT-001: leave (0 h/week), 2027-01-18 to 2027-01-22"
+    },
+    {
+      "module_id": "MOD-004",
+      "new_end": "2027-05-25",
+      "new_start": "2027-05-05",
+      "old_end": "2027-05-18",
+      "old_start": "2027-04-28",
+      "reason": "EVT-001: leave (0 h/week), 2027-01-18 to 2027-01-22"
+    }
+  ],
+  "deadline_risk": false,
+  "employee_key": "EK-13ef44dd255c",
+  "event_id": "EVT-001",
+  "from_version": 1,
+  "hours_per_week": 0.0,
+  "kind": "LEAVE",
+  "modules_changed": 8,
+  "plan_id": "PLAN-EK-13ef44dd255c",
+  "received_at": "2027-01-11T10:00:00+05:30",
+  "status": "APPLIED",
+  "to_version": 2,
+  "window": [
+    "2027-01-18",
+    "2027-01-22"
+  ]
+}

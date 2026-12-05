@@ -1,0 +1,61 @@
+{
+  "bytes_ingested": 27395,
+  "files_by_category": {
+    "adhoc": 3,
+    "catalogues": 5,
+    "fairness": 1,
+    "labels": 1,
+    "profiles": 11,
+    "schedule": 4
+  },
+  "files_ingested": 25,
+  "labels_rows_routed_to_labels_store": 3,
+  "manifest_sha256": "18d11dce3ed4d1678e44614141a9e48041df41f8639fdd5407d96f85651febe3",
+  "records_by_doc_type": {
+    "appraisal": 3,
+    "catalogue_skills": 1,
+    "feedback360": 1,
+    "interview": 1,
+    "jd": 6,
+    "kt_document": 1,
+    "meeting_notes": 1,
+    "module": 19,
+    "poc_brief": 1,
+    "profile": 4,
+    "resume": 4,
+    "rubric": 4,
+    "schedule": 4,
+    "schedule_event": 3,
+    "transcript": 1,
+    "week1_note": 1
+  },
+  "records_total": 55,
+  "retries": [
+    {
+      "attempt": 1,
+      "backoff_s": 0.5,
+      "file": "feeds/hrms_leave.csv"
+    },
+    {
+      "attempt": 2,
+      "backoff_s": 1.0,
+      "file": "feeds/hrms_leave.csv"
+    }
+  ],
+  "run_id": "RUN-20270104-0900",
+  "sample_sources": [
+    "ATS",
+    "HRIS",
+    "HRMS",
+    "HRMS_EVENTS",
+    "JD_REPO",
+    "LMS",
+    "MEETINGS",
+    "OUTCOMES",
+    "PMO",
+    "SPRINT_CALENDAR",
+    "SYNTHETIC",
+    "TAXONOMY",
+    "WIKI"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "CATALOGUE",
+  "doc_type": "module",
+  "payload_masked": {
+    "description": "Apache Spark cost tuning, legacy cluster sizing and spark cost reports.",
+    "effective_date": "2025-08-01",
+    "hours": 8,
+    "module_id": "MOD-016",
+    "prereqs": [
+      "MOD-005"
+    ],
+    "reviewer_role": "manager",
+    "rubric_latest_version": 2,
+    "rubric_template_id": "RUB-DEMO",
+    "rubric_version": 1,
+    "skills": {
+      "SKILL-020": 3
+    },
+    "title": "Spark Cost Tuning (legacy edition)"
+  },
+  "reasons": [
+    "G03_STALE_VERSION: module effective date older than 12 months",
+    "G03_STALE_VERSION: rubric RUB-DEMO version 1 is not the latest (2)"
+  ],
+  "record_id": "MOD:MOD-016"
+}

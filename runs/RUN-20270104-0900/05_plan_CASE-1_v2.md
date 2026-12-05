@@ -1,0 +1,130 @@
+# Development plan - CASE-1 (ONBOARDING)
+
+Status: **PENDING_HUMAN_REVIEW**. This plan is a draft for a named human reviewer; the system makes no decision.
+
+- Employee key: `EK-13ef44dd255c`
+- Plan: `PLAN-EK-13ef44dd255c` version 2
+- Study capacity: 4.0 h/week (provisional: schedule feed missing)
+- Lineage: as_of=2027-01-04, catalogue_sha=11ac4ef120cf, feature_set=FS-4969eecd, last_event=EVT-001, plan_ruleset=plan-v1.0, recalculated_for=2027-01-11, run_id=RUN-20270104-0900
+
+| # | Module | Hours | Start | End | Checkpoint | Prerequisites | Gap skills | Reviewer |
+|---|--------|-------|-------|-----|------------|---------------|------------|----------|
+| 1 | MOD-009 Mainframe Batch and JCL Handoff | 10 | 2027-01-04 | 2027-01-27 | 2027-01-29 | - | SKILL-018 | sme_assessor |
+| 2 | MOD-017 Incident Management and On-call | 8 | 2027-01-28 | 2027-02-10 | 2027-02-12 | - | SKILL-017 | manager |
+| 3 | MOD-010 Stakeholder Communication for Engineers | 6 | 2027-02-11 | 2027-02-22 | 2027-02-24 | - | SKILL-011 | ld_partner |
+| 4 | MOD-003 Data Pipeline Foundations | 10 | 2027-02-23 | 2027-03-11 | 2027-03-15 | - | SKILL-019 | sme_assessor |
+| 5 | MOD-001 SQL Performance and Window Functions | 8 | 2027-03-12 | 2027-03-25 | 2027-03-29 | - | (prerequisite) | sme_assessor |
+| 6 | MOD-002 Dimensional Data Modelling | 10 | 2027-03-30 | 2027-04-15 | 2027-04-19 | MOD-001 | SKILL-003 | sme_assessor |
+| 7 | MOD-005 Apache Spark Fundamentals | 10 | 2027-04-16 | 2027-05-04 | 2027-05-06 | MOD-003 | SKILL-020 | sme_assessor |
+| 8 | MOD-004 Advanced Pipeline Orchestration and Reliability | 12 | 2027-05-05 | 2027-05-25 | 2027-05-27 | MOD-003 | SKILL-023 | manager |
+
+## Rubrics
+
+### MOD-009 Mainframe Batch and JCL Handoff
+
+Task: Complete a hands-on task for 'Mainframe Batch and JCL Handoff' covering Mainframe Batch; submit the working output and short notes.
+
+Criteria:
+1. Correctness of the solution
+2. Applies the concept to a realistic work scenario
+3. Quality and maintainability
+4. Explains trade-offs and decisions
+
+Score each criterion 1-5. Pass when the mean is at least 3.5 and no criterion is below 3.
+Reviewer: sme_assessor
+
+### MOD-017 Incident Management and On-call
+
+Task: Give a 15-minute demo for 'Incident Management and On-call' covering Incident Management to the named reviewer.
+
+Criteria:
+1. Working demo
+2. Clarity of explanation
+3. Handles reviewer questions
+4. Evidence of independent work
+
+Score each criterion 1-5. Pass when the mean is at least 3.5 and no criterion is below 3.
+Reviewer: manager
+
+### MOD-010 Stakeholder Communication for Engineers
+
+Task: Submit a work-based case for 'Stakeholder Communication for Engineers' covering Stakeholder Communication with feedback from one stakeholder.
+
+Criteria:
+1. Clarity of the case
+2. Evidence of behaviour change
+3. Stakeholder feedback
+4. Plan for continued practice
+
+Score each criterion 1-5. Pass when the mean is at least 3.5 and no criterion is below 3.
+Reviewer: ld_partner
+
+### MOD-003 Data Pipeline Foundations
+
+Task: Complete a hands-on task for 'Data Pipeline Foundations' covering Data Pipelines; submit the working output and short notes.
+
+Criteria:
+1. Correctness of the solution
+2. Applies the concept to a realistic work scenario
+3. Quality and maintainability
+4. Explains trade-offs and decisions
+
+Score each criterion 1-5. Pass when the mean is at least 3.5 and no criterion is below 3.
+Reviewer: sme_assessor
+
+### MOD-001 SQL Performance and Window Functions
+
+Task: Complete a hands-on task for 'SQL Performance and Window Functions' covering SQL; submit the working output and short notes.
+
+Criteria:
+1. Correctness of the solution
+2. Applies the concept to a realistic work scenario
+3. Quality and maintainability
+4. Explains trade-offs and decisions
+
+Score each criterion 1-5. Pass when the mean is at least 3.5 and no criterion is below 3.
+Reviewer: sme_assessor
+
+### MOD-002 Dimensional Data Modelling
+
+Task: Complete a hands-on task for 'Dimensional Data Modelling' covering Data Modelling; submit the working output and short notes.
+
+Criteria:
+1. Correctness of the solution
+2. Applies the concept to a realistic work scenario
+3. Quality and maintainability
+4. Explains trade-offs and decisions
+
+Score each criterion 1-5. Pass when the mean is at least 3.5 and no criterion is below 3.
+Reviewer: sme_assessor
+
+### MOD-005 Apache Spark Fundamentals
+
+Task: Complete a hands-on task for 'Apache Spark Fundamentals' covering Apache Spark; submit the working output and short notes.
+
+Criteria:
+1. Correctness of the solution
+2. Applies the concept to a realistic work scenario
+3. Quality and maintainability
+4. Explains trade-offs and decisions
+
+Score each criterion 1-5. Pass when the mean is at least 3.5 and no criterion is below 3.
+Reviewer: sme_assessor
+
+### MOD-004 Advanced Pipeline Orchestration and Reliability
+
+Task: Give a 15-minute demo for 'Advanced Pipeline Orchestration and Reliability' covering Observability to the named reviewer.
+
+Criteria:
+1. Working demo
+2. Clarity of explanation
+3. Handles reviewer questions
+4. Evidence of independent work
+
+Score each criterion 1-5. Pass when the mean is at least 3.5 and no criterion is below 3.
+Reviewer: manager
+
+## Warnings
+
+- Schedule feed missing: provisional plan at 4 h/week; refresh when the HRMS roster arrives.
+

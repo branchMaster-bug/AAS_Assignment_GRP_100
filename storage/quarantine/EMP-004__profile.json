@@ -1,0 +1,28 @@
+{
+  "case_id": "CASE-4",
+  "doc_type": "profile",
+  "payload_masked": {
+    "aadhaar": "[AADHAAR]",
+    "address": "[ADDR]",
+    "case_id": "CASE-4",
+    "current_jd_id": "JD-SDE-02",
+    "current_jd_version": 2,
+    "dob": "[DOB]",
+    "email": "[EMAIL]",
+    "employee_id": "EMP-004",
+    "full_name": "[NAME]",
+    "joining_date": "2027-03-01",
+    "pan": "[PAN]",
+    "phone": "[PHONE]",
+    "record_time": "2026-12-18",
+    "role_title": "Senior Data Engineer",
+    "target_jd_id": "JD-LDE-03",
+    "target_jd_version": null,
+    "track": "PROMOTION"
+  },
+  "reasons": [
+    "G02_MANDATORY_MISSING: missing field target_jd_version",
+    "G04_CONTRADICTORY_FIELDS: joining_date is in the future for an existing employee"
+  ],
+  "record_id": "EMP-004:profile"
+}

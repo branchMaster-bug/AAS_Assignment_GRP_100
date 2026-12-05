@@ -1,0 +1,47 @@
+{
+  "as_of": "2027-01-04",
+  "cohort": {
+    "group_parity_gap": 0.0,
+    "max_pair_gap": 0.0,
+    "mean_fitment_by_shift_group": {
+      "DAY": 0.616,
+      "ROTATIONAL": 0.616
+    },
+    "pair_gaps": {
+      "PAIR-01": 0.0,
+      "PAIR-02": 0.0,
+      "PAIR-03": 0.0,
+      "PAIR-04": 0.0,
+      "PAIR-05": 0.0,
+      "PAIR-06": 0.0,
+      "PAIR-07": 0.0,
+      "PAIR-08": 0.0,
+      "PAIR-09": 0.0,
+      "PAIR-10": 0.0
+    },
+    "pairs": 10
+  },
+  "counterfactual": {
+    "description": "leave, roster feed and calendar perturbed; fitment features compared",
+    "employees": [
+      {
+        "employee_key": "EK-13ef44dd255c",
+        "max_fitment_feature_change": 0.0,
+        "timeline_features_responded": true
+      },
+      {
+        "employee_key": "EK-5cc6de3bb47e",
+        "max_fitment_feature_change": 0.0,
+        "timeline_features_responded": true
+      },
+      {
+        "employee_key": "EK-b228414a3c8f",
+        "max_fitment_feature_change": 0.0,
+        "timeline_features_responded": true
+      }
+    ],
+    "max_fitment_feature_change": 0.0
+  },
+  "pass": true,
+  "threshold": 0.05
+}

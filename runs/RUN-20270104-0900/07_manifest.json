@@ -1,0 +1,278 @@
+{
+  "artefacts": [
+    {
+      "bytes": 1162,
+      "file": "01_ingest_summary.json",
+      "sha256": "644ecdb66220f527a98edff952e87a1e05a6db49385d6acf598e5ec6a324db72"
+    },
+    {
+      "bytes": 2316,
+      "file": "02_dpdp_controls.csv",
+      "sha256": "6dcde9dbebcb998ecb4e8efc29272a75ee86a23fc487805a3762609ce789a0e6"
+    },
+    {
+      "bytes": 3447,
+      "file": "02_gate_results.csv",
+      "sha256": "d384ae628ef01ff8e858880042d3be1686f420e55aa8fc7becda8ab723fb0152"
+    },
+    {
+      "bytes": 454,
+      "file": "02_gate_summary.json",
+      "sha256": "14d98fc0d5b7b8713078ea2f0cb0f4d7b1ffbc9a32e05170c28bb1d77263ae6a"
+    },
+    {
+      "bytes": 7173,
+      "file": "02_quarantine_report.csv",
+      "sha256": "88c4b488bd88ea76580df9b2aee739c212ad4fadda044ae9d857b4468be09952"
+    },
+    {
+      "bytes": 724,
+      "file": "02_rbac_matrix.csv",
+      "sha256": "152a73a65ee68679979ad5f24c9ed190bc177ed3619030db18ef4a70d36a87ce"
+    },
+    {
+      "bytes": 1184,
+      "file": "02_storage_summary.json",
+      "sha256": "3061df9dae243a03fe6cf51179fb7719c749db2d4810b7b663ea66948d4630f9"
+    },
+    {
+      "bytes": 1111,
+      "file": "03_fairness_check.json",
+      "sha256": "d7e1389787965935a0c7b2b74c8c1a0d4b8cbbf5badadfa944ebc77b1d3fbad3"
+    },
+    {
+      "bytes": 723,
+      "file": "03_features_offline.csv",
+      "sha256": "b58bc35f4634e6360f7efe9c5c52bed4aa9fc8eeaed7bae7ceee9ff1fb1ea138"
+    },
+    {
+      "bytes": 13721,
+      "file": "03_features_offline.parquet",
+      "sha256": "9e2abb3aa218694c08d7b38d0180de12bf2eeaa5ead4bc03033d2ae247fa5ba7"
+    },
+    {
+      "bytes": 1450,
+      "file": "03_gap_detail.csv",
+      "sha256": "c8e5268c98dc7167bfa6beb46b96c2ebc235c402b5a291d806fec49482263bec"
+    },
+    {
+      "bytes": 671,
+      "file": "03_leakage_check.json",
+      "sha256": "788244b5d08a516ba478d0d91586cf62aa7757e757ac71de92c2eef18cf4a055"
+    },
+    {
+      "bytes": 2830,
+      "file": "03_online_vs_offline_check.csv",
+      "sha256": "ec87f1d7b8551c41b24d2e1af80de483acef7055f4cf88c715c6a93f14ee3b38"
+    },
+    {
+      "bytes": 5229,
+      "file": "04_plan_CASE-1.md",
+      "sha256": "6049905e37509d93d91c24d29bccd3c7ce8bdca86217af838186e8dc5bb3d2d6"
+    },
+    {
+      "bytes": 3971,
+      "file": "04_plan_CASE-2.md",
+      "sha256": "d04404df76e1f56016415b6bb7af0c1075b9d2c944081bc7bd1ce4b3c8f51fe6"
+    },
+    {
+      "bytes": 2855,
+      "file": "04_plan_CASE-3.md",
+      "sha256": "d3d8003768ffd302b737a89ae1335ef5cecd82ef37cdec230d11c9feeb2ff106"
+    },
+    {
+      "bytes": 563,
+      "file": "04_plan_summary.csv",
+      "sha256": "32cbca2012c6eb9b9637eb50c45aab6523a4f89c11c9623ca57a90b2cb29fab2"
+    },
+    {
+      "bytes": 1194,
+      "file": "05_diff_CASE-1.csv",
+      "sha256": "c273981f42620429c46657987713e294d688f3eb2676acc25aa381f792770749"
+    },
+    {
+      "bytes": 747,
+      "file": "05_diff_CASE-2.csv",
+      "sha256": "3c989c9b388f19bfb246b86292f791f8d783c4a9e06f3b78495b73f4fffe56e0"
+    },
+    {
+      "bytes": 481,
+      "file": "05_diff_CASE-3.csv",
+      "sha256": "bbad35e7287fbda79eccb71be3c097bafbdef71fc992eb35d379a5d140b4b903"
+    },
+    {
+      "bytes": 2367,
+      "file": "05_event_EVT-001.json",
+      "sha256": "220a170c741896d0737068c6c705ea25e2cbd1e06c44c40ebcda5a827c6d39e9"
+    },
+    {
+      "bytes": 1623,
+      "file": "05_event_EVT-002.json",
+      "sha256": "c8a367fdb5cf95f180be9fa3cf088f9f2bae9b5172276e15615adf65cbd6a413"
+    },
+    {
+      "bytes": 1150,
+      "file": "05_event_EVT-003.json",
+      "sha256": "7351caa086d1b0137904d7e1fecacef349423d76d62922055b970947a9bb925b"
+    },
+    {
+      "bytes": 5278,
+      "file": "05_plan_CASE-1_v2.md",
+      "sha256": "55923eb9a9ec3c74f9a7a249b9dd9867bb9fb3bd7d4367e491401509302db53b"
+    },
+    {
+      "bytes": 4020,
+      "file": "05_plan_CASE-2_v2.md",
+      "sha256": "8a4df42834ed9490cf20f957771d5c447d5fa00daee946d8c60367b11124e2f6"
+    },
+    {
+      "bytes": 2977,
+      "file": "05_plan_CASE-3_v2.md",
+      "sha256": "b8a9f0ecdb236c207ceb7950d7951ac67436b40d74868ba92284a945b12cf530"
+    },
+    {
+      "bytes": 3048,
+      "file": "06_before_after_summary.md",
+      "sha256": "bd23bfe882df62cb9b4077fe058996e5ecc044db446d13908c1c62ec0f83e5d0"
+    },
+    {
+      "bytes": 1989,
+      "file": "06_drift_report.json",
+      "sha256": "405732da9a6cc9fd24bcb7802413d3421d25f4f055f6ebd96ef39a037791eb99"
+    },
+    {
+      "bytes": 1086,
+      "file": "06_metrics.json",
+      "sha256": "ce29ba0e089faa671b305794d91c79a02e88d18a25980bdb192a065c4228fdd5"
+    },
+    {
+      "bytes": 30562,
+      "file": "audit.log",
+      "sha256": "797f06ca0f4e64d94815c1d2483e89bdb6d069ac8def82be81e713831b153a76"
+    },
+    {
+      "bytes": 18232,
+      "file": "pipeline.log",
+      "sha256": "1fba2c6fb92abce7cb2eb0e1ece94b4a1d9c26eb38cd8fb19dd48b042801dc11"
+    }
+  ],
+  "engines": {
+    "gold": "duckdb",
+    "silver": "parquet"
+  },
+  "environment": {
+    "pandas": "3.1.2",
+    "python": "3.13.18",
+    "pyyaml": "6.0.4",
+    "sklearn": "1.9.1"
+  },
+  "error": "",
+  "failed_stage": "",
+  "mode": "batch",
+  "note": "timing.json is excluded from hashes (wall-clock measurements).",
+  "plans": [
+    {
+      "approval": "PENDING_HUMAN_REVIEW",
+      "event": "",
+      "plan_id": "PLAN-EK-13ef44dd255c",
+      "version": 1
+    },
+    {
+      "approval": "PENDING_HUMAN_REVIEW",
+      "event": "EVT-001",
+      "plan_id": "PLAN-EK-13ef44dd255c",
+      "version": 2
+    },
+    {
+      "approval": "PENDING_HUMAN_REVIEW",
+      "event": "",
+      "plan_id": "PLAN-EK-5cc6de3bb47e",
+      "version": 1
+    },
+    {
+      "approval": "PENDING_HUMAN_REVIEW",
+      "event": "EVT-003",
+      "plan_id": "PLAN-EK-5cc6de3bb47e",
+      "version": 2
+    },
+    {
+      "approval": "PENDING_HUMAN_REVIEW",
+      "event": "",
+      "plan_id": "PLAN-EK-b228414a3c8f",
+      "version": 1
+    },
+    {
+      "approval": "PENDING_HUMAN_REVIEW",
+      "event": "EVT-002",
+      "plan_id": "PLAN-EK-b228414a3c8f",
+      "version": 2
+    }
+  ],
+  "run_id": "RUN-20270104-0900",
+  "seed": 42,
+  "sim_now": "2027-01-04T09:00:00+05:30",
+  "stages": [
+    {
+      "n_in": 25,
+      "n_out": 55,
+      "n_quarantined": 0,
+      "ok": true,
+      "stage": "ingest"
+    },
+    {
+      "n_in": 55,
+      "n_out": 50,
+      "n_quarantined": 5,
+      "ok": true,
+      "stage": "gates"
+    },
+    {
+      "n_in": 17,
+      "n_out": 17,
+      "n_quarantined": 0,
+      "ok": true,
+      "stage": "storage"
+    },
+    {
+      "n_in": 3,
+      "n_out": 3,
+      "n_quarantined": 0,
+      "ok": true,
+      "stage": "features"
+    },
+    {
+      "n_in": 3,
+      "n_out": 3,
+      "n_quarantined": 1,
+      "ok": true,
+      "stage": "plans"
+    },
+    {
+      "n_in": 3,
+      "n_out": 3,
+      "n_quarantined": 0,
+      "ok": true,
+      "stage": "schedule"
+    },
+    {
+      "n_in": 0,
+      "n_out": 3,
+      "n_quarantined": 0,
+      "ok": true,
+      "stage": "evidence"
+    }
+  ],
+  "status": "COMPLETED",
+  "versions": {
+    "code": "CODE-53d45a19bda12068",
+    "config": "CFG-93fd7b09e80a",
+    "dataset": "DS-1513147f344b88f9",
+    "parser": "parsers-v1.0",
+    "rules": {
+      "features": "FS-4969eecd+9d7ca227a5123745",
+      "gates": "gates-v1.0+d57126f5d5e4a884",
+      "plan": "plan-v1.0+eddede6d43c802a2",
+      "schedule": "d311190581e6253a"
+    }
+  }
+}

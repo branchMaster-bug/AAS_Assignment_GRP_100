@@ -1,0 +1,40 @@
+{
+  "case_id": "CASE-4",
+  "doc_type": "appraisal",
+  "payload_masked": {
+    "rows": [
+      {
+        "comment": "Strong Python. Reach [NAME] at [EMAIL] or [PHONE] for details.",
+        "event_time": "2026-11-30",
+        "polarity": "STRENGTH",
+        "rating": 4,
+        "row": 25,
+        "skill_id": "SKILL-001",
+        "source": "APPRAISAL"
+      },
+      {
+        "comment": "Rating typed incorrectly.",
+        "event_time": "2026-11-30",
+        "polarity": "STRENGTH",
+        "rating": 7,
+        "row": 26,
+        "skill_id": "SKILL-002",
+        "source": "APPRAISAL"
+      },
+      {
+        "comment": "Marked as a strength but scored zero.",
+        "event_time": "2026-11-30",
+        "polarity": "STRENGTH",
+        "rating": 0,
+        "row": 27,
+        "skill_id": "SKILL-011",
+        "source": "APPRAISAL"
+      }
+    ]
+  },
+  "reasons": [
+    "G01_SCHEMA_INVALID: row 26 $.rating:maximum",
+    "G04_CONTRADICTORY_FIELDS: row 27 STRENGTH with rating 0"
+  ],
+  "record_id": "EMP-004:appraisal"
+}

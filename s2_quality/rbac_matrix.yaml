@@ -1,0 +1,126 @@
+# === s2_quality --- Owner: C --- contract v1 ===
+# Role x field allow-list. Default is deny. "employee" sees own records only, "manager" sees direct
+# reports only (scope below); every other role is organisation-wide for the fields listed.
+scope:
+  employee: self
+  manager: team
+  ld_partner: assigned_cases
+  sme_assessor: assigned_modules
+  hr_admin: all
+  promo_committee: nominated_candidates
+
+allow:
+  employee:
+    - pii_raw               # DPDP right of access: own personal data
+    - resume_text
+    - appraisal_ratings
+    - appraisal_comments
+    - week1_notes
+    - poc_brief
+    - availability_hours
+    - leave_details
+    - calendar_details
+    - gap_scores
+    - fitment_score
+    - plan
+    - rubric
+    - timeline
+    - timeline_diff
+  manager:
+    - resume_text
+    - interview_ratings
+    - interview_comments
+    - appraisal_ratings
+    - appraisal_comments
+    - week1_notes
+    - adhoc_documents
+    - poc_brief
+    - availability_hours
+    - gap_scores
+    - fitment_score
+    - plan
+    - rubric
+    - timeline
+    - timeline_diff
+  ld_partner:
+    - interview_ratings
+    - appraisal_ratings
+    - week1_notes
+    - adhoc_documents
+    - poc_brief
+    - availability_hours
+    - gap_scores
+    - fitment_score
+    - plan
+    - rubric
+    - timeline
+    - timeline_diff
+    - quarantine_report
+    - feature_registry
+  sme_assessor:
+    - poc_brief
+    - plan
+    - rubric
+    - timeline
+  hr_admin:
+    - pii_raw
+    - resume_text
+    - interview_ratings
+    - interview_comments
+    - appraisal_ratings
+    - appraisal_comments
+    - feedback360_comments
+    - week1_notes
+    - adhoc_documents
+    - poc_brief
+    - availability_hours
+    - leave_details
+    - shift_group
+    - gap_scores
+    - fitment_score
+    - plan
+    - rubric
+    - timeline
+    - timeline_diff
+    - quarantine_report
+    - audit_log
+    - outcomes
+  promo_committee:
+    - resume_text
+    - appraisal_ratings
+    - appraisal_comments
+    - feedback360_comments
+    - promo_committee_inputs
+    - gap_scores
+    - fitment_score
+    - plan
+    - rubric
+    - timeline
+    - outcomes
+
+fields:   # every field the matrix knows about (so a typo cannot silently mean "denied by default")
+  - pii_raw
+  - resume_text
+  - interview_ratings
+  - interview_comments
+  - appraisal_ratings
+  - appraisal_comments
+  - feedback360_comments
+  - promo_committee_inputs
+  - week1_notes
+  - adhoc_documents
+  - poc_brief
+  - availability_hours
+  - leave_details
+  - calendar_details
+  - shift_group
+  - gap_scores
+  - fitment_score
+  - plan
+  - rubric
+  - timeline
+  - timeline_diff
+  - quarantine_report
+  - feature_registry
+  - audit_log
+  - outcomes

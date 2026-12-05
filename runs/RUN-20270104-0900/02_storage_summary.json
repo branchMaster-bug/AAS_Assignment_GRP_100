@@ -1,0 +1,55 @@
+{
+  "layers": {
+    "bronze": {
+      "format": "verbatim files + manifest.jsonl + records.jsonl",
+      "location": "storage/bronze"
+    },
+    "gold_olap": {
+      "engine": "duckdb",
+      "location": "storage/gold",
+      "tables": 17
+    },
+    "oltp": {
+      "engine": "sqlite",
+      "identity_rows": 3,
+      "location": "storage/oltp.sqlite"
+    },
+    "silver": {
+      "format": "parquet",
+      "location": "storage/silver",
+      "tables": {
+        "calendar": 3,
+        "documents": 8,
+        "employees": 3,
+        "events": 3,
+        "evidence": 60,
+        "jd_skills": 56,
+        "leave": 1,
+        "manifest": 25,
+        "mentions": 20,
+        "module_prereqs": 9,
+        "module_skills": 22,
+        "modules": 18,
+        "poc_targets": 5,
+        "rubrics": 4,
+        "sched_feed": 3,
+        "shift": 2,
+        "skills": 25
+      }
+    },
+    "vector": {
+      "by_type": {
+        "jd": 4,
+        "kt_document": 1,
+        "meeting_notes": 1,
+        "module": 18,
+        "poc_brief": 1,
+        "rubric": 4
+      },
+      "documents": 29,
+      "engine": "tfidf-sklearn",
+      "location": "storage/vector",
+      "vocabulary": 269
+    }
+  }
+}

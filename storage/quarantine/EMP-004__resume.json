@@ -1,0 +1,35 @@
+{
+  "case_id": "CASE-4",
+  "doc_type": "resume",
+  "payload_masked": {
+    "claims": [
+      {
+        "cue": "advanced",
+        "level": 3,
+        "skill_id": "SKILL-001"
+      },
+      {
+        "cue": "advanced",
+        "level": 3,
+        "skill_id": "SKILL-002"
+      },
+      {
+        "cue": "strong",
+        "level": 3,
+        "skill_id": "SKILL-019"
+      }
+    ],
+    "header": {
+      "doc_type": "resume",
+      "employee_id": "EMP-004",
+      "event_time": "2026-06-10",
+      "source_system": "HRIS"
+    },
+    "sensitivity": "",
+    "text": "# [NAME]\nEmail: [EMAIL] | Phone: [PHONE]\nPAN: [PAN]  Aadhaar: [AADHAAR]\nAddress: [ADDR]\nDOB: [DOB]\n\n## Summary\nSenior data engineer with 7 years of experience.\n\n## Skills and experience\n- Advanced Python and SQL.\n- Strong data pipelines experience.\n"
+  },
+  "reasons": [
+    "G00_BUNDLE_HELD: profile record quarantined; employee bundle held"
+  ],
+  "record_id": "EMP-004:resume"
+}

@@ -1,0 +1,9 @@
+employee_id,source,skill_id,rating,polarity,comment,event_time
+EMP-001,INTERVIEW,SKILL-001,3,STRENGTH,Clean Python and wrote tests unprompted. Sanjay noted good habits.,2026-12-10
+EMP-001,INTERVIEW,SKILL-002,3,STRENGTH,Solid joins and window functions.,2026-12-10
+EMP-001,INTERVIEW,SKILL-007,3,STRENGTH,Comfortable with branching and review flow.,2026-12-10
+EMP-001,INTERVIEW,SKILL-019,2,GAP,Has built simple ETL but no orchestration experience.,2026-12-10
+EMP-001,INTERVIEW,SKILL-003,1,GAP,Limited dimensional modelling.,2026-12-10
+EMP-001,INTERVIEW,SKILL-020,1,GAP,Has only read about Spark.,2026-12-10
+EMP-001,INTERVIEW,SKILL-009,2,GAP,"Unit tests yes, integration tests not yet.",2026-12-10
+EMP-001,INTERVIEW,SKILL-023,0,GAP,No monitoring experience.,2026-12-10

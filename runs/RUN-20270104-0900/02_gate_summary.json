@@ -1,0 +1,25 @@
+{
+  "pass": 46,
+  "pass_with_warning": 4,
+  "quarantine": 5,
+  "records": 55,
+  "ruleset_version": "gates-v1.0",
+  "silver_rows": {
+    "calendar": 3,
+    "documents": 8,
+    "employees": 3,
+    "events": 3,
+    "evidence": 60,
+    "jd_skills": 56,
+    "leave": 1,
+    "mentions": 20,
+    "module_prereqs": 9,
+    "module_skills": 22,
+    "modules": 18,
+    "poc_targets": 5,
+    "rubrics": 4,
+    "sched_feed": 3,
+    "shift": 2,
+    "skills": 25
+  }
+}

@@ -1,0 +1,127 @@
+# === s3_features --- Owner: D --- contract v1 ===
+# Feature registry / metadata store. One row per feature. Validated on every run (registry.py):
+#  - names match exactly what transforms.py computes
+#  - no source may be an outcome (labels) table
+#  - a feature with a schedule source (leave, shift, calendar, sched_feed, events) must be timeline_only
+#  - a fitment-scoped feature must have no schedule source (leave / shift / travel never touch fit)
+registry_version: "1.0"
+features:
+  - name: fitment_score
+    group: fitment_gap
+    sources: [employees, jd_skills, evidence, mentions, poc_targets]
+    formula: "sum(importance * min(current, required) / required) / sum(importance), 2 d.p."
+    owner: D
+    fairness_scope: fitment
+    leakage_note: "Evidence rows with event_time > as_of are excluded; no outcome table is read."
+  - name: req_skill_count
+    group: fitment_gap
+    sources: [employees, jd_skills, mentions, poc_targets]
+    formula: "count of required skills for the track (target JD, plus Week-1 unsaid skills, or PoC target stack)"
+    owner: D
+    fairness_scope: fitment
+    leakage_note: "Catalogue rows limited to effective_date <= as_of."
+  - name: gap_skill_count
+    group: fitment_gap
+    sources: [employees, jd_skills, evidence, mentions, poc_targets]
+    formula: "count of required skills with gap > 0"
+    owner: D
+    fairness_scope: fitment
+    leakage_note: "As fitment_score."
+  - name: gap_total_severity
+    group: fitment_gap
+    sources: [employees, jd_skills, evidence, mentions, poc_targets]
+    formula: "sum(max(0, required - current) * importance)"
+    owner: D
+    fairness_scope: fitment
+    leakage_note: "As fitment_score."
+  - name: interview_strength_index
+    group: fitment_gap
+    sources: [evidence]
+    formula: "mean rating of latest STRENGTH rows per (source, skill) / 4"
+    owner: D
+    fairness_scope: fitment
+    leakage_note: "Only interview, appraisal, 360 and mentor rows dated <= as_of."
+  - name: improvement_severity
+    group: fitment_gap
+    sources: [evidence]
+    formula: "mean of (4 - rating) / 4 over latest GAP rows per (source, skill)"
+    owner: D
+    fairness_scope: fitment
+    leakage_note: "As interview_strength_index."
+  - name: unsaid_responsibility_delta
+    group: fitment_gap
+    sources: [mentions, evidence, jd_skills]
+    formula: "sum of severity over skills labelled NEW_RESPONSIBILITY in Week-1 notes and KT documents (ONBOARDING only)"
+    owner: D
+    fairness_scope: fitment
+    leakage_note: "Notes dated <= as_of only; PoC and committee documents never contribute."
+  - name: unsaid_conflict_count
+    group: fitment_gap
+    sources: [mentions, jd_skills]
+    formula: "distinct skills labelled CONFLICTS_JD (note level differs from the JD by >= 2)"
+    owner: D
+    fairness_scope: fitment
+    leakage_note: "As unsaid_responsibility_delta."
+  - name: promotion_readiness_gap
+    group: fitment_gap
+    sources: [employees, jd_skills, evidence]
+    formula: "1 - fitment_score for PROMOTION track, else 0"
+    owner: D
+    fairness_scope: fitment
+    leakage_note: "Promotion outcomes live in the labels store and are never read."
+  - name: stack_delta_count
+    group: fitment_gap
+    sources: [poc_targets, evidence]
+    formula: "count of PoC target skills with gap > 0 (STACK_SHIFT only)"
+    owner: D
+    fairness_scope: fitment
+    leakage_note: "PoC results (labels store) are never read."
+  - name: stack_delta_severity
+    group: fitment_gap
+    sources: [poc_targets, evidence]
+    formula: "sum of severity over PoC target skills"
+    owner: D
+    fairness_scope: fitment
+    leakage_note: "As stack_delta_count."
+  - name: ramp_up_urgency
+    group: fitment_gap
+    sources: [poc_targets, evidence]
+    formula: "min(1, stack_delta_severity / (urgency_severity_per_week * weeks_to_PoC_deadline)); weeks floor 1"
+    owner: D
+    fairness_scope: fitment
+    leakage_note: "Deadline comes from the PoC brief dated <= as_of, not from leave or calendar data."
+  - name: weekly_hours_baseline
+    group: schedule_capacity
+    sources: [sched_feed]
+    formula: "6 h/week baseline, 4 h/week fallback when the HRMS roster has no entry"
+    owner: D
+    fairness_scope: timeline_only
+    leakage_note: "Static configuration plus feed presence flag."
+  - name: schedule_feed_present
+    group: schedule_capacity
+    sources: [sched_feed]
+    formula: "1 if the employee has an HRMS roster entry, else 0"
+    owner: D
+    fairness_scope: timeline_only
+    leakage_note: "Static flag."
+  - name: avail_hours_next_4w
+    group: schedule_capacity
+    sources: [sched_feed, leave]
+    formula: "sum of study minutes over the next 28 days / 60 (leave days = 0, part weeks pro-rata)"
+    owner: D
+    fairness_scope: timeline_only
+    leakage_note: "Leave rows recorded <= as_of only."
+  - name: high_load_weeks_next_8w
+    group: schedule_capacity
+    sources: [calendar]
+    formula: "distinct ISO weeks in the next 56 days that overlap a HIGH-load calendar window"
+    owner: D
+    fairness_scope: timeline_only
+    leakage_note: "Calendar rows recorded <= as_of only."
+  - name: prereq_depth_max
+    group: schedule_capacity
+    sources: [module_prereqs, module_skills, modules]
+    formula: "max prerequisite-chain depth over catalogue modules that teach a gap skill"
+    owner: D
+    fairness_scope: fitment
+    leakage_note: "Catalogue rows with effective_date <= as_of."
