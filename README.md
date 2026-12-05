@@ -12,6 +12,11 @@ An end-to-end, reproducible pipeline for an AI-enabled Learning and Development 
 
 All data is synthetic. The simulated "today" is `2027-01-04T09:00+05:30`, a logical clock: the code never reads the wall clock. The seed is 42.
 
+## Design documents
+
+- [`docs/CONOPS.md`](docs/CONOPS.md): concept of operations (brief Task 1): journeys, personas, human-AI posture, must-not-do boundaries with the code or test that enforces each, run modes, data-source map, success metrics.
+- [`docs/TOOLS.md`](docs/TOOLS.md): every tool choice with its justification, production replacement and accepted trade-offs.
+
 ## Run it
 
 The environment is managed with [uv](https://docs.astral.sh/uv/):
