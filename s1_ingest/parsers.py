@@ -68,8 +68,14 @@ class SkillLexicon:
         return found
 
     def by_text(self, text: str) -> str | None:
-        hits = self.find(text)
-        return hits[0][0] if hits else None
+        """Skill a short label names: the longest matching term wins, then the earliest one.
+        'Terraform on Azure' is Infrastructure as Code, not Azure Cloud Services."""
+        best = None
+        for sid, pat in self._pats:
+            m = pat.search(text)
+            if m and (best is None or (len(m.group(0)), -m.start()) > best[0]):
+                best = ((len(m.group(0)), -m.start()), sid)
+        return best[1] if best else None
 
 
 def sentences(body: str) -> list[tuple[int, str]]:
@@ -147,6 +153,13 @@ def parse_target_stack(body: str, lex: SkillLexicon) -> list[dict]:
         if sid:
             rows.append({"skill_id": sid, "required_level": int(m.group(2)), "importance": int(m.group(3))})
     return rows
+
+
+def unmapped_targets(body: str, lex: SkillLexicon) -> list[str]:
+    """Target-stack labels that match no skill in the taxonomy. They must not be dropped silently:
+    the plan would then miss a required skill (the gate quarantines the brief instead)."""
+    return [m.group(1).strip() for m in (_TARGET_RE.match(line) for line in body.splitlines())
+            if m and lex.by_text(m.group(1)) is None]
 
 
 def reconcile(mentions: list[dict], jd_levels: dict | None, default_level: int,

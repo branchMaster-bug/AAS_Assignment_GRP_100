@@ -176,6 +176,8 @@ def check_unstructured(rec: dict, ctx: Ctx) -> list[Finding]:
             out.append(_q("G02", "PoC brief has no valid deadline"))
         if not p.get("target_stack"):
             out.append(_q("G02", "PoC brief has no target stack"))
+        if p.get("unmapped_targets"):
+            out.append(_q("G01", "PoC target skill not in the skill taxonomy: " + "; ".join(p["unmapped_targets"])))
     return out
 
 
