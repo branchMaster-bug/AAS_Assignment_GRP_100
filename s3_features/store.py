@@ -7,7 +7,9 @@ values are produced. The offline table, the online store and an on-demand recomp
 """
 from __future__ import annotations
 
+import re
 from datetime import date, timedelta
+from pathlib import Path
 
 import pandas as pd
 
@@ -90,8 +92,10 @@ class Loader:
                          (emp["target_jd_id"], int(emp["target_jd_version"])), time_col="effective_date")
         mods = self.modules()
         leave_days = set()
+        ignored = {t.upper() for t in self.cfg["capacity"].get("leave_ignored_types", [])}
         for _, r in lv.iterrows():
-            leave_days.update(_days(r["start_date"], r["end_date"]))
+            if str(r.get("leave_type", "")).upper() not in ignored:       # cancelled/rejected leave frees the days
+                leave_days.update(_days(r["start_date"], r["end_date"]))
         deadline = str(poc["deadline"].max()) if len(poc) else ""
         used = ["employees", "evidence", "mentions"]
         used += ["jd_skills"] if len(jd) else []
@@ -179,6 +183,11 @@ def build_features(run_id: str, cfg: dict, as_of: str | None = None) -> StageRes
     write_json(lg.run_dir / "03_fairness_check.json", fair)
     if mism:
         raise StageError("online/offline feature mismatch: %d cells" % mism)
+    if not fair["pass"]:
+        raise StageError("fairness check failed (parity gap %s, limit %s): plans are not generated" % (
+            fair["cohort"]["group_parity_gap"], fair["threshold"]))
+    if not leak["pass"]:
+        raise StageError("leakage check failed: %s" % (leak["registry_violations"] or leak["feature_code_label_references"]))
     lg.log(STAGE, "INFO", "features_end", "", "employees=%d gaps=%d mismatches=%d fairness_pass=%s" % (
         len(rows), len(gap_rows), mism, fair["pass"]))
     outs = [name, "03_gap_detail.csv", "03_online_vs_offline_check.csv", "03_leakage_check.json", "03_fairness_check.json"]
@@ -245,6 +254,20 @@ def online_offline_check(cfg: dict, asof: date, off: pd.DataFrame) -> pd.DataFra
 
 
 # --- leakage ------------------------------------------------------------------------------
+_LABEL_READ = re.compile(r'labels_path\(|labels\.csv|open_labels\((?!"features")')
+
+
+def label_references(folder: Path | None = None) -> list[str]:
+    """file:line of every place in the feature code that could reach the labels store (the guard probe excepted)."""
+    folder = Path(folder or Path(__file__).resolve().parent)
+    hits = []
+    for p in sorted(folder.glob("*.py")):
+        for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            if _LABEL_READ.search(line) and not line.lstrip().startswith(("#", "_LABEL_READ")):
+                hits.append("%s:%d" % (p.name, n))
+    return hits
+
+
 def leakage_report(cfg: dict, asof: date, reg: dict, excluded: dict, totals: dict) -> dict:
     guard_ok = False
     try:
@@ -252,16 +275,18 @@ def leakage_report(cfg: dict, asof: date, reg: dict, excluded: dict, totals: dic
     except LeakageError:
         guard_ok = True
     problems = reg_mod.validate_registry(reg, FEATURE_NAMES)
+    refs = label_references()
     return {
         "as_of": asof.isoformat(),
         "rule": "event_time <= as_of for every transactional table; catalogue rows effective_date <= as_of",
         "rows_total": {k: totals[k] for k in sorted(totals)},
         "rows_excluded_after_as_of": {k: excluded[k] for k in sorted(excluded)},
-        "labels_store_read_by_features": False,
+        "labels_store_read_by_features": bool(refs),          # measured: static scan of s3_features/*.py
+        "feature_code_label_references": refs,
         "labels_guard_blocks_feature_code": guard_ok,
         "registry_violations": problems,
         "feature_set_version": reg_mod.feature_set_version(),
-        "pass": bool(guard_ok and not problems),
+        "pass": bool(guard_ok and not problems and not refs),
     }
 
 

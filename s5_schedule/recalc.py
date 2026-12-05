@@ -13,7 +13,7 @@ from __future__ import annotations
 import copy
 from datetime import date, timedelta
 
-from common.capacity import CapacityModel, ModuleSpec, Override, schedule
+from common.capacity import CapacityModel, ModuleSpec, Override, calendar_overrides, schedule
 from common.contracts import APPROVAL_PENDING, Plan, ScheduleEvent, StageError, TimelineDiff
 
 
@@ -21,11 +21,11 @@ def _days(start: date, end: date) -> list:
     return [start + timedelta(days=i) for i in range((end - start).days + 1)]
 
 
-def build_capacity(cfg: dict, baseline: float, base_leave: set, events: list) -> CapacityModel:
-    """Baseline + known leave + the effect of every applied schedule event.
+def build_capacity(cfg: dict, baseline: float, base_leave: set, events: list, calendar: list = ()) -> CapacityModel:
+    """Baseline + known leave + known HIGH-load calendar windows + every applied schedule event.
     hours_per_week == 0 means leave (non-working days); otherwise a reduced-hours window."""
     c = cfg["capacity"]
-    leave, overrides = set(base_leave), []
+    leave, overrides = set(base_leave), calendar_overrides(list(calendar), c["high_load_hours_per_week"])
     for ev in sorted(events, key=lambda e: (e.received_at, e.event_id)):
         if ev.hours_per_week <= 0:
             leave.update(_days(ev.start, ev.end))
@@ -43,7 +43,8 @@ def recalculate(plan: Plan, event: ScheduleEvent, recv_day: date, old_cap: Capac
             frozen[it.module_id] = (it.start, it.end, it.checkpoint)
         elif it.start < recv_day:
             anchors[it.module_id] = it.start
-            progress[it.module_id] = old_cap.minutes_between(it.start, recv_day - timedelta(days=1))
+            # study done so far, under the new capacity: a backdated leave removes time that was never studied
+            progress[it.module_id] = new_cap.minutes_between(it.start, recv_day - timedelta(days=1))
             floor[it.module_id] = (it.start, it.end)
         else:
             floor[it.module_id] = (it.start, it.end)
@@ -68,6 +69,15 @@ def recalculate(plan: Plan, event: ScheduleEvent, recv_day: date, old_cap: Capac
         it.start, it.end, it.checkpoint = s, e, c
         if it.module_id in frozen and it.status != "SHIFTED":
             it.status = "DONE"
+    if event.start < recv_day:
+        p2.warnings = sorted(set(p2.warnings) | {
+            "%s starts %s but was received %s (backdated): study time already counted was reduced; confirm "
+            "progress with the employee." % (event.event_id, event.start, recv_day)})
+    if event.new_deadline and event.new_deadline != p2.deadline:
+        p2.warnings = [w for w in p2.warnings if not w.startswith("Deadline moved")]
+        p2.warnings.append("Deadline moved from %s to %s by %s." % (p2.deadline or "none", event.new_deadline,
+                                                                    event.event_id))
+        p2.deadline = event.new_deadline
     if p2.deadline:
         p2.deadline_risk = bool(max(i.checkpoint for i in p2.items) > date.fromisoformat(p2.deadline))
         p2.warnings = [w for w in p2.warnings if not w.startswith("Deadline risk")]

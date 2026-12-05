@@ -1,5 +1,5 @@
 {
-  "bytes_ingested": 27395,
+  "bytes_ingested": 27785,
   "files_by_category": {
     "adhoc": 3,
     "catalogues": 5,
@@ -10,7 +10,7 @@
   },
   "files_ingested": 25,
   "labels_rows_routed_to_labels_store": 3,
-  "manifest_sha256": "18d11dce3ed4d1678e44614141a9e48041df41f8639fdd5407d96f85651febe3",
+  "manifest_sha256": "74f1dcce846ae44f2c319938a58e863133ec199cad2444f8d93475ba4affb72d",
   "records_by_doc_type": {
     "appraisal": 3,
     "catalogue_skills": 1,
@@ -25,11 +25,11 @@
     "resume": 4,
     "rubric": 4,
     "schedule": 4,
-    "schedule_event": 3,
+    "schedule_event": 5,
     "transcript": 1,
     "week1_note": 1
   },
-  "records_total": 55,
+  "records_total": 57,
   "retries": [
     {
       "attempt": 1,

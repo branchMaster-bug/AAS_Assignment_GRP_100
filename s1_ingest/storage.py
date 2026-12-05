@@ -22,7 +22,9 @@ from s1_ingest.vector import build_index
 STAGE = "s1_ingest"
 
 
-def materialize(run_id: str, cfg: dict) -> StageResult:
+def materialize(run_id: str, cfg: dict, keep_history: bool = False) -> StageResult:
+    """Rebuild Gold, Vector and the OLTP identity map from Silver. keep_history=True (on-demand) keeps
+    plans, versions, diffs, applied events and reviews; batch runs start them fresh."""
     lg = get_logger(run_id)
     lg.log(STAGE, "INFO", "materialize_start", "", "gold=%s silver=%s" % (gold_engine(cfg), silver_format(cfg)))
     gold = Gold(cfg, create=True)
@@ -40,9 +42,11 @@ def materialize(run_id: str, cfg: dict) -> StageResult:
     vec = build_index(cfg)
 
     con = oltp.connect(cfg)
-    con.executescript("DROP TABLE IF EXISTS identity_map; DROP TABLE IF EXISTS plans; DROP TABLE IF EXISTS plan_items;"
-                      "DROP TABLE IF EXISTS timeline_diffs; DROP TABLE IF EXISTS events_applied;"
-                      "DROP TABLE IF EXISTS online_features; DROP TABLE IF EXISTS online_gaps;")
+    con.executescript("DROP TABLE IF EXISTS identity_map; DROP TABLE IF EXISTS online_features;"
+                      "DROP TABLE IF EXISTS online_gaps;")
+    if not keep_history:
+        con.executescript("DROP TABLE IF EXISTS plans; DROP TABLE IF EXISTS plan_items; DROP TABLE IF EXISTS reviews;"
+                          "DROP TABLE IF EXISTS timeline_diffs; DROP TABLE IF EXISTS events_applied;")
     oltp.init_schema(con)
     emp = read_table(cfg, "employees")
     key_to_raw = {}

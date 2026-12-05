@@ -17,13 +17,15 @@ from common.contracts import (LABEL_CONFLICTS_JD, LABEL_MATCHES_JD, LABEL_NEW_RE
                               LABEL_UNRECONCILED)
 
 LEVEL_CUES = {
-    1: ["basic", "beginner", "aware", "awareness", "exposure", "familiar", "limited", "novice", "some"],
+    1: ["basic", "beginner", "aware", "awareness", "exposure", "familiar", "limited", "novice"],
     2: ["working", "hands-on", "comfortable", "intermediate"],
     3: ["proficient", "strong", "advanced", "own", "owner", "owning", "solid"],
     4: ["expert", "expertise", "deep", "architect", "lead", "led"],
 }
 _CUE_RE = [(lvl, re.compile(r"(?<![A-Za-z0-9])(" + "|".join(re.escape(w) for w in words) + r")(?![A-Za-z0-9])", re.I))
            for lvl, words in LEVEL_CUES.items()]
+CUE_MAX_WORDS = 4          # a cue counts only within this many words of the skill mention ("team lead wants Kubernetes")
+_NEGATION_RE = re.compile(r"(?<![A-Za-z])(no|not|never|nothing|nobody|none|without)(?![A-Za-z])|n't", re.I)
 _YEARS_RE = re.compile(r"(\d+)\s*\+?\s*(?:years|yrs|year)\b", re.I)
 _TARGET_RE = re.compile(r"^\s*-\s*(.+?):\s*required level\s*(\d)\s*,\s*importance\s*(\d)\s*$", re.I)
 
@@ -87,10 +89,18 @@ def sentences(body: str) -> list[tuple[int, str]]:
 
 
 def cue_level(sentence: str, pos: int) -> tuple[int | None, str]:
-    """Nearest level cue to the mention; ties go to the lower level."""
+    """Nearest level cue within CUE_MAX_WORDS words of the mention; ties go to the lower level.
+    A negated sentence ("I led nothing yet") gives no level, and the mention's own word is never its cue."""
+    if _NEGATION_RE.search(sentence):
+        return None, ""
     best = None
     for lvl, rx in _CUE_RE:
         for m in rx.finditer(sentence):
+            if m.start() == pos:
+                continue
+            lo, hi = sorted((m.start(), pos))
+            if len(sentence[lo:hi].split()) > CUE_MAX_WORDS:
+                continue
             dist = abs(m.start() - pos)
             key = (dist, lvl)
             if best is None or key < best[0]:

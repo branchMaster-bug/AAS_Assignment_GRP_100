@@ -21,6 +21,7 @@
     "track": "PROMOTION"
   },
   "reasons": [
+    "G00_BUNDLE_HELD: required document appraisal quarantined; employee bundle held",
     "G02_MANDATORY_MISSING: missing field target_jd_version",
     "G04_CONTRADICTORY_FIELDS: joining_date is in the future for an existing employee"
   ],

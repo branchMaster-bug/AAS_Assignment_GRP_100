@@ -1,3 +1,5 @@
 {"employee_id": "EMP-001", "end": "2027-01-22", "event_id": "EVT-001", "hours_per_week": 0, "kind": "LEAVE", "received_at": "2027-01-11T10:00:00+05:30", "start": "2027-01-18"}
 {"employee_id": "EMP-002", "end": "2027-01-29", "event_id": "EVT-002", "hours_per_week": 1.5, "kind": "RELEASE_CRUNCH", "received_at": "2027-01-11T10:05:00+05:30", "start": "2027-01-18"}
 {"employee_id": "EMP-003", "end": "2027-01-29", "event_id": "EVT-003", "hours_per_week": 1.5, "kind": "POC_DEADLINE", "received_at": "2027-01-11T10:10:00+05:30", "start": "2027-01-18"}
+{"employee_id": "EMP-003", "end": "2027-03-12", "event_id": "EVT-004", "hours_per_week": 6, "kind": "POC_DEADLINE", "new_deadline": "2027-03-12", "received_at": "2027-01-25T09:30:00+05:30", "start": "2027-01-25"}
+{"employee_id": "EMP-001", "end": "2027-02-19", "event_id": "EVT-005", "hours_per_week": 2, "kind": "TRAVEL", "received_at": "2027-02-08T09:00:00+05:30", "start": "2027-02-15"}

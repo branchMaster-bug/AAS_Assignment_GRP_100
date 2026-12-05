@@ -17,8 +17,9 @@ def _con(cfg):
 
 def test_each_case_has_v1_and_v2_with_a_diff(batch):
     con = _con(batch["cfg"])
+    latest = {"CASE-1": 3, "CASE-2": 2, "CASE-3": 3}   # CASE-1: leave + travel EVT-005; CASE-3: deadline shift EVT-004
     for pid in oltp.plan_ids(con):
-        assert oltp.latest_version(con, pid) == 2
+        assert oltp.latest_version(con, pid) == latest[oltp.load_plan(con, pid, 1).case_id]
     n = con.execute("SELECT COUNT(*) FROM timeline_diffs").fetchone()[0]
     con.close()
     assert n > 0
@@ -61,7 +62,7 @@ def test_events_are_idempotent(fresh):
     r = on_schedule_event("EVT-001", fresh["run_id"], fresh["cfg"])
     assert r["status"] == "DUPLICATE_IGNORED"
     con = _con(fresh["cfg"])
-    assert oltp.latest_version(con, oltp.plan_ids(con)[0]) == 2
+    assert oltp.latest_version(con, oltp.plan_id_for(con, "EMP-001")) == 3     # v1 + EVT-001 + EVT-005, no more
     con.close()
 
 
@@ -123,19 +124,21 @@ def test_validator_rejects_a_backwards_move(fresh_noevents):
 def test_rollback_creates_a_new_version_and_keeps_history(fresh):
     cfg, rid = fresh["cfg"], fresh["run_id"]
     res = rollback("EMP-001", 1, rid, cfg, "reviewer asked for the original dates")
-    assert res["new_version"] == 3 and res["copies_version"] == 1
+    assert res["new_version"] == 4 and res["copies_version"] == 1
     con = _con(cfg)
     pid = [p for p in oltp.plan_ids(con) if oltp.load_plan(con, p, 1).case_id == "CASE-1"][0]
-    v1, v2, v3 = (oltp.load_plan(con, pid, v) for v in (1, 2, 3))
+    v1, v2, v4 = (oltp.load_plan(con, pid, v) for v in (1, 2, 4))
     con.close()
-    assert [(i.module_id, i.start, i.end) for i in v3.items] == [(i.module_id, i.start, i.end) for i in v1.items]
+    assert [(i.module_id, i.start, i.end) for i in v4.items] == [(i.module_id, i.start, i.end) for i in v1.items]
     assert [(i.start, i.end) for i in v2.items] != [(i.start, i.end) for i in v1.items]   # history untouched
-    assert v3.approval == "PENDING_HUMAN_REVIEW" and v3.lineage["rollback_to"] == 1
+    assert v4.approval == "PENDING_HUMAN_REVIEW" and v4.lineage["rollback_to"] == 1
     with pytest.raises(StageError):
-        rollback("EMP-001", 3, rid, cfg)
+        rollback("EMP-001", 4, rid, cfg)
 
 
 def test_load_events_resolves_employee_ids(batch):
     ev = load_events(batch["cfg"])
-    assert set(ev) == {"EVT-001", "EVT-002", "EVT-003"} and ev["EVT-001"].employee_id == "EMP-001"
+    assert set(ev) == {"EVT-001", "EVT-002", "EVT-003", "EVT-004", "EVT-005"} and ev["EVT-001"].employee_id == "EMP-001"
+    assert ev["EVT-005"].kind == "TRAVEL" and ev["EVT-005"].hours_per_week == 2
+    assert ev["EVT-004"].new_deadline == "2027-03-12" and ev["EVT-001"].new_deadline == ""
     assert ev["EVT-001"].hours_per_week == 0 and ev["EVT-002"].hours_per_week == 1.5

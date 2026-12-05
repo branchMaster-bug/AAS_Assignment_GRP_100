@@ -429,6 +429,14 @@ def build_feeds() -> None:
          "end": "2027-01-29", "hours_per_week": 1.5, "received_at": "2027-01-11T10:05:00+05:30"},
         {"event_id": "EVT-003", "employee_id": "EMP-003", "kind": "POC_DEADLINE", "start": "2027-01-18",
          "end": "2027-01-29", "hours_per_week": 1.5, "received_at": "2027-01-11T10:10:00+05:30"},
+        # PoC deadline shift: the sponsor moves the demo to 12 March. Hours stay at the 6 h baseline (no capacity
+        # change); only the deadline moves, so the plan's deadline risk is re-assessed.
+        {"event_id": "EVT-004", "employee_id": "EMP-003", "kind": "POC_DEADLINE", "start": "2027-01-25",
+         "end": "2027-03-12", "hours_per_week": 6, "new_deadline": "2027-03-12",
+         "received_at": "2027-01-25T09:30:00+05:30"},
+        # Client travel: a week on a client site at 2 h/week (the brief's "client travel" example).
+        {"event_id": "EVT-005", "employee_id": "EMP-001", "kind": "TRAVEL", "start": "2027-02-15",
+         "end": "2027-02-19", "hours_per_week": 2, "received_at": "2027-02-08T09:00:00+05:30"},
     ]
     p = OUT / "feeds" / "schedule_events.jsonl"
     p.write_text("".join(json.dumps(e, sort_keys=True) + "\n" for e in events), encoding="utf-8", newline="\n")

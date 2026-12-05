@@ -40,22 +40,37 @@ def jd_drift(cfg: dict) -> list:
 
 
 def slip_drift(cfg: dict) -> list:
+    """Recurring slippage: approved leave is an expected slip and is left out; a plan is flagged when work-load
+    events (crunch, PoC, travel, ...) moved it at least `slip_recurring_events` times and the slip is material."""
+    from s5_schedule.listener import load_events
+    kinds = {e.event_id: e.kind for e in load_events(cfg).values()}
     con = oltp.connect(cfg)
-    days_thr, rate_thr = int(cfg["drift"]["slip_days_threshold"]), float(cfg["drift"]["slip_rate_threshold"])
+    dr = cfg["drift"]
+    days_thr, rate_thr = int(dr["slip_days_threshold"]), float(dr["slip_rate_threshold"])
+    recur = int(dr.get("slip_recurring_events", 2))
     rows = []
     for pid in oltp.plan_ids(con):
         last = oltp.latest_version(con, pid)
         if last < 2:
             continue
         v1, vn = oltp.load_plan(con, pid, 1), oltp.load_plan(con, pid, last)
-        old = {i.module_id: i for i in v1.items}
-        slips = [(i.end - old[i.module_id].end).days for i in vn.items]
+        diffs = [dict(r) for r in con.execute(
+            "SELECT event_id, module_id, old_end, new_end FROM timeline_diffs WHERE plan_id=? ORDER BY to_v", (pid,))]
+        work = [d for d in diffs if kinds.get(d["event_id"]) != "LEAVE" and not d["event_id"].startswith("ROLLBACK-")]
+        per_mod: dict = {}
+        for d in work:
+            per_mod[d["module_id"]] = per_mod.get(d["module_id"], 0) + (
+                date.fromisoformat(d["new_end"]) - date.fromisoformat(d["old_end"])).days
+        slips = [per_mod.get(i.module_id, 0) for i in vn.items]
         moved = [s for s in slips if s > 0]
         rate = len(moved) / len(slips) if slips else 0.0
+        events = sorted({d["event_id"] for d in work})
+        leave = sorted({d["event_id"] for d in diffs if kinds.get(d["event_id"]) == "LEAVE"})
         rows.append({"plan_id": pid, "case_id": vn.case_id, "versions": last, "modules": len(slips),
+                     "slipping_events": events, "leave_events_excluded": leave,
                      "modules_slipped": len(moved), "slip_rate": round(rate, 4), "max_slip_days": max(slips or [0]),
                      "final_checkpoint_slip_days": (max(i.checkpoint for i in vn.items) - max(i.checkpoint for i in v1.items)).days,
-                     "flag": bool(rate >= rate_thr or (max(slips or [0]) >= days_thr))})
+                     "flag": bool(len(events) >= recur and (rate >= rate_thr or max(slips or [0]) >= days_thr))})
     con.close()
     return rows
 

@@ -35,7 +35,7 @@ def test_run_outputs_exist_in_fixed_order(batch):
 def test_manifest_records_versions_and_every_plan_version(batch):
     v = batch["manifest"]["versions"]
     assert v["dataset"].startswith("DS-") and v["config"].startswith("CFG-") and v["code"].startswith("CODE-")
-    assert len(batch["manifest"]["plans"]) == 6 and batch["manifest"]["status"] == "COMPLETED"
+    assert len(batch["manifest"]["plans"]) == 8 and batch["manifest"]["status"] == "COMPLETED"
 
 
 def test_flaky_feed_is_retried_and_logged(batch):
@@ -115,7 +115,8 @@ def test_ondemand_event_and_rollback_modes(tmp_path):
 def test_drift_and_metrics_are_measured(batch):
     d = json.loads((batch["run_dir"] / "06_drift_report.json").read_text())
     assert any(r["flag"] for r in d["jd_drift"]) or d["jd_drift"]          # JD versions compared from Bronze
-    assert all(r["max_slip_days"] > 0 for r in d["schedule_slip"])
+    assert {r["case_id"] for r in d["schedule_slip"]} == {"CASE-1", "CASE-2", "CASE-3"}
+    assert not any(r["flag"] for r in d["schedule_slip"])              # one announced event each: not recurring
     assert d["new_stack"][0]["new_stack_skills"]
     m = json.loads((batch["run_dir"] / "06_metrics.json").read_text())
     assert all(m["targets_met"].values())

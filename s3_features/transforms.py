@@ -19,7 +19,7 @@ import math
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 
-from common.capacity import CapacityModel
+from common.capacity import CapacityModel, calendar_overrides
 from common.contracts import GapRow
 from common.util import r2
 
@@ -102,7 +102,8 @@ def _depth(mid: str, modules: dict, memo: dict) -> int:
 def capacity_model(inp: Inputs, cfg: dict) -> CapacityModel:
     c = cfg["capacity"]
     base = float(c["baseline_hours_per_week"] if inp.feed_present else c["fallback_hours_per_week"])
-    return CapacityModel(base, set(inp.leave_days), [], tuple(c["working_weekdays"]), int(c["horizon_days"]))
+    overrides = calendar_overrides(inp.calendar, c["high_load_hours_per_week"])
+    return CapacityModel(base, set(inp.leave_days), overrides, tuple(c["working_weekdays"]), int(c["horizon_days"]))
 
 
 def compute_features(inp: Inputs, as_of: date, cfg: dict) -> tuple[dict, list]:

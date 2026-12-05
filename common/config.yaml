@@ -42,8 +42,10 @@ gates:
 capacity:
   baseline_hours_per_week: 6
   fallback_hours_per_week: 4
+  high_load_hours_per_week: 3          # study hours inside a known HIGH-load calendar window (release, quarter close, PoC demo)
   working_weekdays: [0, 1, 2, 3, 4]   # Mon-Fri
   horizon_days: 800                    # safety stop for the scheduler
+  leave_ignored_types: [CANCELLED, REJECTED, WITHDRAWN]   # HRMS leave rows that no longer block days
 
 plan:
   ruleset_version: "plan-v1.0"
@@ -79,6 +81,7 @@ drift:
   jd_change_threshold: 0.20
   slip_days_threshold: 5
   slip_rate_threshold: 0.5
+  slip_recurring_events: 2     # work-load events (not approved leave) that moved the same plan
 
 chaos:
   fail_stage: null        # set to a stage name in tests to prove fail-fast behaviour

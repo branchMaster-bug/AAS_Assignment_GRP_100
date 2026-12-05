@@ -39,11 +39,13 @@ def is_complete(r: Rubric) -> bool:
     return bool(r.task.strip()) and 3 <= len(r.criteria) <= 5 and bool(r.pass_rule) and r.reviewer_role in ROLES
 
 
-def evaluate(scores: list[int], cfg: dict) -> dict:
+def evaluate(scores: list[int], cfg: dict, n_criteria: int | None = None) -> dict:
     """Apply the pass rule to a list of criterion scores (one per criterion)."""
     rb = cfg["rubric"]
     if not scores:
         raise StageError("no scores supplied")
+    if n_criteria is not None and len(scores) != n_criteria:
+        raise StageError("%d score(s) given for %d criteria" % (len(scores), n_criteria))
     for s in scores:
         if s < rb["scale_min"] or s > rb["scale_max"]:
             raise StageError("score %s outside scale %d-%d" % (s, rb["scale_min"], rb["scale_max"]))

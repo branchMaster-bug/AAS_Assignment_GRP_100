@@ -2,10 +2,10 @@ employee_key,feature,offline,online_store,recompute,match
 EK-13ef44dd255c,fitment_score,0.6,0.6,0.6,True
 EK-13ef44dd255c,req_skill_count,12.0,12.0,12.0,True
 EK-13ef44dd255c,gap_skill_count,7.0,7.0,7.0,True
-EK-13ef44dd255c,gap_total_severity,24.0,24.0,24.0,True
+EK-13ef44dd255c,gap_total_severity,22.0,22.0,22.0,True
 EK-13ef44dd255c,interview_strength_index,0.75,0.75,0.75,True
 EK-13ef44dd255c,improvement_severity,0.7,0.7,0.7,True
-EK-13ef44dd255c,unsaid_responsibility_delta,16.0,16.0,16.0,True
+EK-13ef44dd255c,unsaid_responsibility_delta,14.0,14.0,14.0,True
 EK-13ef44dd255c,unsaid_conflict_count,1.0,1.0,1.0,True
 EK-13ef44dd255c,promotion_readiness_gap,0.0,0.0,0.0,True
 EK-13ef44dd255c,stack_delta_count,0.0,0.0,0.0,True
@@ -47,6 +47,6 @@ EK-b228414a3c8f,stack_delta_severity,0.0,0.0,0.0,True
 EK-b228414a3c8f,ramp_up_urgency,0.0,0.0,0.0,True
 EK-b228414a3c8f,weekly_hours_baseline,6.0,6.0,6.0,True
 EK-b228414a3c8f,schedule_feed_present,1.0,1.0,1.0,True
-EK-b228414a3c8f,avail_hours_next_4w,21.6,21.6,21.6,True
+EK-b228414a3c8f,avail_hours_next_4w,16.8,16.8,16.8,True
 EK-b228414a3c8f,high_load_weeks_next_8w,2.0,2.0,2.0,True
 EK-b228414a3c8f,prereq_depth_max,1.0,1.0,1.0,True

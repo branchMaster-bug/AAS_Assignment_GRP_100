@@ -7,14 +7,14 @@ Status: **PENDING_HUMAN_REVIEW**. This plan is a draft for a named human reviewe
 - Study capacity: 6.0 h/week
 - Lineage: as_of=2027-01-04, catalogue_sha=11ac4ef120cf, feature_set=FS-4969eecd, plan_ruleset=plan-v1.0, run_id=RUN-20270104-0900
 
-| # | Module | Hours | Start | End | Checkpoint | Prerequisites | Gap skills | Reviewer |
-|---|--------|-------|-------|-----|------------|---------------|------------|----------|
-| 1 | MOD-002 Dimensional Data Modelling | 10 | 2027-01-04 | 2027-01-14 | 2027-01-18 | - | SKILL-003 | sme_assessor |
-| 2 | MOD-010 Stakeholder Communication for Engineers | 6 | 2027-01-15 | 2027-01-21 | 2027-01-27 | - | SKILL-011 | ld_partner |
-| 3 | MOD-011 Engineering Leadership and Mentoring | 10 | 2027-01-28 | 2027-02-09 | 2027-02-11 | MOD-010 | SKILL-014 | ld_partner |
-| 4 | MOD-012 Technical Strategy and Roadmapping | 10 | 2027-02-10 | 2027-02-22 | 2027-02-24 | MOD-010 | SKILL-012, SKILL-015 | ld_partner |
-| 5 | MOD-007 Observability and Monitoring Essentials | 8 | 2027-02-23 | 2027-03-03 | 2027-03-05 | - | SKILL-023 | manager |
-| 6 | MOD-013 Engineering Budgeting Basics | 6 | 2027-03-04 | 2027-03-10 | 2027-03-12 | - | SKILL-016 | ld_partner |
+| # | Module | Hours | Start | End | Checkpoint | Prerequisites | Gap skills | Reviewer | Status |
+|---|--------|-------|-------|-----|------------|---------------|------------|----------|--------|
+| 1 | MOD-002 Dimensional Data Modelling | 10 | 2027-01-04 | 2027-01-14 | 2027-01-18 | - | SKILL-003 | sme_assessor | planned |
+| 2 | MOD-010 Stakeholder Communication for Engineers | 6 | 2027-01-15 | 2027-01-29 | 2027-02-02 | - | SKILL-011 | ld_partner | planned |
+| 3 | MOD-011 Engineering Leadership and Mentoring | 10 | 2027-02-03 | 2027-02-15 | 2027-02-17 | MOD-010 | SKILL-014 | ld_partner | planned |
+| 4 | MOD-012 Technical Strategy and Roadmapping | 10 | 2027-02-16 | 2027-02-26 | 2027-03-02 | MOD-010 | SKILL-012, SKILL-015 | ld_partner | planned |
+| 5 | MOD-007 Observability and Monitoring Essentials | 8 | 2027-03-01 | 2027-03-09 | 2027-03-11 | - | SKILL-023 | manager | planned |
+| 6 | MOD-013 Engineering Budgeting Basics | 6 | 2027-03-10 | 2027-03-16 | 2027-03-18 | - | SKILL-016 | ld_partner | planned |
 
 ## Rubrics
 
@@ -98,5 +98,7 @@ Reviewer: ld_partner
 
 ## Warnings
 
+- Feedback conflict on SKILL-011 (Stakeholder Communication): 360=1 (GAP) vs APPRAISAL=4 (STRENGTH); the current level uses their mean, so confirm it before sign-off.
+- High-load window RELEASE 2027-01-18 to 2027-01-29: study time planned at 3 h/week.
 - Prerequisite MOD-001 skipped: existing evidence already meets its outcomes.
 

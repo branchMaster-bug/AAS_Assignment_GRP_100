@@ -118,7 +118,7 @@ class PlanItem:
     prereqs: list[str]
     gap_skills: list[str]
     rubric: Rubric
-    status: str                  # PLANNED | DONE | SHIFTED
+    status: str                  # PLANNED | DONE (end date passed; no LMS completion feed) | SHIFTED
     title: str = ""              # (added)
     hours: float = 0.0           # (added)
     lineage: dict = field(default_factory=dict)   # (added) run/rule/catalogue versions
@@ -151,6 +151,7 @@ class ScheduleEvent:
     end: date
     hours_per_week: float
     received_at: str = ""        # (added) simulated receipt time (ISO 8601)
+    new_deadline: str = ""       # (added) PoC / assignment deadline shift (ISO date), empty if unchanged
 
 
 @dataclass

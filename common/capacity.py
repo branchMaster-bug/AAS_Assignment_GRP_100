@@ -28,6 +28,18 @@ class Override:
     event_id: str = ""
 
 
+def calendar_overrides(calendar: list, hours_per_week: float) -> list:
+    """Known HIGH-load windows (release, quarter close, PoC demo) as reduced-hours overrides.
+
+    Used both when a plan is first built and when an event recalculates it, so the two agree."""
+    out = []
+    for c in sorted(calendar, key=lambda r: (str(r["start_date"]), str(r["end_date"]))):
+        if c.get("load_level") == "HIGH":
+            out.append(Override(date.fromisoformat(str(c["start_date"])[:10]), date.fromisoformat(str(c["end_date"])[:10]),
+                                float(hours_per_week), "CAL:" + str(c.get("event_type", ""))))
+    return out
+
+
 @dataclass
 class CapacityModel:
     baseline_hours: float

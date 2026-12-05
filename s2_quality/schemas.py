@@ -47,6 +47,7 @@ EVENT = {
         "end": {"type": "string", "pattern": DATE},
         "hours_per_week": {"type": "number", "minimum": 0, "maximum": 40},
         "received_at": {"type": "string", "minLength": 10},
+        "new_deadline": {"type": "string", "pattern": DATE},     # optional: PoC / assignment deadline shift
     },
 }
 

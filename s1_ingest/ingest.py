@@ -30,8 +30,27 @@ STAGE = "s1_ingest"
 _FLAKY_COUNTS: dict[str, int] = {}
 
 
-def _rows(text: str) -> list[dict]:
-    return list(csv.DictReader(io.StringIO(text)))
+# Columns each CSV source must have; a renamed or missing column stops ingest with a clear message.
+REQUIRED_COLUMNS = {
+    "catalogue/skills.csv": ["skill_id", "name", "category", "aliases"],
+    "catalogue/jd_skills.csv": ["jd_id", "version", "effective_date", "role_title", "skill_id", "required_level",
+                                "importance"],
+    "hr/employees.csv": ["employee_id", "case_id", "track", "role_title", "joining_date", "record_time"],
+    "feedback": ["employee_id", "source", "skill_id", "rating", "polarity", "comment", "event_time"],
+    "feeds/hrms_shift.csv": ["employee_id", "shift_group", "from_date"],
+    "feeds/hrms_leave.csv": ["employee_id", "start_date", "end_date", "leave_type", "recorded_on"],
+    "feeds/calendar.csv": ["employee_id", "event_type", "start_date", "end_date", "load_level", "recorded_on"],
+    "labels/outcomes.csv": ["employee_id", "label_type", "value", "event_time"],
+}
+
+
+def _rows(text: str, rel: str = "", need_key: str = "") -> list[dict]:
+    reader = csv.DictReader(io.StringIO(text))
+    need = REQUIRED_COLUMNS.get(need_key or rel, [])
+    missing = [c for c in need if c not in (reader.fieldnames or [])]
+    if missing:
+        raise StageError("%s is missing column(s): %s" % (rel, ", ".join(missing)))
+    return list(reader)
 
 
 def _int_or(v, default=None):
@@ -104,7 +123,7 @@ class _Ctx:
             "parser_version": icfg["parser_version"], "run_id": self.run_id})
         self.files_by_category[category] = self.files_by_category.get(category, 0) + 1
         self.lg.log(STAGE, "INFO", "file_ingested", rel, "category=%s bytes=%d" % (category, len(raw)))
-        return raw.decode("utf-8"), digest
+        return raw.decode("utf-8-sig"), digest   # utf-8-sig: Excel "CSV UTF-8" adds a BOM
 
     def prov(self, system: str, rel: str, sha: str, locator: str = "") -> Provenance:
         return Provenance(system, rel, sha, self.lg.clock.stamp(), self.cfg["ingest"]["parser_version"], locator)
@@ -125,7 +144,7 @@ def ingest(run_id: str, cfg: dict) -> StageResult:
 
     # ---- catalogues ---------------------------------------------------------------------
     skills_txt, skills_sha = ctx.read("catalogue/skills.csv", "catalogues", "TAXONOMY")
-    skills = _rows(skills_txt)
+    skills = _rows(skills_txt, "catalogue/skills.csv")
     lex = parsers.SkillLexicon(skills)
     ctx.add(Record("CAT:skills", "", "CATALOGUE", "catalogue_skills", "", {"rows": skills},
                    ctx.prov("TAXONOMY", "catalogue/skills.csv", skills_sha)))
@@ -134,7 +153,7 @@ def ingest(run_id: str, cfg: dict) -> StageResult:
     cat_txt, _ = ctx.read("catalogue/jd_catalogue.json", "catalogues", "JD_REPO")
     latest = json.loads(cat_txt)["latest_versions"]
     jd_groups: dict[tuple, list] = {}
-    for i, r in enumerate(_rows(jd_txt), start=2):
+    for i, r in enumerate(_rows(jd_txt, "catalogue/jd_skills.csv"), start=2):
         jd_groups.setdefault((r["jd_id"], _int_or(r["version"], 0)), []).append((i, r))
     jd_levels: dict[tuple, dict] = {}
     for (jd_id, ver), items in sorted(jd_groups.items()):
@@ -168,7 +187,7 @@ def ingest(run_id: str, cfg: dict) -> StageResult:
     # ---- profiles -----------------------------------------------------------------------
     emp_txt, emp_sha = ctx.read("hr/employees.csv", "profiles", "HRIS")
     employees = []
-    for i, r in enumerate(_rows(emp_txt), start=2):
+    for i, r in enumerate(_rows(emp_txt, "hr/employees.csv"), start=2):
         r["current_jd_version"] = _int_or(r.get("current_jd_version"))
         r["target_jd_version"] = _int_or(r.get("target_jd_version"))
         employees.append(r)
@@ -183,7 +202,7 @@ def ingest(run_id: str, cfg: dict) -> StageResult:
                                   ("hr/feedback_360.csv", "feedback360", "HRIS")):
         txt, sha = ctx.read(rel, "profiles", system)
         grouped: dict[str, list] = {}
-        for i, r in enumerate(_rows(txt), start=2):
+        for i, r in enumerate(_rows(txt, rel, "feedback"), start=2):
             row = {"source": r["source"], "skill_id": r["skill_id"], "rating": _num_or_raw(r["rating"]),
                    "polarity": r["polarity"], "comment": r["comment"], "event_time": r["event_time"],
                    "row": i}
@@ -249,7 +268,8 @@ def ingest(run_id: str, cfg: dict) -> StageResult:
     leave_txt, leave_sha = ctx.read("feeds/hrms_leave.csv", "schedule", "HRMS")   # the flaky feed
     cal_txt, cal_sha = ctx.read("feeds/calendar.csv", "schedule", "SPRINT_CALENDAR")
     ev_txt, ev_sha = ctx.read("feeds/schedule_events.jsonl", "schedule", "HRMS_EVENTS")
-    shift_rows, leave_rows, cal_rows = _rows(shift_txt), _rows(leave_txt), _rows(cal_txt)
+    shift_rows, leave_rows, cal_rows = (_rows(shift_txt, "feeds/hrms_shift.csv"), _rows(leave_txt, "feeds/hrms_leave.csv"),
+                                      _rows(cal_txt, "feeds/calendar.csv"))
     for e in employees:
         eid = e["employee_id"]
         sh = [r for r in shift_rows if r["employee_id"] == eid]
@@ -278,7 +298,7 @@ def ingest(run_id: str, cfg: dict) -> StageResult:
     # ---- outcome labels: separate store, never read by features --------------------------------
     lab_txt, _ = ctx.read("labels/outcomes.csv", "labels", "OUTCOMES")
     lab_rows = [{"employee_key": employee_key(r["employee_id"], cfg), "label_type": r["label_type"],
-                 "value": r["value"], "event_time": r["event_time"]} for r in _rows(lab_txt)]
+                 "value": r["value"], "event_time": r["event_time"]} for r in _rows(lab_txt, "labels/outcomes.csv")]
     lp = labels_path(cfg)
     lp.parent.mkdir(parents=True, exist_ok=True)
     with open(lp, "w", encoding="utf-8", newline="") as fh:

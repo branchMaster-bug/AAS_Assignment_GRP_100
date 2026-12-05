@@ -68,11 +68,11 @@ def compute_metrics(run_id: str, cfg: dict, run_dir, timings: dict) -> dict:
         per_case[plan.case_id] = {"modules": len(mods), "strict": len(direct), "prereq_aware": len(aware),
                                   "gaps": len(need), "gaps_covered": cov}
     audit_lines = [json.loads(x) for x in (run_dir / "audit.log").read_text(encoding="utf-8").splitlines() if x.strip()]
-    audited = {(a["record_id"], a["outcome"][:2]) for a in audit_lines if a["action"] in ("PLAN_GENERATED", "PLAN_VERSION_CREATED", "PLAN_ROLLBACK")}
+    audited = {(a["record_id"], a["outcome"].split(" ", 1)[0]) for a in audit_lines
+               if a["action"] in ("PLAN_GENERATED", "PLAN_VERSION_CREATED", "PLAN_ROLLBACK")}
     versions = con.execute("SELECT plan_id, version FROM plans").fetchall()
     con.close()
-    ver_ok = sum(1 for v in versions if any(a["record_id"] == v["plan_id"] for a in audit_lines
-                                            if a["action"] in ("PLAN_GENERATED", "PLAN_VERSION_CREATED", "PLAN_ROLLBACK")))
+    ver_ok = sum(1 for v in versions if (v["plan_id"], "v%d" % v["version"]) in audited)   # every version, not just the id
     q = pd.read_csv(run_dir / "02_quarantine_report.csv", dtype=str, keep_default_na=False)
     qq = q[q["action"].isin(["QUARANTINED", "HELD"])]
     q_ok = int((qq["rule"].str.len() > 0).sum())
@@ -122,8 +122,9 @@ def before_after(run_id: str, cfg: dict, run_dir) -> str:
         end1, endn = max(i.checkpoint for i in v1.items), max(i.checkpoint for i in vn.items)
         L += ["Final checkpoint: %s before, %s after (%+d calendar days)." % (end1, endn, (endn - end1).days)]
         if vn.deadline:
-            L.append("PoC deadline %s: %s before, %s after." % (
-                vn.deadline, "at risk" if v1.deadline_risk else "met", "at risk" if vn.deadline_risk else "met"))
+            moved = "" if v1.deadline == vn.deadline else " (moved from %s)" % v1.deadline
+            L.append("PoC deadline %s%s: %s before, %s after." % (
+                vn.deadline, moved, "at risk" if v1.deadline_risk else "met", "at risk" if vn.deadline_risk else "met"))
         L += ["", "| Module | Before (start - end) | After (start - end) | Change |", "|---|---|---|---|"]
         old = {i.module_id: i for i in v1.items}
         for i in sorted(vn.items, key=lambda x: x.seq):

@@ -38,7 +38,8 @@ def load_events(cfg: dict, upto: str | None = None) -> dict:
         out[r["event_id"]] = ScheduleEvent(
             event_id=r["event_id"], employee_id=oltp.key_to_id(con, r["employee_key"]), kind=r["kind"],
             start=date.fromisoformat(r["start_date"]), end=date.fromisoformat(r["end_date"]),
-            hours_per_week=float(r["hours_per_week"]), received_at=r["received_at"])
+            hours_per_week=float(r["hours_per_week"]), received_at=r["received_at"],
+            new_deadline=str(r.get("new_deadline", "") or ""))
     con.close()
     return out
 
@@ -84,15 +85,17 @@ def on_schedule_event(event: ScheduleEvent | str, run_id: str, cfg: dict) -> dic
     emp = emps[emps["employee_key"] == key].iloc[0]
     inp = loader.inputs(emp)
     loader.close()
-    old_cap = build_capacity(cfg, plan.baseline_hours, inp.leave_days, applied)
-    new_cap = build_capacity(cfg, plan.baseline_hours, inp.leave_days, applied + [event])
+    old_cap = build_capacity(cfg, plan.baseline_hours, inp.leave_days, applied, inp.calendar)
+    new_cap = build_capacity(cfg, plan.baseline_hours, inp.leave_days, applied + [event], inp.calendar)
     new_plan, diff = recalculate(plan, event, recv, old_cap, new_cap, cfg)
 
-    if not diff.rows:
+    if not diff.rows and new_plan.deadline == plan.deadline:
         oltp.mark_event(con, event.event_id, plan_id, cur_v)
         con.close()
-        res = _outcome("NO_CHANGE", event, plan_id, cur_v, cur_v, [], plan.case_id, key,
-                       {"approval": plan.approval})
+        extra = {"approval": plan.approval}
+        if event.start < recv:
+            extra["warning"] = "backdated: event starts %s, received %s; it falls on modules already past their end "                                "date, so confirm their completion with the employee" % (event.start, recv)
+        res = _outcome("NO_CHANGE", event, plan_id, cur_v, cur_v, [], plan.case_id, key, extra)
         write_json(lg.run_dir / ("05_event_%s.json" % event.event_id), res)
         lg.audit(STAGE, "EVENT_NO_CHANGE", event.event_id, sha256_obj(to_dict(event)), "NO_CHANGE")
         return {**res, "latency_ms": int((time.perf_counter() - t0) * 1000)}
@@ -103,7 +106,8 @@ def on_schedule_event(event: ScheduleEvent | str, run_id: str, cfg: dict) -> dic
     _write_outputs(con, lg, new_plan, key, plan_id)
     con.close()
     res = _outcome("APPLIED", event, plan_id, cur_v, new_plan.version, diff.rows, plan.case_id, key,
-                   {"approval": new_plan.approval, "deadline_risk": new_plan.deadline_risk})
+                   {"approval": new_plan.approval, "deadline_risk": new_plan.deadline_risk,
+                    "deadline": new_plan.deadline})
     write_json(lg.run_dir / ("05_event_%s.json" % event.event_id), res)
     lg.audit(STAGE, "PLAN_VERSION_CREATED", plan_id, sha256_obj(diff.rows), "v%d PENDING_HUMAN_REVIEW" % new_plan.version)
     lg.log(STAGE, "INFO", "event_applied", event.event_id, "%s v%d -> v%d, %d modules moved" % (
@@ -146,6 +150,16 @@ def rollback(employee_id: str, to_version: int, run_id: str, cfg: dict, reason: 
     cur = oltp.load_plan(con, plan_id, latest)
     target = oltp.load_plan(con, plan_id, to_version)
     new = rollback_plan(target, latest, to_version)
+    # Events applied after the target version are no longer reflected in the copied timeline: release them so they
+    # can be applied again, and say so on the plan (a person decides whether they still hold).
+    undone = [r["event_id"] for r in con.execute(
+        "SELECT event_id FROM events_applied WHERE plan_id=? AND to_v>? ORDER BY to_v, event_id", (plan_id, to_version))]
+    if undone:
+        con.execute("DELETE FROM events_applied WHERE plan_id=? AND to_v>?", (plan_id, to_version))
+        con.commit()
+        new.warnings = sorted(set(new.warnings) | {
+            "Rollback to v%d: schedule events %s are no longer reflected; re-apply them with --mode event if they "
+            "still hold." % (to_version, ", ".join(undone))})
     oldmap = {i.module_id: i for i in cur.items}
     rows = []
     for it in new.items:

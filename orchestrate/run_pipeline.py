@@ -93,7 +93,8 @@ def run_batch(cfg: dict, with_events: bool = True, run_id: str | None = None, re
             res = _stage("schedule", lambda: _events(rid, cfg, timings, process_events), cfg, lg, chaos, timings, done)
         _stage("evidence", lambda: _evidence(rid, cfg, run_dir, timings), cfg, lg, chaos, timings, done)
     except Exception as exc:      # fail fast: keep partial outputs, record where it stopped
-        status, failed, err = "FAILED", (STAGES[len(done)] if len(done) < len(STAGES) else "unknown"), "%s: %s" % (type(exc).__name__, exc)
+        planned = [s for s in STAGES if with_events or s != "schedule"]
+        status, failed, err = "FAILED", (planned[len(done)] if len(done) < len(planned) else "unknown"), "%s: %s" % (type(exc).__name__, exc)
         lg.log("orchestrate", "ERROR", "run_failed", failed, err)
     write_json(run_dir / "timing.json", timings)
     man = build_manifest(rid, cfg, run_dir, "batch", status, done, failed, err)
@@ -120,8 +121,9 @@ def _evidence(rid, cfg, run_dir, timings):
     return StageResult("evidence", rid, True, 0, 3, 0, 0, ["06_metrics.json", "06_drift_report.json", "06_before_after_summary.md"])
 
 
-def _open(cfg: dict, run_id: str | None):
-    rid = run_id or run_id_of(cfg)
+def _open(cfg: dict, run_id: str | None, mode: str = "adhoc"):
+    """Extra modes write to their own folder (RUN-...-ONDEMAND etc.) so the frozen batch run is never changed."""
+    rid = run_id or "%s-%s" % (run_id_of(cfg), mode.upper())
     run_dir = ROOT / cfg["paths"]["runs"] / rid
     if not (storage_dir(cfg) / "oltp.sqlite").exists():
         raise StageError("no storage found: run --mode batch first")
@@ -131,30 +133,65 @@ def _open(cfg: dict, run_id: str | None):
 
 
 def run_ondemand(cfg: dict, employee: str, run_id: str | None = None) -> dict:
-    from s3_features.store import build_features, get_online_features
+    """One employee, now: re-read the sources (e.g. a new Week-1 note or PoC brief), re-gate, rebuild features,
+    then regenerate that employee's plan. Plan history is kept; a new version is saved only if the plan changed."""
+    from s1_ingest.ingest import ingest
+    from s1_ingest.storage import materialize
+    from s2_quality.gates import run_gates
+    from s3_features.store import build_features
     from s4_plan.planner import generate_plans, plan_markdown
-    rid, run_dir, lg = _open(cfg, run_id)
-    try:
-        get_online_features(employee, cfg)
-    except StageError:
-        build_features(rid, cfg)
+    rid, run_dir, lg = _open(cfg, run_id, "ondemand")
+    con = oltp.connect(cfg)
+    before = oltp.latest_version(con, oltp.plan_id_for(con, employee))
+    con.close()
+    ingest(rid, cfg)
+    run_gates(rid, cfg)
+    materialize(rid, cfg, keep_history=True)
+    build_features(rid, cfg)
+    generate_plans(rid, cfg, employee=employee)
     con = oltp.connect(cfg)
     pid = oltp.plan_id_for(con, employee)
-    if oltp.latest_version(con, pid) == 0:
-        con.close()
-        generate_plans(rid, cfg, employee=employee)
-        con = oltp.connect(cfg)
     plan = oltp.load_plan(con, pid)
     key = oltp.id_to_key(con, employee)
     con.close()
     (run_dir / ("04_ondemand_%s.md" % plan.case_id)).write_text(plan_markdown(plan, key), encoding="utf-8", newline="\n")
     lg.log("orchestrate", "INFO", "ondemand_done", key, "plan %s v%d" % (plan.plan_id, plan.version))
-    return {"run_id": rid, "plan_id": plan.plan_id, "version": plan.version, "approval": plan.approval}
+    return {"run_id": rid, "plan_id": plan.plan_id, "version": plan.version, "approval": plan.approval,
+            "changed": plan.version != before}
+
+
+def run_view(cfg: dict, employee: str, role: str, run_id: str | None = None) -> dict:
+    """Write the latest plan as one role may see it (RBAC demo: 08_view_<case>_<role>.md)."""
+    from s4_plan.planner import plan_markdown
+    rid, run_dir, lg = _open(cfg, run_id, "view")
+    con = oltp.connect(cfg)
+    pid, key = oltp.plan_id_for(con, employee), oltp.id_to_key(con, employee)
+    if not oltp.latest_version(con, pid):
+        con.close()
+        raise StageError("no plan for %s (unknown or quarantined)" % employee)
+    plan = oltp.load_plan(con, pid)
+    con.close()
+    fn = "08_view_%s_%s.md" % (plan.case_id, role)
+    (run_dir / fn).write_text(plan_markdown(plan, key, role), encoding="utf-8", newline="\n")
+    lg.audit("orchestrate", "PLAN_VIEWED", plan.plan_id, "", "role=%s v%d" % (role, plan.version), actor="role:" + role)
+    return {"run_id": rid, "plan_id": plan.plan_id, "version": plan.version, "role": role, "file": fn}
+
+
+def run_review(cfg: dict, employee: str, role: str, decision: str = "", module: str = "", scores: str = "",
+               note: str = "", run_id: str | None = None) -> dict:
+    """Record a human decision: plan sign-off, or a module assessment scored against its rubric."""
+    from s4_plan.review import record_review
+    rid, run_dir, lg = _open(cfg, run_id, "review")
+    try:
+        sc = [int(s) for s in scores.split(",") if s.strip()]
+    except ValueError:
+        raise StageError("--scores must be integers, e.g. 4,4,3,5")
+    return {"run_id": rid, **record_review(employee, role, rid, cfg, decision, module, sc, note)}
 
 
 def run_event(cfg: dict, event_id: str, run_id: str | None = None) -> dict:
     from s5_schedule.listener import on_schedule_event
-    rid, run_dir, lg = _open(cfg, run_id)
+    rid, run_dir, lg = _open(cfg, run_id, "event")
     res = on_schedule_event(event_id, rid, cfg)
     t = run_dir / "timing.json"
     write_json(t, {"event_latency_ms": {event_id: res.get("latency_ms", 0)}})
@@ -163,16 +200,21 @@ def run_event(cfg: dict, event_id: str, run_id: str | None = None) -> dict:
 
 def run_rollback(cfg: dict, employee: str, to_version: int, run_id: str | None = None) -> dict:
     from s5_schedule.listener import rollback
-    rid, run_dir, lg = _open(cfg, run_id)
+    rid, run_dir, lg = _open(cfg, run_id, "rollback")
     return {"run_id": rid, **rollback(employee, to_version, rid, cfg)}
 
 
 def main(argv: list | None = None) -> int:
     ap = argparse.ArgumentParser(description="AAS Assignment 1 pipeline driver")
-    ap.add_argument("--mode", choices=["batch", "ondemand", "event", "rollback"], default="batch")
+    ap.add_argument("--mode", choices=["batch", "ondemand", "event", "rollback", "view", "review"], default="batch")
     ap.add_argument("--no-events", action="store_true", help="batch: skip schedule events (Before state only)")
     ap.add_argument("--event", help="event mode: event id, e.g. EVT-001")
     ap.add_argument("--employee", help="ondemand / rollback: employee id, e.g. EMP-001")
+    ap.add_argument("--role", help="view: role from s2_quality/rbac_matrix.yaml, e.g. sme_assessor")
+    ap.add_argument("--decision", default="", help="review: SIGNED_OFF or CHANGES_REQUESTED (plan sign-off)")
+    ap.add_argument("--module", default="", help="review: module id to assess against its rubric")
+    ap.add_argument("--scores", default="", help="review: one score per rubric criterion, e.g. 4,4,3,5")
+    ap.add_argument("--note", default="", help="review: free-text reviewer note")
     ap.add_argument("--to-version", type=int, default=1, help="rollback: plan version to copy")
     ap.add_argument("--run-id", help="override the derived run id")
     ap.add_argument("--quiet", action="store_true", help="do not mirror log lines to the console")
@@ -187,6 +229,14 @@ def main(argv: list | None = None) -> int:
             if not a.employee:
                 raise StageError("--employee is required")
             out = run_ondemand(cfg, a.employee, a.run_id)
+        elif a.mode == "review":
+            if not (a.employee and a.role):
+                raise StageError("--employee and --role are required")
+            out = run_review(cfg, a.employee, a.role, a.decision, a.module, a.scores, a.note, a.run_id)
+        elif a.mode == "view":
+            if not (a.employee and a.role):
+                raise StageError("--employee and --role are required")
+            out = run_view(cfg, a.employee, a.role, a.run_id)
         elif a.mode == "event":
             if not a.event:
                 raise StageError("--event is required")

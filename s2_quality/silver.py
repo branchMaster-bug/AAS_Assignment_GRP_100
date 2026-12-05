@@ -70,7 +70,7 @@ def build_silver(cfg: dict, records: list[dict]) -> dict[str, int]:
             rows["events"].append({"event_id": p["event_id"], "employee_key": ek, "kind": p["kind"],
                                    "start_date": p["start"], "end_date": p["end"],
                                    "hours_per_week": p["hours_per_week"], "received_at": p["received_at"],
-                                   "event_time": _d(p["received_at"])})
+                                   "event_time": _d(p["received_at"]), "new_deadline": p.get("new_deadline", "")})
         if dt == "resume":
             for c in p.get("claims", []):
                 rows["evidence"].append({"employee_key": ek, "source": "RESUME", "skill_id": c["skill_id"],

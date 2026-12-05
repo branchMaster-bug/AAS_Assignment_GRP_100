@@ -31,6 +31,9 @@ CREATE TABLE IF NOT EXISTS events_applied(event_id TEXT PRIMARY KEY, plan_id TEX
 CREATE TABLE IF NOT EXISTS online_features(
   employee_key TEXT, as_of TEXT, feature_set_version TEXT, feature TEXT, value REAL,
   PRIMARY KEY(employee_key, as_of, feature));
+CREATE TABLE IF NOT EXISTS reviews(
+  plan_id TEXT, version INTEGER, module_id TEXT, reviewer_role TEXT, decision TEXT, scores TEXT,
+  result TEXT, note TEXT, recorded_at TEXT);
 CREATE TABLE IF NOT EXISTS online_gaps(
   employee_key TEXT, as_of TEXT, skill_id TEXT, origin TEXT, required REAL, current REAL, gap REAL,
   importance INTEGER, severity REAL, PRIMARY KEY(employee_key, as_of, skill_id));

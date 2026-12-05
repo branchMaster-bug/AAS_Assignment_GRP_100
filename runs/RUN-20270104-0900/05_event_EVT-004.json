@@ -1,0 +1,21 @@
+{
+  "approval": "PENDING_HUMAN_REVIEW",
+  "case_id": "CASE-3",
+  "changes": [],
+  "deadline": "2027-03-12",
+  "deadline_risk": false,
+  "employee_key": "EK-5cc6de3bb47e",
+  "event_id": "EVT-004",
+  "from_version": 2,
+  "hours_per_week": 6.0,
+  "kind": "POC_DEADLINE",
+  "modules_changed": 0,
+  "plan_id": "PLAN-EK-5cc6de3bb47e",
+  "received_at": "2027-01-25T09:30:00+05:30",
+  "status": "APPLIED",
+  "to_version": 3,
+  "window": [
+    "2027-01-25",
+    "2027-03-12"
+  ]
+}

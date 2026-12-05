@@ -12,7 +12,9 @@ import re
 from pathlib import Path
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
-AADHAAR_RE = re.compile(r"(?<!\d)\d{4}[ -]?\d{4}[ -]?\d{4}(?!\d)")
+# UIDAI numbers never start with 0 or 1. The Verhoeff check digit is deliberately not required: a mistyped
+# number is still personal data, and over-masking is the safe side.
+AADHAAR_RE = re.compile(r"(?<!\d)[2-9]\d{3}[ -]?\d{4}[ -]?\d{4}(?!\d)")
 PAN_RE = re.compile(r"\b[A-Z]{5}\d{4}[A-Z]\b")
 PHONE_RE = re.compile(r"(?<![\w])(?:\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\d)")
 DOB_RE = re.compile(r"(?i)\b(dob|d\.o\.b|date of birth|born on)(\s*[:\-]?\s*)"
@@ -23,7 +25,7 @@ TOKEN_NAMES = ("EMAIL", "PHONE", "AADHAAR", "PAN", "DOB", "ADDR", "NAME")
 
 
 def load_name_lexicon(people_csv: Path) -> list[str]:
-    """Full names and first names (4+ letters) from the HR directory, longest first."""
+    """Full names and first names (3+ letters) from the HR directory, longest first."""
     names: set[str] = set()
     if Path(people_csv).exists():
         with open(people_csv, encoding="utf-8", newline="") as fh:
@@ -32,7 +34,7 @@ def load_name_lexicon(people_csv: Path) -> list[str]:
                 if full:
                     names.add(full)
                     first = full.split()[0]
-                    if len(first) >= 4:
+                    if len(first) >= 3:
                         names.add(first)
     return sorted(names, key=lambda n: (-len(n), n))
 
@@ -59,7 +61,8 @@ def mask_text(text: str, names: list[str]) -> tuple[str, dict]:
             return "[" + tok + "]"
         s = rx.sub(f, s)
     for n in names:
-        rx = re.compile(r"(?<![A-Za-z])" + re.escape(n) + r"(?![A-Za-z])", re.I)
+        # full names in any case; a lone first name only as written ("Mark" the person, not "mark" the verb)
+        rx = re.compile(r"(?<![A-Za-z])" + re.escape(n) + r"(?![A-Za-z])", re.I if " " in n else 0)
 
         def g(m):
             bump("NAME")

@@ -47,11 +47,17 @@ class RunLogger:
             sys.stdout.write(_REDACT[0](line) + "\n")
 
     def audit(self, stage: str, action: str, record_id: str, content_hash: str,
-              outcome: str, actor: str = "") -> None:
+              outcome: str, actor: str = "", purpose: str = "") -> None:
+        """One audit line per record touched; `purpose` is the stated L&D purpose (DPDP purpose limitation)."""
         line = _dump({"ts": self.clock.stamp(), "run_id": self.run_id, "stage": stage,
                       "actor": actor or "system:" + stage, "action": action,
-                      "record_id": record_id, "sha256": content_hash, "outcome": outcome})
+                      "record_id": record_id, "sha256": content_hash, "outcome": outcome,
+                      "purpose": purpose or AUDIT_PURPOSE.get(action, AUDIT_PURPOSE.get(stage, "ld_development_plan"))})
         self._append(self.audit_path, line)
+
+
+# Stated purposes (s2_quality/dpdp_controls.yaml): development plan, evaluation rubric, schedule recalculation.
+AUDIT_PURPOSE = {"s5_schedule": "ld_schedule_recalculation", "HUMAN_REVIEW": "ld_evaluation_and_sign_off"}
 
 
 def init_logger(run_dir: Path, run_id: str, clock, echo: bool = True) -> RunLogger:

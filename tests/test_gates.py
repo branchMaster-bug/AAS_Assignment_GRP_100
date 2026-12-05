@@ -83,7 +83,7 @@ def test_g07_pii_masked_in_silver_documents(batch):
 
 
 def test_mask_text_covers_every_token_type():
-    out, found = mask_text("Mail a.b@corp.com call +91 98765 43210 aadhaar 1234 5678 9012 PAN ABCDE1234F dob 12/03/1990",
+    out, found = mask_text("Mail a.b@corp.com call +91 98765 43210 aadhaar 2345 6789 0123 PAN ABCDE1234F dob 12/03/1990",
                            ["Sanjay"])
     for tok in ("[EMAIL]", "[PHONE]", "[AADHAAR]", "[PAN]", "[DOB]"):
         assert tok in out

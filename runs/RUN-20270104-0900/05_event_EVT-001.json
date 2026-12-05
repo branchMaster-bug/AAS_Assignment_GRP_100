@@ -11,19 +11,19 @@
       "reason": "EVT-001: leave (0 h/week), 2027-01-18 to 2027-01-22"
     },
     {
-      "module_id": "MOD-017",
-      "new_end": "2027-02-10",
+      "module_id": "MOD-010",
+      "new_end": "2027-02-08",
       "new_start": "2027-01-28",
-      "old_end": "2027-02-03",
+      "old_end": "2027-02-01",
       "old_start": "2027-01-21",
       "reason": "EVT-001: leave (0 h/week), 2027-01-18 to 2027-01-22"
     },
     {
-      "module_id": "MOD-010",
+      "module_id": "MOD-017",
       "new_end": "2027-02-22",
-      "new_start": "2027-02-11",
+      "new_start": "2027-02-09",
       "old_end": "2027-02-15",
-      "old_start": "2027-02-04",
+      "old_start": "2027-02-02",
       "reason": "EVT-001: leave (0 h/week), 2027-01-18 to 2027-01-22"
     },
     {
@@ -67,6 +67,7 @@
       "reason": "EVT-001: leave (0 h/week), 2027-01-18 to 2027-01-22"
     }
   ],
+  "deadline": "",
   "deadline_risk": false,
   "employee_key": "EK-13ef44dd255c",
   "event_id": "EVT-001",

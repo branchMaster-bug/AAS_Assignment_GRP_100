@@ -48,7 +48,8 @@ SILVER_SCHEMA: dict[str, dict[str, str]] = {
                  "load_level": "str", "event_time": "str"},
     "sched_feed": {"employee_key": "str", "feed_present": "int"},
     "events": {"event_id": "str", "employee_key": "str", "kind": "str", "start_date": "str",
-               "end_date": "str", "hours_per_week": "float", "received_at": "str", "event_time": "str"},
+               "end_date": "str", "hours_per_week": "float", "received_at": "str", "event_time": "str",
+               "new_deadline": "str"},
 }
 
 _CAST = {"str": str, "int": int, "float": float}

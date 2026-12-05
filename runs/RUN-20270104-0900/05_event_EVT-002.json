@@ -6,7 +6,7 @@
       "module_id": "MOD-010",
       "new_end": "2027-02-02",
       "new_start": "2027-01-15",
-      "old_end": "2027-01-21",
+      "old_end": "2027-01-29",
       "old_start": "2027-01-15",
       "reason": "EVT-002: 1.5 h/week, 2027-01-18 to 2027-01-29"
     },
@@ -14,35 +14,36 @@
       "module_id": "MOD-011",
       "new_end": "2027-02-17",
       "new_start": "2027-02-05",
-      "old_end": "2027-02-09",
-      "old_start": "2027-01-28",
+      "old_end": "2027-02-15",
+      "old_start": "2027-02-03",
       "reason": "EVT-002: 1.5 h/week, 2027-01-18 to 2027-01-29"
     },
     {
       "module_id": "MOD-012",
       "new_end": "2027-03-02",
       "new_start": "2027-02-18",
-      "old_end": "2027-02-22",
-      "old_start": "2027-02-10",
+      "old_end": "2027-02-26",
+      "old_start": "2027-02-16",
       "reason": "EVT-002: 1.5 h/week, 2027-01-18 to 2027-01-29"
     },
     {
       "module_id": "MOD-007",
       "new_end": "2027-03-11",
       "new_start": "2027-03-03",
-      "old_end": "2027-03-03",
-      "old_start": "2027-02-23",
+      "old_end": "2027-03-09",
+      "old_start": "2027-03-01",
       "reason": "EVT-002: 1.5 h/week, 2027-01-18 to 2027-01-29"
     },
     {
       "module_id": "MOD-013",
       "new_end": "2027-03-18",
       "new_start": "2027-03-12",
-      "old_end": "2027-03-10",
-      "old_start": "2027-03-04",
+      "old_end": "2027-03-16",
+      "old_start": "2027-03-10",
       "reason": "EVT-002: 1.5 h/week, 2027-01-18 to 2027-01-29"
     }
   ],
+  "deadline": "",
   "deadline_risk": false,
   "employee_key": "EK-b228414a3c8f",
   "event_id": "EVT-002",

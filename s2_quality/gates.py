@@ -44,6 +44,7 @@ REQUIRED_DOCS = {"ONBOARDING": ["resume", "interview"], "PROMOTION": ["appraisal
                  "STACK_SHIFT": ["poc_brief"]}
 FEEDBACK_TYPES = ("interview", "appraisal", "feedback360")
 UNSTRUCTURED_TYPES = ("resume", "week1_note", "kt_document", "meeting_notes", "transcript", "poc_brief")
+CATALOGUE_TYPES = ("catalogue_skills", "jd", "module", "rubric")
 
 
 @dataclass
@@ -336,8 +337,10 @@ def run_gates(run_id: str, cfg: dict) -> StageResult:
             f = check_schedule(r, ctx)
         elif dt == "schedule_event":
             f = check_event(r, ctx)
-        else:
+        elif dt in CATALOGUE_TYPES:
             f = check_catalogue(r, ctx)
+        else:                                   # a typo in a document header must not pass silently
+            f = [_q("G01", "unknown doc_type '%s'" % dt)]
         masked, fields, unexpected = pii.mask_payload(r["payload"], dt, ctx.names)
         masked_payloads[rid], masked_fields[rid] = masked, fields
         bad_tokens = {}
@@ -361,6 +364,22 @@ def run_gates(run_id: str, cfg: dict) -> StageResult:
     status = {rid: decide(f) for rid, f in findings.items()}
     for rid, extra in conflict_findings(records, status, ctx).items():
         findings[rid].extend(extra)
+    status = {rid: decide(f) for rid, f in findings.items()}
+    # A quarantined required document (e.g. the appraisal for PROMOTION) would leave a plan built on partial
+    # evidence, so the profile is held. A quarantined schedule record falls back to provisional capacity.
+    bad_docs: dict[str, set] = {}
+    for r in records:
+        if r["employee_id"] and r["doc_type"] != "profile" and status[r["record_id"]] == QUARANTINE:
+            bad_docs.setdefault(r["employee_id"], set()).add(r["doc_type"])
+    for r in records:
+        if r["doc_type"] != "profile":
+            continue
+        bad = bad_docs.get(r["employee_id"], set())
+        for dt in sorted(bad & set(REQUIRED_DOCS.get(r["payload"].get("track"), []))):
+            findings[r["record_id"]].append(_q("G00", "required document %s quarantined; employee bundle held" % dt, "HELD"))
+        if "schedule" in bad:
+            findings[r["record_id"]].append(Finding("G06", "WARN", "schedule record quarantined; capacity falls back to %s h/week"
+                                                    % ctx.cfg["capacity"]["fallback_hours_per_week"], "FALLBACK_PROVISIONAL"))
     status = {rid: decide(f) for rid, f in findings.items()}
     held = {r["employee_id"] for r in records if r["doc_type"] == "profile" and status[r["record_id"]] == QUARANTINE}
     for r in records:

@@ -41,6 +41,7 @@ EK-f741260bcb41:appraisal,CASE-4,appraisal,G04_CONTRADICTORY_FIELDS,QUARANTINE,Q
 EK-f741260bcb41:appraisal,CASE-4,appraisal,G07_PII_DETECTED,WARN,MASKED,EMAIL found outside expected fields (1 place(s): rows[].comment)
 EK-f741260bcb41:appraisal,CASE-4,appraisal,G07_PII_DETECTED,MASK,MASKED,NAME masked in 1 expected field(s)
 EK-f741260bcb41:appraisal,CASE-4,appraisal,G07_PII_DETECTED,WARN,MASKED,PHONE found outside expected fields (1 place(s): rows[].comment)
+EK-f741260bcb41:profile,CASE-4,profile,G00_BUNDLE_HELD,QUARANTINE,HELD,required document appraisal quarantined; employee bundle held
 EK-f741260bcb41:profile,CASE-4,profile,G02_MANDATORY_MISSING,QUARANTINE,QUARANTINED,missing field target_jd_version
 EK-f741260bcb41:profile,CASE-4,profile,G04_CONTRADICTORY_FIELDS,QUARANTINE,QUARANTINED,joining_date is in the future for an existing employee
 EK-f741260bcb41:profile,CASE-4,profile,G07_PII_DETECTED,WARN,MASKED,AADHAAR found outside expected fields (1 place(s): aadhaar)

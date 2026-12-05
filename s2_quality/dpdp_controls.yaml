@@ -3,7 +3,7 @@
 # Retention periods are design assumptions for the report, not legal advice.
 controls:
   - principle: Notice and consent / lawful purpose
-    control: Employee data is processed only for the stated L&D purposes (plan, rubric, schedule); the purpose is recorded in the audit log entry for each record.
+    control: Employee data is processed only for the stated L&D purposes (plan, rubric, schedule); every audit.log line carries a `purpose` field (ld_development_plan, ld_schedule_recalculation, ld_evaluation_and_sign_off).
     where: audit.log; Report section 4
     evidence: 01_ingest_summary.json, audit.log
   - principle: Purpose limitation

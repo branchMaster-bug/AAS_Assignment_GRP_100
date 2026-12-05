@@ -6,14 +6,14 @@ Status: **PENDING_HUMAN_REVIEW**. This plan is a draft for a named human reviewe
 - Plan: `PLAN-EK-5cc6de3bb47e` version 1
 - Study capacity: 6.0 h/week
 - Lineage: as_of=2027-01-04, catalogue_sha=11ac4ef120cf, feature_set=FS-4969eecd, plan_ruleset=plan-v1.0, run_id=RUN-20270104-0900
-- PoC deadline: 2027-02-26 (met by the final checkpoint)
+- PoC deadline: 2027-02-26 (at risk)
 
-| # | Module | Hours | Start | End | Checkpoint | Prerequisites | Gap skills | Reviewer |
-|---|--------|-------|-------|-----|------------|---------------|------------|----------|
-| 1 | MOD-014 Azure Cloud Fundamentals for Engineers | 12 | 2027-01-04 | 2027-01-15 | 2027-01-19 | - | SKILL-021 | manager |
-| 2 | MOD-015 Infrastructure as Code with Terraform | 12 | 2027-01-20 | 2027-02-02 | 2027-02-04 | MOD-014 | SKILL-022 | manager |
-| 3 | MOD-003 Data Pipeline Foundations | 10 | 2027-02-03 | 2027-02-15 | 2027-02-17 | - | SKILL-019 | sme_assessor |
-| 4 | MOD-007 Observability and Monitoring Essentials | 8 | 2027-02-16 | 2027-02-24 | 2027-02-26 | - | SKILL-023 | manager |
+| # | Module | Hours | Start | End | Checkpoint | Prerequisites | Gap skills | Reviewer | Status |
+|---|--------|-------|-------|-----|------------|---------------|------------|----------|--------|
+| 1 | MOD-014 Azure Cloud Fundamentals for Engineers | 12 | 2027-01-04 | 2027-01-15 | 2027-01-19 | - | SKILL-021 | manager | planned |
+| 2 | MOD-015 Infrastructure as Code with Terraform | 12 | 2027-01-20 | 2027-02-02 | 2027-02-04 | MOD-014 | SKILL-022 | manager | planned |
+| 3 | MOD-003 Data Pipeline Foundations | 10 | 2027-02-03 | 2027-02-15 | 2027-02-17 | - | SKILL-019 | sme_assessor | planned |
+| 4 | MOD-007 Observability and Monitoring Essentials | 8 | 2027-02-16 | 2027-03-01 | 2027-03-03 | - | SKILL-023 | manager | planned |
 
 ## Rubrics
 
@@ -68,4 +68,9 @@ Criteria:
 
 Score each criterion 1-5. Pass when the mean is at least 3.5 and no criterion is below 3.
 Reviewer: manager
+
+## Warnings
+
+- Deadline risk: the final checkpoint falls after the PoC deadline 2027-02-26.
+- High-load window POC_DEMO 2027-02-22 to 2027-02-26: study time planned at 3 h/week.
 

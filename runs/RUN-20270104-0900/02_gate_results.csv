@@ -19,12 +19,14 @@ EK-5cc6de3bb47e:profile,CASE-3,profile,PASS,,,address:ADDR;dob:DOB;email:EMAIL;f
 EK-5cc6de3bb47e:resume,CASE-3,resume,PASS,,,text:EMAIL;text:NAME;text:PHONE
 EK-5cc6de3bb47e:schedule,CASE-3,schedule,PASS,,,
 EK-f741260bcb41:appraisal,CASE-4,appraisal,QUARANTINE,G01_SCHEMA_INVALID;G04_CONTRADICTORY_FIELDS,G07_PII_DETECTED,rows[].comment:EMAIL;rows[].comment:NAME;rows[].comment:PHONE
-EK-f741260bcb41:profile,CASE-4,profile,QUARANTINE,G02_MANDATORY_MISSING;G04_CONTRADICTORY_FIELDS,G07_PII_DETECTED,aadhaar:AADHAAR;address:ADDR;dob:DOB;email:EMAIL;full_name:NAME;pan:PAN;phone:PHONE
+EK-f741260bcb41:profile,CASE-4,profile,QUARANTINE,G00_BUNDLE_HELD;G02_MANDATORY_MISSING;G04_CONTRADICTORY_FIELDS,G07_PII_DETECTED,aadhaar:AADHAAR;address:ADDR;dob:DOB;email:EMAIL;full_name:NAME;pan:PAN;phone:PHONE
 EK-f741260bcb41:resume,CASE-4,resume,QUARANTINE,G00_BUNDLE_HELD,G07_PII_DETECTED,text:AADHAAR;text:ADDR;text:DOB;text:EMAIL;text:NAME;text:PAN;text:PHONE
 EK-f741260bcb41:schedule,CASE-4,schedule,QUARANTINE,G00_BUNDLE_HELD,,
 EVT:EVT-001,CASE-1,schedule_event,PASS,,,
 EVT:EVT-002,CASE-2,schedule_event,PASS,,,
 EVT:EVT-003,CASE-3,schedule_event,PASS,,,
+EVT:EVT-004,CASE-3,schedule_event,PASS,,,
+EVT:EVT-005,CASE-1,schedule_event,PASS,,,
 JD:JD-BE-04@v4,CATALOGUE,jd,PASS,,,
 JD:JD-DE-01@v3,CATALOGUE,jd,PASS,,,
 JD:JD-LDE-03@v1,CATALOGUE,jd,PASS,,,

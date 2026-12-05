@@ -1,0 +1,70 @@
+{
+  "approval": "PENDING_HUMAN_REVIEW",
+  "case_id": "CASE-1",
+  "changes": [
+    {
+      "module_id": "MOD-017",
+      "new_end": "2027-02-25",
+      "new_start": "2027-02-09",
+      "old_end": "2027-02-22",
+      "old_start": "2027-02-09",
+      "reason": "EVT-005: 2 h/week, 2027-02-15 to 2027-02-19"
+    },
+    {
+      "module_id": "MOD-003",
+      "new_end": "2027-03-16",
+      "new_start": "2027-02-26",
+      "old_end": "2027-03-11",
+      "old_start": "2027-02-23",
+      "reason": "EVT-005: 2 h/week, 2027-02-15 to 2027-02-19"
+    },
+    {
+      "module_id": "MOD-001",
+      "new_end": "2027-03-30",
+      "new_start": "2027-03-17",
+      "old_end": "2027-03-25",
+      "old_start": "2027-03-12",
+      "reason": "EVT-005: 2 h/week, 2027-02-15 to 2027-02-19"
+    },
+    {
+      "module_id": "MOD-002",
+      "new_end": "2027-04-20",
+      "new_start": "2027-04-02",
+      "old_end": "2027-04-15",
+      "old_start": "2027-03-30",
+      "reason": "EVT-005: 2 h/week, 2027-02-15 to 2027-02-19"
+    },
+    {
+      "module_id": "MOD-005",
+      "new_end": "2027-05-07",
+      "new_start": "2027-04-21",
+      "old_end": "2027-05-04",
+      "old_start": "2027-04-16",
+      "reason": "EVT-005: 2 h/week, 2027-02-15 to 2027-02-19"
+    },
+    {
+      "module_id": "MOD-004",
+      "new_end": "2027-05-28",
+      "new_start": "2027-05-10",
+      "old_end": "2027-05-25",
+      "old_start": "2027-05-05",
+      "reason": "EVT-005: 2 h/week, 2027-02-15 to 2027-02-19"
+    }
+  ],
+  "deadline": "",
+  "deadline_risk": false,
+  "employee_key": "EK-13ef44dd255c",
+  "event_id": "EVT-005",
+  "from_version": 2,
+  "hours_per_week": 2.0,
+  "kind": "TRAVEL",
+  "modules_changed": 6,
+  "plan_id": "PLAN-EK-13ef44dd255c",
+  "received_at": "2027-02-08T09:00:00+05:30",
+  "status": "APPLIED",
+  "to_version": 3,
+  "window": [
+    "2027-02-15",
+    "2027-02-19"
+  ]
+}

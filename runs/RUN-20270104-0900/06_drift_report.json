@@ -56,41 +56,56 @@
   "schedule_slip": [
     {
       "case_id": "CASE-1",
-      "final_checkpoint_slip_days": 7,
-      "flag": true,
-      "max_slip_days": 7,
+      "final_checkpoint_slip_days": 12,
+      "flag": false,
+      "leave_events_excluded": [
+        "EVT-001"
+      ],
+      "max_slip_days": 5,
       "modules": 8,
-      "modules_slipped": 8,
+      "modules_slipped": 6,
       "plan_id": "PLAN-EK-13ef44dd255c",
-      "slip_rate": 1.0,
-      "versions": 2
+      "slip_rate": 0.75,
+      "slipping_events": [
+        "EVT-005"
+      ],
+      "versions": 3
     },
     {
       "case_id": "CASE-3",
-      "final_checkpoint_slip_days": 10,
-      "flag": true,
-      "max_slip_days": 8,
+      "final_checkpoint_slip_days": 7,
+      "flag": false,
+      "leave_events_excluded": [],
+      "max_slip_days": 9,
       "modules": 4,
       "modules_slipped": 3,
       "plan_id": "PLAN-EK-5cc6de3bb47e",
       "slip_rate": 0.75,
-      "versions": 2
+      "slipping_events": [
+        "EVT-003"
+      ],
+      "versions": 3
     },
     {
       "case_id": "CASE-2",
-      "final_checkpoint_slip_days": 10,
-      "flag": true,
-      "max_slip_days": 12,
+      "final_checkpoint_slip_days": 4,
+      "flag": false,
+      "leave_events_excluded": [],
+      "max_slip_days": 4,
       "modules": 6,
       "modules_slipped": 5,
       "plan_id": "PLAN-EK-b228414a3c8f",
       "slip_rate": 0.8333,
+      "slipping_events": [
+        "EVT-002"
+      ],
       "versions": 2
     }
   ],
   "thresholds": {
     "jd_change_threshold": 0.2,
     "slip_days_threshold": 5,
-    "slip_rate_threshold": 0.5
+    "slip_rate_threshold": 0.5,
+    "slip_recurring_events": 2
   }
 }

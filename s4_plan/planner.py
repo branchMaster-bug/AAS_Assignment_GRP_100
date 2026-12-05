@@ -32,7 +32,9 @@ from common.util import sha256_obj, write_json
 from s1_ingest.vector import VectorIndex
 from s3_features import registry as reg_mod
 from s3_features.store import Loader, online_gaps, get_online_features
-from s3_features.transforms import capacity_model, current_levels
+from s3_features.transforms import capacity_model, current_levels, latest_rows
+from s5_schedule.recalc import build_capacity
+from s2_quality import rbac
 from s4_plan.rubric import build_rubric, is_complete
 
 STAGE = "s4_plan"
@@ -168,14 +170,48 @@ def topo_order(plan: dict, cat: Catalogue) -> list:
     return order
 
 
+def conflict_warnings(inp, cat: "Catalogue", cfg: dict) -> list:
+    """Conflicts a reviewer must see next to the plan (the gate flags them; the plan must not hide them).
+
+    Feedback conflict : latest ratings from two sources disagree in polarity by >= gates.conflict_min_diff (G05).
+    Expectation conflict: a Week-1 / KT note asks for a level 2+ away from the JD (CONFLICTS_JD); the plan
+                          follows the JD level until a human decides."""
+    out, min_diff = [], float(cfg["gates"]["conflict_min_diff"])
+    by_skill: dict = {}
+    for e in latest_rows(inp.evidence):
+        by_skill.setdefault(e["skill_id"], []).append(e)
+    for sk, rows in sorted(by_skill.items()):
+        for i, a in enumerate(rows):
+            for b in rows[i + 1:]:
+                if a["polarity"] != b["polarity"] and abs(float(a["rating"]) - float(b["rating"])) >= min_diff:
+                    out.append("Feedback conflict on %s (%s): %s=%g (%s) vs %s=%g (%s); the current level uses their "
+                               "mean, so confirm it before sign-off." % (
+                                   sk, cat.skill_name.get(sk, sk), a["source"], float(a["rating"]), a["polarity"],
+                                   b["source"], float(b["rating"]), b["polarity"]))
+    jd = {r["skill_id"]: int(r["required_level"]) for r in inp.jd_rows}
+    seen = set()
+    for m in sorted(inp.mentions, key=lambda m: (m["skill_id"], -int(m["level"]))):
+        if m["label"] == "CONFLICTS_JD" and m["skill_id"] not in seen:
+            seen.add(m["skill_id"])
+            out.append("Expectation conflict on %s (%s): a %s asks for level %d, the JD requires %s; planned to the JD "
+                       "level until the manager confirms." % (
+                           m["skill_id"], cat.skill_name.get(m["skill_id"], m["skill_id"]), m["doc_type"].replace("_", " "),
+                           int(m["level"]), jd.get(m["skill_id"], "?")))
+    return out
+
+
 def build_plan(employee_id: str, key: str, case_id: str, track: str, gaps: pd.DataFrame, feats: dict,
-               inp, cat: Catalogue, index: VectorIndex, cfg: dict, run_id: str, as_of: date) -> Plan:
+               inp, cat: Catalogue, index: VectorIndex, cfg: dict, run_id: str, as_of: date,
+               events: list = ()) -> Plan:
+    """events: schedule events already applied to this employee's plan; a regenerated plan keeps them."""
     cur = current_levels(inp.evidence, cfg)
     chosen, uncovered, warns = select_modules(gaps, cat, index, cfg)
     full, w2 = close_prerequisites(chosen, cat, cur)
-    warns += w2
+    warns += w2 + conflict_warnings(inp, cat, cfg)
     order = topo_order(full, cat)
     cap = capacity_model(inp, cfg)
+    if events:
+        cap = build_capacity(cfg, cap.baseline_hours, inp.leave_days, list(events), inp.calendar)
     specs = [ModuleSpec(m, float(cat.modules.loc[m, "hours"]), [p for p in cat.prereqs.get(m, []) if p in full])
              for m in order]
     start = as_of
@@ -199,9 +235,15 @@ def build_plan(employee_id: str, key: str, case_id: str, track: str, gaps: pd.Da
                      "rubric_template": "%s@v%d" % (mod["rubric_template_id"], int(mod["rubric_version"]))}))
     deadline = inp.deadline if track == "STACK_SHIFT" else ""
     risk = bool(deadline and items and max(it.checkpoint for it in items) > date.fromisoformat(deadline))
+    plan_end = max((it.checkpoint for it in items), default=as_of)
+    for o in cap.overrides:                     # known calendar busy windows (applied events are in the timeline diff)
+        if o.event_id.startswith("CAL:") and o.end >= as_of and o.start <= plan_end:
+            warns.append("High-load window %s %s to %s: study time planned at %g h/week." % (
+                o.event_id.replace("CAL:", ""), o.start, o.end, o.hours_per_week))
     provisional = not inp.feed_present
     if provisional:
-        warns.append("Schedule feed missing: provisional plan at %s h/week; refresh when the HRMS roster arrives." %
+        warns.append("No usable HRMS schedule data (roster missing or schedule record quarantined): provisional plan at %s h/week; "
+                     "refresh when valid roster data arrives." %
                      cfg["capacity"]["fallback_hours_per_week"])
     if risk:
         warns.append("Deadline risk: the final checkpoint falls after the PoC deadline %s." % deadline)
@@ -211,27 +253,53 @@ def build_plan(employee_id: str, key: str, case_id: str, track: str, gaps: pd.Da
                 deadline=deadline, deadline_risk=risk, lineage=lineage)
 
 
-def plan_markdown(plan: Plan, key: str) -> str:
-    L = ["# Development plan - %s (%s)" % (plan.case_id, plan.track), "",
+# RBAC field each kind of plan warning reveals (prefix -> field in rbac_matrix.yaml). Unlisted -> "plan".
+WARNING_FIELDS = (("Feedback conflict", "appraisal_ratings"), ("Expectation conflict", "week1_notes"),
+                  ("High-load window", "availability_hours"), ("No usable HRMS schedule data", "availability_hours"))
+
+
+def warning_field(w: str) -> str:
+    return next((f for prefix, f in WARNING_FIELDS if w.startswith(prefix)), "plan")
+
+
+STATUS_LABEL = {"DONE": "planned complete", "SHIFTED": "shifted", "PLANNED": "planned"}
+
+
+def plan_markdown(plan: Plan, key: str, role: str | None = None) -> str:
+    """The plan as Markdown. With `role`, only what that role may see (rbac_matrix.yaml, default deny)."""
+    see = (lambda field: True) if role is None else (lambda field: rbac.can_view(role, field))
+    if not see("plan"):
+        raise StageError("role %s may not view plans" % role)
+    title = "# Development plan - %s (%s)" % (plan.case_id, plan.track)
+    L = [title + ("" if role is None else " - view for role %s" % role), "",
          "Status: **%s**. This plan is a draft for a named human reviewer; the system makes no decision." % plan.approval,
-         "", "- Employee key: `%s`" % key, "- Plan: `%s` version %d" % (plan.plan_id, plan.version),
-         "- Study capacity: %s h/week%s" % (plan.baseline_hours, " (provisional: schedule feed missing)" if plan.provisional else ""),
-         "- Lineage: " + ", ".join("%s=%s" % kv for kv in sorted(plan.lineage.items()))]
+         "", "- Employee key: `%s`" % key, "- Plan: `%s` version %d" % (plan.plan_id, plan.version)]
+    if see("availability_hours"):
+        L.append("- Study capacity: %s h/week%s" % (plan.baseline_hours, " (provisional: no usable HRMS schedule data)" if plan.provisional else ""))
+    L.append("- Lineage: " + ", ".join("%s=%s" % kv for kv in sorted(plan.lineage.items())))
     if plan.deadline:
         L.append("- PoC deadline: %s (%s)" % (plan.deadline, "at risk" if plan.deadline_risk else "met by the final checkpoint"))
-    L += ["", "| # | Module | Hours | Start | End | Checkpoint | Prerequisites | Gap skills | Reviewer |",
-          "|---|--------|-------|-------|-----|------------|---------------|------------|----------|"]
+    L += ["", "| # | Module | Hours | Start | End | Checkpoint | Prerequisites | Gap skills | Reviewer | Status |",
+          "|---|--------|-------|-------|-----|------------|---------------|------------|----------|--------|"]
     for it in plan.items:
-        L.append("| %d | %s %s | %g | %s | %s | %s | %s | %s | %s |" % (
+        L.append("| %d | %s %s | %g | %s | %s | %s | %s | %s | %s | %s |" % (
             it.seq, it.module_id, it.title, it.hours, it.start, it.end, it.checkpoint,
-            ", ".join(it.prereqs) or "-", ", ".join(it.gap_skills) or "(prerequisite)", it.rubric.reviewer_role))
-    L += ["", "## Rubrics", ""]
-    for it in plan.items:
+            ", ".join(it.prereqs) or "-", ", ".join(it.gap_skills) or "(prerequisite)", it.rubric.reviewer_role,
+            STATUS_LABEL.get(it.status, it.status)))
+    if any(it.status == "DONE" for it in plan.items):
+        L += ["", "*Planned complete*: the planned end date has passed. There is no LMS completion feed, so the "
+                  "reviewer confirms it at the module checkpoint."]
+    if see("rubric"):
+        L += ["", "## Rubrics", ""]
+    for it in (plan.items if see("rubric") else []):
         L += ["### %s %s" % (it.module_id, it.title), "", "Task: " + it.rubric.task, "",
               "Criteria:"] + ["%d. %s" % (n, c) for n, c in enumerate(it.rubric.criteria, 1)] + [
               "", it.rubric.pass_rule, "Reviewer: " + it.rubric.reviewer_role, ""]
-    if plan.warnings or plan.uncovered_gaps:
-        L += ["## Warnings", ""] + ["- " + w for w in plan.warnings] + [""]
+    shown = [w for w in plan.warnings if see(warning_field(w))]
+    if shown:
+        L += ["## Warnings", ""] + ["- " + w for w in shown] + [""]
+    if len(shown) < len(plan.warnings):
+        L += ["(%d warning(s) hidden for this role.)" % (len(plan.warnings) - len(shown)), ""]
     return "\n".join(L) + "\n"
 
 
@@ -245,6 +313,8 @@ def generate_plans(run_id: str, cfg: dict, as_of: str | None = None, employee: s
     emps = loader.employees()
     con = oltp.connect(cfg)
     outs, n, summary = [], 0, []
+    from s5_schedule.listener import load_events       # local import: listener imports this module
+    all_events = load_events(cfg) if employee else {}
     for _, emp in emps.iterrows():
         eid = oltp.key_to_id(con, emp["employee_key"])
         if employee and eid != employee:
@@ -252,20 +322,26 @@ def generate_plans(run_id: str, cfg: dict, as_of: str | None = None, employee: s
         gaps = online_gaps(eid, cfg, asof.isoformat())
         feats = get_online_features(eid, cfg, asof.isoformat()).values
         inp = loader.inputs(emp)
+        pid = oltp.plan_id_for_key(emp["employee_key"])
+        applied = [all_events[e] for e in oltp.applied_events(con, pid) if e in all_events]
         plan = build_plan(eid, emp["employee_key"], emp["case_id"], emp["track"], gaps, feats, inp, cat, index,
-                          cfg, run_id, asof)
+                          cfg, run_id, asof, applied)
         for it in plan.items:
             if not is_complete(it.rubric):
                 raise StageError("incomplete rubric for " + it.module_id)
         existing = oltp.latest_version(con, plan.plan_id)
-        if existing:
-            plan.version = existing + 1
-        oltp.save_plan(con, plan, note="initial plan" if not existing else "regenerated")
+        prev = oltp.load_plan(con, plan.plan_id, existing) if existing else None
+        if prev is not None and _same_plan(prev, plan):
+            plan = prev                                   # nothing changed: no new version
+        else:
+            if existing:
+                plan.version = existing + 1
+            oltp.save_plan(con, plan, note="initial plan" if not existing else "regenerated on demand")
         fn = "04_plan_%s.md" % emp["case_id"]
         (lg.run_dir / fn).write_text(plan_markdown(plan, emp["employee_key"]), encoding="utf-8", newline="\n")
         outs.append(fn)
         n += 1
-        lg.audit(STAGE, "PLAN_GENERATED", plan.plan_id, sha256_obj(plan.lineage), "PENDING_HUMAN_REVIEW")
+        lg.audit(STAGE, "PLAN_GENERATED", plan.plan_id, sha256_obj(plan.lineage), "v%d PENDING_HUMAN_REVIEW" % plan.version)
         summary.append({"case_id": emp["case_id"], "employee_key": emp["employee_key"], "track": emp["track"],
                         "plan_id": plan.plan_id, "version": plan.version, "modules": len(plan.items),
                         "planned_hours": sum(i.hours for i in plan.items),
@@ -277,7 +353,7 @@ def generate_plans(run_id: str, cfg: dict, as_of: str | None = None, employee: s
     loader.close()
     if employee and not n:
         raise StageError("no plan generated: %s is unknown or quarantined" % employee)
-    quarantined = _quarantined_cases(lg.run_dir)
+    quarantined = _quarantined_cases(lg.run_dir, {s["case_id"] for s in summary})
     for case_id in quarantined:
         summary.append({"case_id": case_id, "employee_key": "", "track": "", "plan_id": "", "version": 0,
                         "modules": 0, "planned_hours": 0, "first_start": "", "last_checkpoint": "",
@@ -290,11 +366,18 @@ def generate_plans(run_id: str, cfg: dict, as_of: str | None = None, employee: s
     return StageResult("s4_plan", run_id, True, len(emps), n, len(quarantined), 0, outs)
 
 
-def _quarantined_cases(run_dir) -> list:
+def _same_plan(a: Plan, b: Plan) -> bool:
+    def sig(p):
+        return ([(i.module_id, i.start, i.end, i.checkpoint) for i in p.items], p.deadline, p.deadline_risk,
+                p.provisional, sorted(p.warnings))
+    return sig(a) == sig(b)
+
+
+def _quarantined_cases(run_dir, planned_cases: set) -> list:
+    """Employee cases with a quarantined or held record that did not get a plan."""
     p = run_dir / "02_quarantine_report.csv"
     if not p.exists():
         return []
     q = pd.read_csv(p, dtype=str, keep_default_na=False)
     q = q[q["action"].isin(["QUARANTINED", "HELD"])]
-    emp_with_plan = set()
-    return sorted({c for c in q["case_id"] if c == "CASE-4"})
+    return sorted({c for c in q["case_id"] if c.startswith("CASE-") and c not in planned_cases})
