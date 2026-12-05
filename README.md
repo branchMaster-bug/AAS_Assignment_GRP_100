@@ -32,7 +32,7 @@ Or by hand:
 uv sync                                    # create .venv from uv.lock
 uv run python -m orchestrate.doctor        # environment check (Parquet and DuckDB must be ready)
 uv run python -m orchestrate.run_pipeline  # batch: all stages, writes runs/RUN-20270104-0900/
-uv run pytest                              # 100 tests
+uv run pytest                              # 102 tests
 ```
 
 `python data/make_synthetic.py` regenerates `data/synthetic/`. Change sample data there, not in the generated files.
@@ -84,7 +84,7 @@ Then run the plain batch again to restore `storage/` to the frozen state. Delete
 | `s4_plan/` | 4 | gap to module retrieval (TF-IDF), prerequisite closure, topological order, rubrics, human review |
 | `s5_schedule/` | 5 | schedule listener, forward-only recalculation, versioned timeline diffs, rollback |
 | `orchestrate/` | 5 | pipeline driver, versioning and manifest, drift report, metrics, before/after summary |
-| `tests/` | 6 | 100 pytest tests, including marking-trap sweeps and one regression test per review finding (`test_findings.py`) |
+| `tests/` | 6 | 102 pytest tests, including marking-trap sweeps and one regression test per review finding (`test_findings.py`) |
 | `storage/`, `runs/` | | layers written by the last batch run, and the frozen run outputs |
 
 ## Storage layers
