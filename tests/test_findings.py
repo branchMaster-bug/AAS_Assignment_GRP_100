@@ -331,3 +331,25 @@ def test_c10_every_audit_line_states_its_purpose(batch):
     lines = [json.loads(x) for x in (batch["run_dir"] / "audit.log").read_text(encoding="utf-8").splitlines() if x]
     assert lines and all(a["purpose"] for a in lines)
     assert {a["purpose"] for a in lines if a["stage"] == "s5_schedule"} == {"ld_schedule_recalculation"}
+
+
+def test_d1_target_label_maps_to_its_most_specific_skill():
+    import csv
+    from s1_ingest import parsers
+    lex = parsers.SkillLexicon(list(csv.DictReader(open("data/synthetic/catalogue/skills.csv", encoding="utf-8"))))
+    assert lex.by_text("Terraform on Azure") == "SKILL-022"                    # IaC, not Azure Cloud Services
+    assert lex.by_text("Azure Cloud Services") == "SKILL-021"
+    body = "- Semantic Kernel: required level 2, importance 2\n- Observability: required level 3, importance 2"
+    assert [t["skill_id"] for t in parsers.parse_target_stack(body, lex)] == ["SKILL-023"]
+    assert parsers.unmapped_targets(body, lex) == ["Semantic Kernel"]
+
+
+def test_d2_poc_target_outside_the_taxonomy_quarantines_the_brief(tmp_path):
+    r = _run_with(tmp_path, "docs/poc/EMP-003_poc_brief.md",
+                  lambda t: t.replace("- Security Basics:", "- Semantic Kernel: required level 2, importance 2\n- Security Basics:"))
+    assert r["status"] == "COMPLETED"
+    s = _summary(r["run_dir"]).set_index("case_id")
+    assert s.loc["CASE-3", "approval"] == "NO_PLAN_QUARANTINED"          # no PoC plan that silently skips a target
+    assert s.loc["CASE-1", "approval"] == "PENDING_HUMAN_REVIEW"
+    q = pd.read_csv(r["run_dir"] / "02_quarantine_report.csv", dtype=str, keep_default_na=False)
+    assert q["detail"].str.contains("not in the skill taxonomy: Semantic Kernel").any()

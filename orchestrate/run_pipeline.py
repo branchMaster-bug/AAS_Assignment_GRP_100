@@ -21,7 +21,7 @@ from common.clock import SimClock
 from common.config import ROOT, load_config, run_id_of
 from common.contracts import StageError, StageResult, TransientIOError
 from common.logging import init_logger, set_redactor
-from common.stores import storage_dir
+from common.stores import close_shared_gold, releases_shared_gold, storage_dir
 from common.util import pseudonymise, retry_call, write_json
 from orchestrate.drift import drift_report
 from orchestrate.metrics import before_after, compute_metrics
@@ -65,6 +65,7 @@ def _stage(name: str, fn, cfg: dict, lg, chaos: _Chaos, timings: dict, done: lis
     return res
 
 
+@releases_shared_gold
 def run_batch(cfg: dict, with_events: bool = True, run_id: str | None = None, reset: bool = True) -> dict:
     from s1_ingest.ingest import ingest
     from s1_ingest.storage import materialize
@@ -76,6 +77,7 @@ def run_batch(cfg: dict, with_events: bool = True, run_id: str | None = None, re
     rid = run_id or run_id_of(cfg)
     run_dir = ROOT / cfg["paths"]["runs"] / rid
     if reset:
+        close_shared_gold()                  # never delete storage under an open connection (Windows)
         shutil.rmtree(run_dir, ignore_errors=True)
         shutil.rmtree(storage_dir(cfg), ignore_errors=True)
     set_redactor(lambda s: pseudonymise(s, cfg))
@@ -132,6 +134,7 @@ def _open(cfg: dict, run_id: str | None, mode: str = "adhoc"):
     return rid, run_dir, lg
 
 
+@releases_shared_gold
 def run_ondemand(cfg: dict, employee: str, run_id: str | None = None) -> dict:
     """One employee, now: re-read the sources (e.g. a new Week-1 note or PoC brief), re-gate, rebuild features,
     then regenerate that employee's plan. Plan history is kept; a new version is saved only if the plan changed."""
@@ -160,6 +163,7 @@ def run_ondemand(cfg: dict, employee: str, run_id: str | None = None) -> dict:
             "changed": plan.version != before}
 
 
+@releases_shared_gold
 def run_view(cfg: dict, employee: str, role: str, run_id: str | None = None) -> dict:
     """Write the latest plan as one role may see it (RBAC demo: 08_view_<case>_<role>.md)."""
     from s4_plan.planner import plan_markdown
@@ -177,6 +181,7 @@ def run_view(cfg: dict, employee: str, role: str, run_id: str | None = None) -> 
     return {"run_id": rid, "plan_id": plan.plan_id, "version": plan.version, "role": role, "file": fn}
 
 
+@releases_shared_gold
 def run_review(cfg: dict, employee: str, role: str, decision: str = "", module: str = "", scores: str = "",
                note: str = "", run_id: str | None = None) -> dict:
     """Record a human decision: plan sign-off, or a module assessment scored against its rubric."""
@@ -189,6 +194,7 @@ def run_review(cfg: dict, employee: str, role: str, decision: str = "", module: 
     return {"run_id": rid, **record_review(employee, role, rid, cfg, decision, module, sc, note)}
 
 
+@releases_shared_gold
 def run_event(cfg: dict, event_id: str, run_id: str | None = None) -> dict:
     from s5_schedule.listener import on_schedule_event
     rid, run_dir, lg = _open(cfg, run_id, "event")
@@ -198,6 +204,7 @@ def run_event(cfg: dict, event_id: str, run_id: str | None = None) -> dict:
     return {"run_id": rid, **{k: res[k] for k in ("event_id", "status") if k in res}, "latency_ms": res.get("latency_ms", 0)}
 
 
+@releases_shared_gold
 def run_rollback(cfg: dict, employee: str, to_version: int, run_id: str | None = None) -> dict:
     from s5_schedule.listener import rollback
     rid, run_dir, lg = _open(cfg, run_id, "rollback")

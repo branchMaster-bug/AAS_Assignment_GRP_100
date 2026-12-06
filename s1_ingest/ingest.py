@@ -249,6 +249,9 @@ def ingest(run_id: str, cfg: dict) -> StageResult:
                     payload["reference"] = (None if ref is None else "formal JD / current assignment")
                     if doc_type == "poc_brief":
                         payload["target_stack"] = parsers.parse_target_stack(body, lex)
+                        unmapped = parsers.unmapped_targets(body, lex)
+                        if unmapped:                      # key only when needed: clean briefs stay byte-identical
+                            payload["unmapped_targets"] = unmapped
                         payload["deadline"] = header.get("deadline", "")
             except Exception as exc:                      # a parse failure becomes a gate failure, not a crash
                 payload["_parse_error"] = type(exc).__name__

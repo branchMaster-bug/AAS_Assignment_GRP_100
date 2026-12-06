@@ -16,7 +16,7 @@ from common import oltp
 from common.clock import parse_date
 from common.contracts import ScheduleEvent, StageError, StageResult, to_dict
 from common.logging import get_logger
-from common.stores import Gold
+from common.stores import shared_gold
 from common.util import sha256_obj, write_json
 from s3_features.store import Loader
 from s4_plan.planner import plan_markdown
@@ -27,9 +27,7 @@ STAGE = "s5_schedule"
 
 def load_events(cfg: dict, upto: str | None = None) -> dict:
     """event_id -> ScheduleEvent (employee_id resolved through the identity map)."""
-    gold = Gold(cfg)
-    df = gold.query("SELECT * FROM events ORDER BY received_at, event_id")
-    gold.close()
+    df = shared_gold(cfg).query("SELECT * FROM events ORDER BY received_at, event_id")
     con = oltp.connect(cfg)
     out = {}
     for _, r in df.iterrows():

@@ -44,12 +44,22 @@ def rule_versions(cfg: dict) -> dict:
     }
 
 
+_SKIP_DIRS = ("__pycache__", "runs", "storage", "docs")
+
+
+def _skipped(name: str) -> bool:
+    return name.startswith(".") or name in _SKIP_DIRS
+
+
 def code_version() -> str:
-    """Hash of the project's own Python files (never the virtual environment or generated folders)."""
-    def ours(p: Path) -> bool:
-        rel = p.relative_to(ROOT).parts
-        return not any(x.startswith(".") or x in ("__pycache__", "runs", "storage", "docs") for x in rel[:-1])
-    return "CODE-" + _tree_hash([p for p in ROOT.rglob("*.py") if ours(p)])
+    """Hash of the project's own Python files (never the virtual environment or generated folders).
+    Excluded folders are pruned before they are walked: a full rglob would visit every file in .venv."""
+    files = [p for p in ROOT.glob("*.py") if p.is_file()]
+    for top in ROOT.iterdir():
+        if top.is_dir() and not _skipped(top.name):
+            files += [p for p in top.rglob("*.py")
+                      if not any(_skipped(x) for x in p.relative_to(ROOT).parts[:-1])]
+    return "CODE-" + _tree_hash(files)
 
 
 def build_manifest(run_id: str, cfg: dict, run_dir: Path, mode: str, status: str, stages: list,

@@ -12,6 +12,11 @@ An end-to-end, reproducible pipeline for an AI-enabled Learning and Development 
 
 All data is synthetic. The simulated "today" is `2027-01-04T09:00+05:30`, a logical clock: the code never reads the wall clock. The seed is 42.
 
+## Design documents
+
+- [`docs/CONOPS.md`](docs/CONOPS.md): concept of operations (brief Task 1): journeys, personas, human-AI posture, must-not-do boundaries with the code or test that enforces each, run modes, data-source map, success metrics.
+- [`docs/TOOLS.md`](docs/TOOLS.md): every tool choice with its justification, production replacement and accepted trade-offs.
+
 ## Run it
 
 The environment is managed with [uv](https://docs.astral.sh/uv/):
@@ -32,7 +37,7 @@ Or by hand:
 uv sync                                    # create .venv from uv.lock
 uv run python -m orchestrate.doctor        # environment check (Parquet and DuckDB must be ready)
 uv run python -m orchestrate.run_pipeline  # batch: all stages, writes runs/RUN-20270104-0900/
-uv run pytest                              # 100 tests
+uv run pytest                              # 102 tests
 ```
 
 `python data/make_synthetic.py` regenerates `data/synthetic/`. Change sample data there, not in the generated files.
@@ -84,7 +89,7 @@ Then run the plain batch again to restore `storage/` to the frozen state. Delete
 | `s4_plan/` | 4 | gap to module retrieval (TF-IDF), prerequisite closure, topological order, rubrics, human review |
 | `s5_schedule/` | 5 | schedule listener, forward-only recalculation, versioned timeline diffs, rollback |
 | `orchestrate/` | 5 | pipeline driver, versioning and manifest, drift report, metrics, before/after summary |
-| `tests/` | 6 | 100 pytest tests, including marking-trap sweeps and one regression test per review finding (`test_findings.py`) |
+| `tests/` | 6 | 102 pytest tests, including marking-trap sweeps and one regression test per review finding (`test_findings.py`) |
 | `storage/`, `runs/` | | layers written by the last batch run, and the frozen run outputs |
 
 ## Storage layers
