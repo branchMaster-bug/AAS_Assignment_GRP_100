@@ -9,7 +9,7 @@
     "current_jd_version": 2,
     "dob": "[DOB]",
     "email": "[EMAIL]",
-    "employee_id": "EMP-004",
+    "employee_id": "EK-f741260bcb41",
     "full_name": "[NAME]",
     "joining_date": "2027-03-01",
     "pan": "[PAN]",
@@ -20,10 +20,11 @@
     "target_jd_version": null,
     "track": "PROMOTION"
   },
+  "quarantined_on": "2027-01-04",
   "reasons": [
     "G00_BUNDLE_HELD: required document appraisal quarantined; employee bundle held",
     "G02_MANDATORY_MISSING: missing field target_jd_version",
     "G04_CONTRADICTORY_FIELDS: joining_date is in the future for an existing employee"
   ],
-  "record_id": "EMP-004:profile"
+  "record_id": "EK-f741260bcb41:profile"
 }

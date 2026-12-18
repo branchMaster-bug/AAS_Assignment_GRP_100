@@ -39,6 +39,10 @@ gates:
   stale_months: 12
   conflict_min_diff: 2
 
+vector:
+  backend: tfidf          # tfidf (default, calibrated) | lsa (dense embeddings via truncated SVD)
+  lsa_components: 8
+
 capacity:
   baseline_hours_per_week: 6
   fallback_hours_per_week: 4
@@ -76,12 +80,20 @@ metrics_targets:
   rubric_clarity: 1.0
   schedule_update_latency_ms: 5000
   auditability: 1.0
+  skill_lift_min: 0.0          # evaluation only: mean lift must be positive
 
 drift:
   jd_change_threshold: 0.20
   slip_days_threshold: 5
   slip_rate_threshold: 0.5
   slip_recurring_events: 2     # work-load events (not approved leave) that moved the same plan
+  quarantine_rate_threshold: 0.15   # share of employee-level records quarantined before data quality is flagged
+  min_labelled_outcomes_for_model: 30   # outcomes needed before any learned ranking model may be trained
+
+retention:                     # DPDP storage limitation: design values, applied by s2_quality/retention.py
+  bronze_days: 90
+  quarantine_days: 30
+  silver_months: 12
 
 chaos:
   fail_stage: null        # set to a stage name in tests to prove fail-fast behaviour

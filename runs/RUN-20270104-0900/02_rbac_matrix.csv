@@ -5,6 +5,7 @@ interview_ratings,N,Y,Y,N,Y,N
 interview_comments,N,Y,N,N,Y,N
 appraisal_ratings,Y,Y,Y,N,Y,Y
 appraisal_comments,Y,Y,N,N,Y,Y
+project_history,Y,Y,Y,N,Y,Y
 feedback360_comments,N,N,N,N,Y,Y
 promo_committee_inputs,N,N,N,N,N,Y
 week1_notes,Y,Y,Y,N,Y,N

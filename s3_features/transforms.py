@@ -7,7 +7,7 @@ Nothing here reads leave, shift or travel data for fitment, gap or readiness val
 only the capacity features, which the registry tags timeline_only.
 
 Formulas (proficiency scale 0-4, importance 1-3):
-  current(skill)  = mean over sources of the latest rating per source (INTERVIEW, APPRAISAL, 360, MENTOR);
+  current(skill)  = mean over sources of the latest rating per source (INTERVIEW, APPRAISAL, 360, MENTOR, PROJECT);
                     if no observed rating: min(resume claim, resume_claim_cap); else 0
   gap             = max(0, required - current)
   severity        = gap * importance
@@ -23,7 +23,7 @@ from common.capacity import CapacityModel, calendar_overrides
 from common.contracts import GapRow
 from common.util import r2
 
-OBSERVED_SOURCES = ("INTERVIEW", "APPRAISAL", "360", "MENTOR")
+OBSERVED_SOURCES = ("INTERVIEW", "APPRAISAL", "360", "MENTOR", "PROJECT")
 UNSAID_DOC_TYPES = ("week1_note", "kt_document")
 
 

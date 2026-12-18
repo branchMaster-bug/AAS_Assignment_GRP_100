@@ -31,6 +31,23 @@
   "plan_relevance_prereq_aware": 1.0,
   "plan_relevance_strict": 0.9444,
   "rubric_clarity": 1.0,
+  "skill_lift": {
+    "caveat": "evaluation only; 1 employee(s) have a post-training score, so this is a demonstration of the measurement, not a statistical result",
+    "definition": "post-training rubric score rescaled to 0-1, minus pre-training fitment score",
+    "mean_lift": 0.175,
+    "met": true,
+    "n_scored": 1,
+    "per_employee": [
+      {
+        "employee_key": "EK-13ef44dd255c",
+        "lift": 0.175,
+        "outcome_date": "2027-04-15",
+        "post_score_scaled": 0.775,
+        "pre_fitment": 0.6
+      }
+    ],
+    "target": "> 0.0"
+  },
   "targets": {
     "auditability": 1.0,
     "fairness_parity_gap_max": 0.05,

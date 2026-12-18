@@ -9,6 +9,7 @@ EK-13ef44dd255c:week1_note,CASE-1,week1_note,PASS_WITH_WARNING,,G07_PII_DETECTED
 EK-b228414a3c8f:appraisal,CASE-2,appraisal,PASS_WITH_WARNING,,G05_FEEDBACK_CONFLICT,
 EK-b228414a3c8f:feedback360,CASE-2,feedback360,PASS_WITH_WARNING,,G05_FEEDBACK_CONFLICT,rows[].comment:NAME
 EK-b228414a3c8f:profile,CASE-2,profile,PASS,,,address:ADDR;dob:DOB;email:EMAIL;full_name:NAME;phone:PHONE
+EK-b228414a3c8f:project_history,CASE-2,project_history,PASS,,,
 EK-b228414a3c8f:resume,CASE-2,resume,PASS,,,text:EMAIL;text:NAME;text:PHONE
 EK-b228414a3c8f:schedule,CASE-2,schedule,PASS,,,
 EK-b228414a3c8f:transcript:promo_calibration_transcript,CASE-2,transcript,PASS,,,text:NAME

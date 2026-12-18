@@ -22,10 +22,10 @@
         "documents": 8,
         "employees": 3,
         "events": 5,
-        "evidence": 60,
+        "evidence": 66,
         "jd_skills": 56,
         "leave": 1,
-        "manifest": 25,
+        "manifest": 26,
         "mentions": 20,
         "module_prereqs": 9,
         "module_skills": 22,
@@ -38,6 +38,7 @@
       }
     },
     "vector": {
+      "backend": "tfidf",
       "by_type": {
         "jd": 4,
         "kt_document": 1,
@@ -47,6 +48,7 @@
         "rubric": 4
       },
       "documents": 29,
+      "embedding_dims": 0,
       "engine": "tfidf-sklearn",
       "location": "storage/vector",
       "vocabulary": 269

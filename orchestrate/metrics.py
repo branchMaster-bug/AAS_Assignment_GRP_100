@@ -8,6 +8,9 @@ rubric_clarity          share of plan items whose rubric has a task, 3-5 criteri
 auditability            share of items with lineage, plan versions with an audit entry, quarantined records with a reason
 fairness_parity_gap     cohort parity gap from 03_fairness_check.json
 schedule_update_latency measured per event and stored in timing.json (wall time, excluded from hashes)
+skill_lift              evaluation only: post-training rubric score (rescaled to 0-1) minus the pre-training fitment
+                        score (0-1) for every employee with a POST_TRAINING_SCORE label; read through open_labels
+                        ("evaluation"), never by feature code
 """
 from __future__ import annotations
 
@@ -18,7 +21,7 @@ from datetime import date
 import pandas as pd
 
 from common import oltp
-from common.stores import read_table
+from common.stores import open_labels, read_table
 from common.util import read_jsonl, write_json
 from s4_plan.rubric import is_complete
 
@@ -32,6 +35,33 @@ def _prereq_closure(mods: set, prereqs: dict) -> set:
                 out.add(p)
                 stack.append(p)
     return out
+
+
+def skill_lift(cfg: dict, run_dir) -> dict:
+    """Skill lift after training = post score (rubric 1-5 rescaled to 0-1) - pre-training fitment (0-1).
+    Pre-training fitment is the feature value as of the plan date; the post score is an outcome dated later, so this
+    is an evaluation, never an input to any feature or plan."""
+    lo, hi = float(cfg["rubric"]["scale_min"]), float(cfg["rubric"]["scale_max"])
+    path = open_labels("evaluation", cfg)
+    rows = []
+    if path.exists():
+        lab = pd.read_csv(path, dtype=str)
+        lab = lab[lab["label_type"] == "POST_TRAINING_SCORE"]
+        feats = pd.read_csv(run_dir / "03_features_offline.csv").set_index("employee_key")
+        for _, r in lab.iterrows():
+            if r["employee_key"] not in feats.index:
+                continue
+            pre = float(feats.loc[r["employee_key"], "fitment_score"])
+            post = round((float(r["value"]) - lo) / (hi - lo), 4)
+            rows.append({"employee_key": r["employee_key"], "pre_fitment": round(pre, 4), "post_score_scaled": post,
+                         "lift": round(post - pre, 4), "outcome_date": r["event_time"]})
+    mean = round(sum(x["lift"] for x in rows) / len(rows), 4) if rows else None
+    return {"definition": "post-training rubric score rescaled to 0-1, minus pre-training fitment score",
+            "n_scored": len(rows), "mean_lift": mean, "per_employee": rows,
+            "target": "> %s" % cfg["metrics_targets"]["skill_lift_min"],
+            "met": (mean is not None and mean > float(cfg["metrics_targets"]["skill_lift_min"])),
+            "caveat": "evaluation only; %d employee(s) have a post-training score, so this is a demonstration of the "
+                      "measurement, not a statistical result" % len(rows)}
 
 
 def compute_metrics(run_id: str, cfg: dict, run_dir, timings: dict) -> dict:
@@ -90,6 +120,7 @@ def compute_metrics(run_id: str, cfg: dict, run_dir, timings: dict) -> dict:
         "fairness_parity_gap": fair["cohort"]["group_parity_gap"],
         "fairness_counterfactual_max_change": fair["counterfactual"]["max_fitment_feature_change"],
         "leakage_check_pass": leak["pass"],
+        "skill_lift": skill_lift(cfg, run_dir),
         "per_case": dict(sorted(per_case.items())),
         "targets": {"plan_relevance": t["plan_relevance"], "rubric_clarity": t["rubric_clarity"],
                     "auditability": t["auditability"], "fairness_parity_gap_max": cfg["fairness"]["parity_max_gap"],

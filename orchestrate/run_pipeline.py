@@ -4,6 +4,9 @@
   ondemand  features and plan for one employee (--employee EMP-001) against existing storage
   event     apply one schedule event (--event EVT-001)
   rollback  copy an earlier plan version into a new version (--employee EMP-001 --to-version 1)
+  view / review  role-filtered plan; human sign-off and module scoring
+  drift     act on the automatic drift triggers of a batch run (re-gate and re-plan affected employees)
+  retention report what the DPDP retention periods make due; --apply deletes due Bronze raw and quarantine files
 
 Stage failures: transient I/O errors retry 3 times with logged back-off; any other error stops the run
 (fail fast), keeps the partial outputs and writes 07_manifest.json with status FAILED.
@@ -120,7 +123,20 @@ def _evidence(rid, cfg, run_dir, timings):
     drift_report(rid, cfg, run_dir)
     compute_metrics(rid, cfg, run_dir, timings)
     before_after(rid, cfg, run_dir)
-    return StageResult("evidence", rid, True, 0, 3, 0, 0, ["06_metrics.json", "06_drift_report.json", "06_before_after_summary.md"])
+    _write_retention(cfg, run_dir)
+    return StageResult("evidence", rid, True, 0, 4, 0, 0, ["06_metrics.json", "06_drift_report.json",
+                                                           "06_before_after_summary.md", "06_retention_report.csv"])
+
+
+def _write_retention(cfg, run_dir):
+    import csv
+    from common.clock import parse_date
+    from s2_quality.retention import retention_report
+    rows = retention_report(cfg, parse_date(cfg["sim_now"][:10]))
+    with open(run_dir / "06_retention_report.csv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["layer", "object", "since", "age_days", "limit", "action"], lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
 
 
 def _open(cfg: dict, run_id: str | None, mode: str = "adhoc"):
@@ -205,6 +221,32 @@ def run_event(cfg: dict, event_id: str, run_id: str | None = None) -> dict:
 
 
 @releases_shared_gold
+def run_drift(cfg: dict, batch_run_id: str | None = None, run_id: str | None = None) -> dict:
+    """Act on the automatic triggers in a batch run's 06_drift_report.json; list the rest for their owners."""
+    from orchestrate.drift import act_on_drift
+    src = ROOT / cfg["paths"]["runs"] / (batch_run_id or run_id_of(cfg)) / "06_drift_report.json"
+    if not src.exists():
+        raise StageError("no drift report at %s: run --mode batch first" % src.name)
+    rid, run_dir, lg = _open(cfg, run_id, "drift")
+    out = act_on_drift(cfg, src, rid)
+    write_json(run_dir / "10_drift_actions.json", out)
+    lg.audit("orchestrate", "DRIFT_ACTIONS", rid, "", "replanned=%d for_people=%d" % (len(out["replanned"]), len(out["for_people"])))
+    return {"run_id": rid, **out}
+
+
+@releases_shared_gold
+def run_retention(cfg: dict, apply: bool = False, run_id: str | None = None, as_of: str | None = None) -> dict:
+    from common.clock import parse_date
+    from s2_quality.retention import apply_retention, retention_report
+    rid, run_dir, lg = _open(cfg, run_id, "retention")
+    day = parse_date(as_of or cfg["sim_now"][:10])
+    rows = retention_report(cfg, day)
+    removed = apply_retention(cfg, day, lg) if apply else {}
+    write_json(run_dir / "11_retention.json", {"as_of": day.isoformat(), "applied": apply, "items": rows, "removed": removed})
+    return {"run_id": rid, "due": sum(1 for x in rows if x["action"] != "RETAIN"), "removed": removed}
+
+
+@releases_shared_gold
 def run_rollback(cfg: dict, employee: str, to_version: int, run_id: str | None = None) -> dict:
     from s5_schedule.listener import rollback
     rid, run_dir, lg = _open(cfg, run_id, "rollback")
@@ -213,7 +255,7 @@ def run_rollback(cfg: dict, employee: str, to_version: int, run_id: str | None =
 
 def main(argv: list | None = None) -> int:
     ap = argparse.ArgumentParser(description="AAS Assignment 1 pipeline driver")
-    ap.add_argument("--mode", choices=["batch", "ondemand", "event", "rollback", "view", "review"], default="batch")
+    ap.add_argument("--mode", choices=["batch", "ondemand", "event", "rollback", "view", "review", "drift", "retention"], default="batch")
     ap.add_argument("--no-events", action="store_true", help="batch: skip schedule events (Before state only)")
     ap.add_argument("--event", help="event mode: event id, e.g. EVT-001")
     ap.add_argument("--employee", help="ondemand / rollback: employee id, e.g. EMP-001")
@@ -223,6 +265,8 @@ def main(argv: list | None = None) -> int:
     ap.add_argument("--scores", default="", help="review: one score per rubric criterion, e.g. 4,4,3,5")
     ap.add_argument("--note", default="", help="review: free-text reviewer note")
     ap.add_argument("--to-version", type=int, default=1, help="rollback: plan version to copy")
+    ap.add_argument("--apply", action="store_true", help="retention: delete what is due (default is report only)")
+    ap.add_argument("--as-of", help="retention: evaluate on this date (YYYY-MM-DD) instead of the logical today")
     ap.add_argument("--run-id", help="override the derived run id")
     ap.add_argument("--quiet", action="store_true", help="do not mirror log lines to the console")
     a = ap.parse_args(argv)
@@ -244,6 +288,10 @@ def main(argv: list | None = None) -> int:
             if not (a.employee and a.role):
                 raise StageError("--employee and --role are required")
             out = run_view(cfg, a.employee, a.role, a.run_id)
+        elif a.mode == "drift":
+            out = run_drift(cfg, run_id=a.run_id)
+        elif a.mode == "retention":
+            out = run_retention(cfg, a.apply, a.run_id, a.as_of)
         elif a.mode == "event":
             if not a.event:
                 raise StageError("--event is required")

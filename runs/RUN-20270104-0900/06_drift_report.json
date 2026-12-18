@@ -1,5 +1,12 @@
 {
   "any_flag": true,
+  "data_quality": {
+    "flag": false,
+    "quarantined": 4,
+    "rate": 0.1429,
+    "records": 28,
+    "threshold": 0.15
+  },
   "jd_drift": [
     {
       "change_fraction": 0.4167,
@@ -39,6 +46,11 @@
       "to_version": 2
     }
   ],
+  "label_volume": {
+    "flag": false,
+    "labelled_outcomes": 3,
+    "required": 30
+  },
   "new_stack": [
     {
       "employee_key": "EK-5cc6de3bb47e",
@@ -104,8 +116,90 @@
   ],
   "thresholds": {
     "jd_change_threshold": 0.2,
+    "min_labelled_outcomes_for_model": 30,
+    "quarantine_rate_threshold": 0.15,
     "slip_days_threshold": 5,
     "slip_rate_threshold": 0.5,
     "slip_recurring_events": 2
-  }
+  },
+  "triggers": [
+    {
+      "action": "Re-gate and re-plan every employee on the changed JD (--mode drift runs --mode ondemand for each); the L&D partner reviews module coverage for the added skills; a new plan version needs a new sign-off",
+      "automatic": true,
+      "condition": "change_fraction >= 0.20",
+      "detail": {
+        "employee_keys": [
+          "EK-b228414a3c8f"
+        ],
+        "jds": [
+          "JD-LDE-03",
+          "JD-SDE-02"
+        ]
+      },
+      "fired": true,
+      "id": "T1_JD_DRIFT",
+      "observed": 0.7273,
+      "owner": "ld_partner",
+      "signal": "A JD's skills or required levels changed between versions"
+    },
+    {
+      "action": "Check the catalogue covers the new skill; if a skill has no module, commission one",
+      "automatic": false,
+      "condition": "target skill with current level 0",
+      "detail": {
+        "catalogue_gap": [],
+        "covered_by_a_module": {
+          "Azure Cloud Services": true
+        },
+        "new_stack_skills": [
+          "Azure Cloud Services"
+        ]
+      },
+      "fired": true,
+      "id": "T2_NEW_STACK",
+      "observed": 1,
+      "owner": "ld_partner",
+      "signal": "A PoC or assignment targets a skill the employee has never used"
+    },
+    {
+      "action": "Recalibrate the weekly-hours baseline for that team or role and warn the manager; granted leave is excluded so the fairness rule is not touched",
+      "automatic": false,
+      "condition": "2 or more work-load events moved it, with slip rate >= 0.50 or max slip >= 5 days",
+      "detail": {
+        "plans": []
+      },
+      "fired": false,
+      "id": "T3_SCHEDULE_SLIP",
+      "observed": 0.8333,
+      "owner": "manager",
+      "signal": "The same plan keeps slipping because of work-load events"
+    },
+    {
+      "action": "hr_admin reviews 02_quarantine_report.csv and fixes the source feed",
+      "automatic": false,
+      "condition": "quarantine rate >= 0.15",
+      "detail": {
+        "quarantined": 4,
+        "records": 28
+      },
+      "fired": false,
+      "id": "T4_DATA_QUALITY",
+      "observed": 0.1429,
+      "owner": "hr_admin",
+      "signal": "Rising share of quarantined employee records"
+    },
+    {
+      "action": "Open a model review: offline backtest on point-in-time features, shadow mode beside the rules, promote only if skill lift improves and the parity gap stays <= 0.05, with human approval",
+      "automatic": false,
+      "condition": "labelled outcomes >= 30",
+      "detail": {
+        "status": "BLOCKED: 3 of 30 labelled outcomes"
+      },
+      "fired": false,
+      "id": "T5_MODEL_READINESS",
+      "observed": 3,
+      "owner": "ld_partner",
+      "signal": "Enough labelled outcomes to evaluate a learned ranking model"
+    }
+  ]
 }

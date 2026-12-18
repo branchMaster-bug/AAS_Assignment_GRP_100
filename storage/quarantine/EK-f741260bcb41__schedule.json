@@ -12,8 +12,9 @@
       }
     ]
   },
+  "quarantined_on": "2027-01-04",
   "reasons": [
     "G00_BUNDLE_HELD: profile record quarantined; employee bundle held"
   ],
-  "record_id": "EMP-004:schedule"
+  "record_id": "EK-f741260bcb41:schedule"
 }

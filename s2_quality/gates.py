@@ -16,6 +16,7 @@ Quarantined records never reach Silver. A quarantined profile holds all other re
 from __future__ import annotations
 
 import csv
+import json
 from dataclasses import dataclass
 from datetime import date
 
@@ -42,7 +43,7 @@ REQUIRED_FIELDS = {"ONBOARDING": ["target_jd_id", "target_jd_version"],
                    "STACK_SHIFT": ["current_jd_id", "current_jd_version"]}
 REQUIRED_DOCS = {"ONBOARDING": ["resume", "interview"], "PROMOTION": ["appraisal"],
                  "STACK_SHIFT": ["poc_brief"]}
-FEEDBACK_TYPES = ("interview", "appraisal", "feedback360")
+FEEDBACK_TYPES = ("interview", "appraisal", "feedback360", "project_history")
 UNSTRUCTURED_TYPES = ("resume", "week1_note", "kt_document", "meeting_notes", "transcript", "poc_brief")
 CATALOGUE_TYPES = ("catalogue_skills", "jd", "module", "rubric")
 
@@ -431,7 +432,7 @@ def run_gates(run_id: str, cfg: dict) -> StageResult:
     rb = rbac.matrix_rows()
     write_csv("02_rbac_matrix.csv", rb, list(rb[0].keys()))
     dp = yaml.safe_load((ROOT / "s2_quality" / "dpdp_controls.yaml").read_text(encoding="utf-8"))["controls"]
-    write_csv("02_dpdp_controls.csv", dp, ["principle", "control", "where", "evidence"])
+    write_csv("02_dpdp_controls.csv", dp, ["principle", "act_reference", "control", "where", "evidence", "enforcement"])
 
     qd = quarantine_dir(cfg)
     qd.mkdir(parents=True, exist_ok=True)
@@ -439,12 +440,16 @@ def run_gates(run_id: str, cfg: dict) -> StageResult:
     for r in records:
         if status[r["record_id"]] == QUARANTINE:
             n_q += 1
-            safe = r["record_id"].replace(":", "__").replace("@", "_at_")
-            write_json(qd / (safe + ".json"), {
+            # Raw employee IDs never appear outside Bronze and the OLTP identity map: the file name and every
+            # string inside the quarantine record carry the salted key instead (DPDP data minimisation).
+            safe = pseudonymise(r["record_id"], cfg).replace(":", "__").replace("@", "_at_")
+            body = {
+                "quarantined_on": lg.clock.today().isoformat(),
                 "record_id": r["record_id"], "case_id": r["case_id"], "doc_type": r["doc_type"],
                 "reasons": sorted({f.name + ": " + f.detail for f in findings[r["record_id"]]
                                    if f.severity == "QUARANTINE"}),
-                "payload_masked": masked_payloads[r["record_id"]]})
+                "payload_masked": masked_payloads[r["record_id"]]}
+            write_json(qd / (safe + ".json"), json.loads(pseudonymise(json.dumps(body, default=str), cfg)))
 
     passing = []
     for r in records:

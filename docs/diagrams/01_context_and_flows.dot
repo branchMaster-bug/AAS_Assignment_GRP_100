@@ -1,0 +1,31 @@
+digraph G {
+  rankdir=TB; fontname="Helvetica"; nodesep=0.35; ranksep=0.6; pad=0.3;
+  node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F4F6FA", color="#5B6B8C"];
+  edge [fontname="Helvetica", fontsize=9, color="#5B6B8C"];
+
+  subgraph cluster_people { label="People (decide)"; fontname="Helvetica-Bold"; style="rounded"; color="#B8860B"; bgcolor="#FFF8E7";
+    emp [label="Employee\n(own plan, correct data)"];
+    mgr [label="Manager / hiring / PoC manager\n(sign off plan, confirm conflicts)"];
+    ld  [label="L&D partner\n(sign off, fix catalogue)"];
+    sme [label="SME assessor\n(score module rubric)"];
+    hr  [label="HR admin\n(quarantine, audit, DPDP requests)"];
+    pc  [label="Promotion committee\n(decision stays outside the system)"];
+  }
+  subgraph cluster_src { label="Source systems (outside boundary)"; fontname="Helvetica-Bold"; color="#5B6B8C"; style="rounded";
+    hris [label="HRIS / ATS / PMO\nresumes, JDs, interview, appraisal,\n360, project history, Week-1 notes, PoC briefs"];
+    lms  [label="LMS / catalogue\nmodules, prerequisites, rubrics"];
+    hrms [label="HRMS / calendar / sprint\nleave, shift, release, PoC milestones"];
+    adhoc[label="Ad-hoc documents\nKT docs, meeting notes, transcripts"];
+  }
+  subgraph cluster_sys { label="L&D pipeline (AI drafts, never decides)"; fontname="Helvetica-Bold"; color="#2E7D6B"; style="rounded"; bgcolor="#EEF8F5";
+    pipe [label="Batch  |  On-demand  |  Event-driven\ningest -> quality gates -> features -> plan + rubric -> schedule listener", fillcolor="#D9F0E9"];
+    plan [label="Plan vN\nstatus PENDING_HUMAN_REVIEW\nmodules, dates, checkpoints, rubrics, named reviewers", fillcolor="#D9F0E9"];
+  }
+  hris -> pipe; lms -> pipe; hrms -> pipe; adhoc -> pipe;
+  hrms -> pipe [label="schedule-change event", style=dashed];
+  pipe -> plan;
+  plan -> emp [label="own view"]; plan -> mgr [label="role view\n(RBAC)"]; plan -> ld; plan -> sme [label="assigned\nmodules only"]; plan -> pc [label="nominated\ncandidates"];
+  mgr -> plan [label="SIGNED_OFF /\nCHANGES_REQUESTED", style=dashed, color="#B8860B"];
+  sme -> plan [label="rubric scores", style=dashed, color="#B8860B"];
+  hr -> pipe [label="fix source records", style=dashed, color="#B8860B"];
+}

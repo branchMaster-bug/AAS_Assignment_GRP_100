@@ -199,7 +199,8 @@ def ingest(run_id: str, cfg: dict) -> StageResult:
 
     for rel, doc_type, system in (("hr/interview_feedback.csv", "interview", "ATS"),
                                   ("hr/appraisals.csv", "appraisal", "HRIS"),
-                                  ("hr/feedback_360.csv", "feedback360", "HRIS")):
+                                  ("hr/feedback_360.csv", "feedback360", "HRIS"),
+                                  ("hr/project_history.csv", "project_history", "PMO")):
         txt, sha = ctx.read(rel, "profiles", system)
         grouped: dict[str, list] = {}
         for i, r in enumerate(_rows(txt, rel, "feedback"), start=2):

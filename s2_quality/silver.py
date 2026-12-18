@@ -49,7 +49,7 @@ def build_silver(cfg: dict, records: list[dict]) -> dict[str, int]:
                                     "effective_date": p["effective_date"], "task_type": p["task_type"],
                                     "task_template": p["task_template"], "criteria": "|".join(p["criteria"]),
                                     "reviewer_role": p["reviewer_role"]})
-        elif dt in ("interview", "appraisal", "feedback360"):
+        elif dt in ("interview", "appraisal", "feedback360", "project_history"):
             for q in p["rows"]:
                 rows["evidence"].append({"employee_key": ek, "source": q["source"], "skill_id": q["skill_id"],
                                          "rating": q["rating"], "polarity": q["polarity"],
@@ -90,7 +90,7 @@ def build_silver(cfg: dict, records: list[dict]) -> dict[str, int]:
             rows["documents"].append({"record_id": rid, "employee_key": ek, "doc_type": dt, "event_time": et,
                                       "sensitivity": p.get("sensitivity", ""),
                                       "source_system": r["prov"]["source_system"],
-                                      "source_file": r["prov"]["source_file"], "sha256": r["prov"]["sha256"],
+                                      "source_file": pseudonymise(r["prov"]["source_file"], cfg), "sha256": r["prov"]["sha256"],
                                       "text": p.get("text", "")})
     counts = {}
     for name, rs in rows.items():

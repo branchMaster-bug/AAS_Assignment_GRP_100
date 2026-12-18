@@ -21,15 +21,16 @@
     ],
     "header": {
       "doc_type": "resume",
-      "employee_id": "EMP-004",
+      "employee_id": "EK-f741260bcb41",
       "event_time": "2026-06-10",
       "source_system": "HRIS"
     },
     "sensitivity": "",
     "text": "# [NAME]\nEmail: [EMAIL] | Phone: [PHONE]\nPAN: [PAN]  Aadhaar: [AADHAAR]\nAddress: [ADDR]\nDOB: [DOB]\n\n## Summary\nSenior data engineer with 7 years of experience.\n\n## Skills and experience\n- Advanced Python and SQL.\n- Strong data pipelines experience.\n"
   },
+  "quarantined_on": "2027-01-04",
   "reasons": [
     "G00_BUNDLE_HELD: profile record quarantined; employee bundle held"
   ],
-  "record_id": "EMP-004:resume"
+  "record_id": "EK-f741260bcb41:resume"
 }

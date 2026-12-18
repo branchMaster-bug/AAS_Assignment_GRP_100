@@ -32,9 +32,10 @@
       }
     ]
   },
+  "quarantined_on": "2027-01-04",
   "reasons": [
     "G01_SCHEMA_INVALID: row 26 $.rating:maximum",
     "G04_CONTRADICTORY_FIELDS: row 27 STRENGTH with rating 0"
   ],
-  "record_id": "EMP-004:appraisal"
+  "record_id": "EK-f741260bcb41:appraisal"
 }

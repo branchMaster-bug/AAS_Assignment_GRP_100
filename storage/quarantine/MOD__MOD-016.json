@@ -18,6 +18,7 @@
     },
     "title": "Spark Cost Tuning (legacy edition)"
   },
+  "quarantined_on": "2027-01-04",
   "reasons": [
     "G03_STALE_VERSION: module effective date older than 12 months",
     "G03_STALE_VERSION: rubric RUB-DEMO version 1 is not the latest (2)"

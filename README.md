@@ -15,6 +15,7 @@ All data is synthetic. The simulated "today" is `2027-01-04T09:00+05:30`, a logi
 ## Design documents
 
 - [`docs/CONOPS.md`](docs/CONOPS.md): concept of operations (brief Task 1): journeys, personas, human-AI posture, must-not-do boundaries with the code or test that enforces each, run modes, data-source map, success metrics.
+- [`docs/Architecture_and_Pipeline_Report.pdf`](docs/Architecture_and_Pipeline_Report.pdf) (source: `docs/REPORT.md`, rebuilt by `python docs/build_report.py`): the full report with CONOPS, four architecture diagrams (`docs/diagrams/`), the DPDP control map and the feature metadata.
 - [`docs/TOOLS.md`](docs/TOOLS.md): every tool choice with its justification, production replacement and accepted trade-offs.
 
 ## Run it
@@ -37,7 +38,7 @@ Or by hand:
 uv sync                                    # create .venv from uv.lock
 uv run python -m orchestrate.doctor        # environment check (Parquet and DuckDB must be ready)
 uv run python -m orchestrate.run_pipeline  # batch: all stages, writes runs/RUN-20270104-0900/
-uv run pytest                              # 102 tests
+uv run pytest                              # 118 tests
 ```
 
 `python data/make_synthetic.py` regenerates `data/synthetic/`. Change sample data there, not in the generated files.
@@ -54,6 +55,8 @@ uv run pytest                              # 102 tests
 | view | `--mode view --employee EMP-002 --role sme_assessor` | The plan as one role may see it (`s2_quality/rbac_matrix.yaml`, default deny). |
 | review | `--mode review --employee EMP-002 --role manager --decision SIGNED_OFF` | Plan sign-off by a manager or L&D partner. |
 | review | `--mode review --employee EMP-002 --role sme_assessor --module MOD-002 --scores 4,3,4,4` | Module assessment: one score per rubric criterion, by the module's named reviewer. The pass rule is applied. |
+| drift | `--mode drift` | Acts on the automatic triggers in the batch run's `06_drift_report.json`: re-gates and re-plans every employee on a changed JD. Other triggers are listed for their owners in `10_drift_actions.json`. |
+| retention | `--mode retention [--as-of 2027-06-01] [--apply]` | DPDP storage limitation: reports what the retention periods make due; `--apply` deletes due Bronze raw copies and quarantined records with one audit line each. |
 
 Extra modes write to their own folder (`runs/RUN-20270104-0900-ONDEMAND`, `-EVENT`, `-ROLLBACK`, `-VIEW`, `-REVIEW`) unless you pass `--run-id`, so the frozen batch run is never changed. Add `--quiet` to stop log lines being echoed to the console.
 
@@ -89,7 +92,7 @@ Then run the plain batch again to restore `storage/` to the frozen state. Delete
 | `s4_plan/` | 4 | gap to module retrieval (TF-IDF), prerequisite closure, topological order, rubrics, human review |
 | `s5_schedule/` | 5 | schedule listener, forward-only recalculation, versioned timeline diffs, rollback |
 | `orchestrate/` | 5 | pipeline driver, versioning and manifest, drift report, metrics, before/after summary |
-| `tests/` | 6 | 102 pytest tests, including marking-trap sweeps and one regression test per review finding (`test_findings.py`) |
+| `tests/` | 6 | 118 pytest tests, including marking-trap sweeps and one regression test per review finding (`test_findings.py`) |
 | `storage/`, `runs/` | | layers written by the last batch run, and the frozen run outputs |
 
 ## Storage layers
@@ -99,7 +102,7 @@ Then run the plain batch again to restore `storage/` to the frozen state. Delete
 | Bronze | verbatim file copies, `manifest.jsonl` (SHA-256, source, parser version), `records.jsonl` | local files | object store |
 | Silver | 16 cleansed, masked tables | Parquet (CSV fallback) | Parquet on object store |
 | Gold / OLAP | 16 analytical tables + manifest | DuckDB (SQLite fallback) | warehouse |
-| Vector | TF-IDF index over modules, rubrics, JDs, PoC briefs | scikit-learn, pickled | vector database |
+| Vector | index over modules, rubrics, JDs, PoC briefs: TF-IDF (default) or dense LSA embeddings (`vector.backend` in `config.yaml`); pickle-free `index.json` + `.npz` | scikit-learn, NumPy, SciPy | vector database |
 | OLTP | identity map, plans, versions, diffs, applied events, reviews, online features | SQLite | relational database |
 | Labels | post-training scores and outcomes | separate CSV behind `open_labels()` | restricted store |
 
@@ -122,7 +125,7 @@ Case 4 is deliberately malformed. It appears in `02_quarantine_report.csv`; any 
 
 ## Privacy and identifiers
 
-Outside Bronze and the OLTP identity map, employees appear only as a salted SHA-256 key (`EK-xxxxxxxxxxxx`). That covers Silver, run outputs, logs, audit lines and plan IDs.
+Outside Bronze and the OLTP identity map, employees appear only as a salted SHA-256 key (`EK-xxxxxxxxxxxx`). That covers Silver (including source file paths), quarantine file names and contents, run outputs, logs, audit lines and plan IDs (`tests/test_hardening.py`).
 
 Raw PII is masked before Silver. Masking covers:
 - Aadhaar numbers (first digit 2-9);
@@ -164,7 +167,8 @@ Every run writes these checks:
   - Events are idempotent.
   - Rollback creates a new version that copies an older one; history is never edited.
 - **Sample events:** leave (EVT-001), release crunch (EVT-002), PoC load (EVT-003), PoC deadline shift (EVT-004), client travel (EVT-005).
-- **Drift:** JD skill-set change, new-stack skills, and *recurring* schedule slippage. A plan is flagged when 2 or more work-load events (approved leave excluded) moved it materially.
+- **Drift and continual-learning triggers** (`06_drift_report.json`, `triggers`): T1 JD change (automatic re-gate and re-plan), T2 new-stack skill (catalogue coverage check), T3 *recurring* schedule slippage (2 or more work-load events, approved leave excluded), T4 quarantine rate, T5 model readiness (30 labelled outcomes needed; 3 exist, so no model is trained). Each trigger states its condition, observed value, action, owner and whether it runs automatically.
+- **Skill lift:** `06_metrics.json` reports post-training rubric score (rescaled 0-1) minus pre-training fitment, read from the restricted labels store by evaluation code only. One employee has a score, so it demonstrates the measurement rather than proving an effect.
 
 ## Where this deviates from, or interprets, the brief
 
@@ -174,10 +178,11 @@ Every run writes these checks:
 - **Event corrections:** a changed event is entered as a new event, or as a rollback followed by re-apply. Events reduce capacity; they never raise it above the baseline.
 - **PoC deadline:** the deadline is the demo date given in the PoC brief. A "skills needed by" buffer is future work.
 - **JD revisions:** an employee whose HRIS record still points at an old JD version is quarantined (G03, as the brief asks), so HRIS must be updated before the next run.
-- **Not covered:** project delivery history (Case 2) is not a separate structured source; it is read from appraisal comments and the resume. Names not in `people.csv` (vendors, clients) are not masked; that would need NER.
+- **Project delivery history** (Case 2) is a structured PMO feed, `hr/project_history.csv`, ingested as observed evidence (source `PROJECT`).
+- **Not covered:** names not in `people.csv` (vendors, clients) are not masked; that would need NER. The Airflow DAG in `orchestrate/airflow_dag.py` is a mapping that was not executed.
 - **Extra outputs** beyond the fixed list: `02_storage_summary.json`, `02_gate_summary.json`, `02_rbac_matrix.csv`, `02_dpdp_controls.csv`, `03_gap_detail.csv`, `03_leakage_check.json`, `03_fairness_check.json`, `04_plan_summary.csv`, `06_metrics.json`, `06_drift_report.json`, `08_view_*.md`, `09_reviews_*.json` and `timing.json`.
 - **Storage engines:** Parquet (Silver) and DuckDB (Gold) are the primary engines, verified end to end on Windows with Python 3.13. CSV and SQLite remain as automatic fallbacks; `storage.strict: true` turns the fallbacks off.
-- **Retrieval:** TF-IDF is used instead of embeddings so that results are deterministic offline. The search function is isolated in `s1_ingest/vector.py` so embeddings can replace it.
+- **Retrieval:** TF-IDF is the default so that results are deterministic offline and the 0.20 cut-off stays calibrated. An LSA embedding backend is available (`vector.backend: lsa`) but needs its own cut-off and is not clearly better on this 29-document corpus. A neural encoder is not installed or tested; it replaces `search()` in `s1_ingest/vector.py`.
 
 ## Marking-trap checks (tests/test_compliance.py and friends)
 

@@ -1,0 +1,26 @@
+digraph G {
+  rankdir=TB; fontname="Helvetica"; nodesep=0.3; ranksep=0.55; pad=0.3;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#F4F6FA", color="#5B6B8C"];
+  edge [fontname="Helvetica", fontsize=9, color="#5B6B8C"];
+
+  subgraph cluster_in { label="Sources (4 categories)"; fontname="Helvetica-Bold"; style=rounded;
+    s1 [label="1 Employee and role profiles\nhr/*.csv, resumes, Week-1 notes, PoC briefs"];
+    s2 [label="2 Learning and rubric catalogues\nskills, JDs (versioned), modules, rubrics"];
+    s3 [label="3 Schedule and workload signals\nleave, shift, calendar, schedule_events.jsonl"];
+    s4 [label="4 Ad-hoc documents\nKT, meeting notes, transcripts"];
+  }
+  ing [label="s1_ingest\nretry 3x with back-off (flaky HRMS feed)\nparse, reconcile Week-1 / PoC text against JD\nprovenance: source, file, sha256, locator", fillcolor="#E3EEFB"];
+  bronze [label="BRONZE\nverbatim files + manifest.jsonl (SHA-256)\n+ records.jsonl", fillcolor="#F6E3C8"];
+  gates [label="s2_quality gates G00-G07\nschema | mandatory | stale JD/rubric | contradiction\nfeedback conflict | missing feed | PII mask", fillcolor="#E3EEFB"];
+  q [label="QUARANTINE\nrecord + reasons\n(hashed key, 30-day retention)", fillcolor="#F9D6D5", color="#B23B3B"];
+  silver [label="SILVER\n16 masked, typed tables\n(Parquet; CSV fallback)", fillcolor="#E4E4E4"];
+  gold [label="GOLD / OLAP\nDuckDB (SQLite fallback)\nanalytical tables + manifest", fillcolor="#FFF2B8"];
+  vec [label="VECTOR / DOCUMENT\nmodules, rubrics, JDs, PoC briefs\nTF-IDF or LSA embeddings, no pickle", fillcolor="#DDEFD6"];
+  oltp [label="OLTP (SQLite)\nidentity map, plans, versions, diffs,\napplied events, reviews, online features", fillcolor="#E8D9F2"];
+  lab [label="LABELS (restricted)\noutcomes: evaluation code only", fillcolor="#F9D6D5", color="#B23B3B"];
+  s1 -> ing; s2 -> ing; s3 -> ing; s4 -> ing;
+  ing -> bronze; bronze -> gates;
+  gates -> q [label="fail", color="#B23B3B"]; gates -> silver [label="pass / mask"];
+  silver -> gold; silver -> vec; gold -> oltp [label="online features"]; ing -> lab [label="labels routed\naway from features", style=dashed, color="#B23B3B"];
+  q -> hrfix [style=dashed, label="hr_admin"]; hrfix [shape=plaintext, style="", label="fix source,\nre-run on demand"];
+}

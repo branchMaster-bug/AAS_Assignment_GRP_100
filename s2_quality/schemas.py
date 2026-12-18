@@ -8,7 +8,7 @@ from common.contracts import TRACKS
 
 DATE = r"^\d{4}-\d{2}-\d{2}$"
 DATE_OR_EMPTY = r"^(\d{4}-\d{2}-\d{2})?$"
-SOURCES = ["INTERVIEW", "APPRAISAL", "360", "MENTOR"]
+SOURCES = ["INTERVIEW", "APPRAISAL", "360", "MENTOR", "PROJECT"]
 EVENT_KINDS = ["LEAVE", "RELEASE_CRUNCH", "POC_DEADLINE", "QUARTER_CLOSE", "TRAVEL", "SHIFT_DUTY"]
 
 PROFILE = {

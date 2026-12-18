@@ -79,14 +79,14 @@ Data access follows `s2_quality/rbac_matrix.yaml`: deny by default, with a scope
   - Finished modules are frozen, and nothing moves earlier.
   - Dependants start after their prerequisite's checkpoint.
   - A backdated event is flagged for the reviewer.
-- **Latency:** schedule-update latency must stay under 5,000 ms. Measured per event in `timing.json`, it is about 80–130 ms on a laptop.
+- **Latency:** schedule-update latency must stay under 5,000 ms. Measured per event in `timing.json`, it is tens of milliseconds on the machines tried (80–130 ms on a slower laptop).
 - **Data protection:** processing follows the DPDP Act 2023 control map in `s2_quality/dpdp_controls.yaml`, and every audit line records its purpose.
 
 ## 7. Data-source map
 
 | Category | Structured sources | Unstructured / semi-structured sources |
 |---|---|---|
-| Employee and role profiles | `hr/employees.csv`, `hr/appraisals.csv`, `hr/feedback_360.csv`, `hr/interview_feedback.csv`, `hr/people.csv` (name directory for masking) | `docs/resumes/*.md`, `docs/notes/*_week1_note.md`, `docs/poc/*_poc_brief.md` |
+| Employee and role profiles | `hr/employees.csv`, `hr/appraisals.csv`, `hr/feedback_360.csv`, `hr/interview_feedback.csv`, `hr/project_history.csv`, `hr/people.csv` (name directory for masking) | `docs/resumes/*.md`, `docs/notes/*_week1_note.md`, `docs/poc/*_poc_brief.md` |
 | Learning and rubric catalogues | `catalogue/skills.csv`, `catalogue/jd_catalogue.json`, `catalogue/jd_skills.csv`, `catalogue/modules.json`, `catalogue/rubrics.json` | module and rubric text (indexed in the vector store) |
 | Schedule and workload signals | `feeds/hrms_leave.csv`, `feeds/hrms_shift.csv`, `feeds/calendar.csv`, `feeds/schedule_events.jsonl` | — |
 | Ad-hoc documents | — | `docs/adhoc/` (KT handoff, PoC kick-off notes, promotion-calibration transcript) |
@@ -98,7 +98,7 @@ Data access follows `s2_quality/rbac_matrix.yaml`: deny by default, with a scope
 |---|---|---|---|---|
 | Business | Plan relevance | share of plan modules that close a required gap (strict / prerequisite-aware) | ≥ 0.90 | 0.9444 / 1.0 |
 | Business | Gap coverage | share of required gaps with a module that reaches the required level | 1.0 | 1.0 |
-| Business | Skill lift after training | post-training rubric score minus pre-training level, from the restricted labels store | > 0 | evaluation only: scores are recorded per module review and in `labels/outcomes.csv`, never fed back as features |
+| Business | Skill lift after training | post-training rubric score (rescaled 0-1) minus pre-training fitment, from the restricted labels store | > 0 | 0.175 (n = 1, evaluation only; never fed back as a feature) |
 | ML / AI | Rubric clarity | share of modules with task, criteria, pass rule and named reviewer | 1.0 | 1.0 |
 | ML / AI | Train–serve consistency | offline store = online store = recompute | 0 mismatches | 0 of 51 values (`03_online_vs_offline_check.csv`) |
 | Fairness | Parity across shift and leave | matched-pair fitment gap between shift groups; counterfactual change when only leave or roster data changes | ≤ 0.05; 0 | 0.0; 0.0 |

@@ -1,0 +1,21 @@
+digraph G {
+  rankdir=TB; fontname="Helvetica"; nodesep=0.3; ranksep=0.5; pad=0.3;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#F4F6FA", color="#5B6B8C"];
+  edge [fontname="Helvetica", fontsize=9, color="#5B6B8C"];
+  silver [label="Silver (point-in-time:\nevent_time <= as_of)", fillcolor="#E4E4E4"];
+  tr [label="ONE transforms.py\n(shared by both paths)", fillcolor="#E3EEFB"];
+  reg [label="feature_registry.yaml\n17 features: formula, sources,\nowner, fairness scope, leakage note\n(validated every run)", fillcolor="#FFF2B8"];
+  off [label="Offline store\nDuckDB / CSV"]; on [label="Online store\nSQLite (OLTP)"];
+  chk [label="Checks every run\noffline = online = recompute\nleakage code scan + as_of cut-off\ncounterfactual + matched-pair parity\nFAIL => run stops before any plan", fillcolor="#F9D6D5", color="#B23B3B"];
+  gap [label="Gap = max(0, required - current)\nseverity = gap x importance\nresume claims capped at level 2"];
+  ret [label="Retrieval (vector index)\ntop 5, sim >= 0.20\n+ prerequisite closure\n+ topological order", fillcolor="#DDEFD6"];
+  sch [label="Capacity scheduler\nday-level burn-down in minutes\nleave = 0, HIGH-load window = 3 h/wk\ncheckpoint = +2 working days"];
+  rub [label="Rubric per module\ntask, 3-5 criteria, pass rule\n(mean >= 3.5, none < 3), named reviewer"];
+  plan [label="Plan v1\nPENDING_HUMAN_REVIEW", fillcolor="#D9F0E9"];
+  evt [label="Schedule event (idempotent)\nleave | release crunch | PoC load\nPoC deadline shift | travel", fillcolor="#FFE3C2"];
+  rec [label="Forward-only recalculation\nfinished modules frozen\nnothing moves earlier\ndependants after prereq checkpoint", fillcolor="#FFE3C2"];
+  diff [label="Plan v(n+1) + versioned timeline diff\nrollback = new version copying an old one", fillcolor="#D9F0E9"];
+  silver -> tr; reg -> tr [style=dashed]; tr -> off; tr -> on; off -> chk; on -> chk;
+  chk -> gap [label="pass"]; gap -> ret; ret -> sch; ret -> rub; sch -> plan; rub -> plan;
+  evt -> rec; plan -> rec; rec -> diff;
+}

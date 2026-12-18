@@ -1,0 +1,7 @@
+employee_id,source,skill_id,rating,polarity,comment,event_time
+EMP-002,PROJECT,SKILL-019,4,STRENGTH,"Project Atlas (delivered, 9 months): redesigned and owns the ingestion layer.",2026-10-31
+EMP-002,PROJECT,SKILL-001,4,STRENGTH,Project Atlas: reviewer of record for Python quality on a team of 6.,2026-10-31
+EMP-002,PROJECT,SKILL-017,3,STRENGTH,Project Atlas: first responder on three production incidents.,2026-10-31
+EMP-002,PROJECT,SKILL-012,2,GAP,Project Atlas: planned own tasks; milestones were set by the lead.,2026-10-31
+EMP-002,PROJECT,SKILL-014,2,GAP,Project Atlas: no direct reports or sub-team led.,2026-10-31
+EMP-002,PROJECT,SKILL-016,1,GAP,Project Atlas: no budget ownership.,2026-10-31

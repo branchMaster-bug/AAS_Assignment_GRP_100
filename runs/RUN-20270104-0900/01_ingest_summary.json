@@ -1,16 +1,16 @@
 {
-  "bytes_ingested": 27785,
+  "bytes_ingested": 28485,
   "files_by_category": {
     "adhoc": 3,
     "catalogues": 5,
     "fairness": 1,
     "labels": 1,
-    "profiles": 11,
+    "profiles": 12,
     "schedule": 4
   },
-  "files_ingested": 25,
+  "files_ingested": 26,
   "labels_rows_routed_to_labels_store": 3,
-  "manifest_sha256": "74f1dcce846ae44f2c319938a58e863133ec199cad2444f8d93475ba4affb72d",
+  "manifest_sha256": "8ff37ff467c117dc003fc2337aa3a3378281116ad58450725fedb59fc417e39b",
   "records_by_doc_type": {
     "appraisal": 3,
     "catalogue_skills": 1,
@@ -22,6 +22,7 @@
     "module": 19,
     "poc_brief": 1,
     "profile": 4,
+    "project_history": 1,
     "resume": 4,
     "rubric": 4,
     "schedule": 4,
@@ -29,7 +30,7 @@
     "transcript": 1,
     "week1_note": 1
   },
-  "records_total": 57,
+  "records_total": 58,
   "retries": [
     {
       "attempt": 1,

@@ -1,0 +1,24 @@
+digraph G {
+  rankdir=TB; fontname="Helvetica"; nodesep=0.25; ranksep=0.35; pad=0.3;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#F4F6FA", color="#5B6B8C"];
+  edge [fontname="Helvetica", fontsize=9, color="#5B6B8C"];
+  subgraph cluster_run { label="orchestrate/run_pipeline.py (fail-fast, 3 retries on transient I/O)"; fontname="Helvetica-Bold"; style=rounded; color="#2E7D6B";
+    a [label="ingest"]; b [label="gates"]; c [label="storage"]; d [label="features"]; e [label="plans"]; f [label="schedule\nlistener"]; g [label="evidence\nmetrics, drift, retention"];
+    a -> b -> c -> d -> e -> f -> g;
+  }
+  man [label="07_manifest.json\ndataset, config, rules, code versions\nSHA-256 per artefact; plan versions", fillcolor="#FFF2B8"];
+  logs [label="pipeline.log (stage logs)\naudit.log (hash + purpose per record)", fillcolor="#FFF2B8"];
+  g -> man; g -> logs;
+  subgraph cluster_drift { label="Drift and continual-learning triggers (06_drift_report.json)"; fontname="Helvetica-Bold"; style=rounded; color="#B8860B"; bgcolor="#FFF8E7";
+    t1 [label="T1 JD drift  (change >= 0.20)\nAUTO: re-gate + re-plan employees on that JD"];
+    t2 [label="T2 New stack (target level-0 skill)\nL&D: check catalogue coverage"];
+    t3 [label="T3 Recurring slip (>= 2 work-load events)\nManager: recalibrate baseline hours"];
+    t4 [label="T4 Data quality (quarantine rate >= 0.15)\nHR admin: fix source feed"];
+    t5 [label="T5 Model readiness (>= 30 labelled outcomes)\nL&D: backtest, shadow mode, parity gate, human approval"];
+  }
+  g -> t1; g -> t2; g -> t3; g -> t4; g -> t5;
+  t1 -> t2 -> t3 -> t4 -> t5 [style=invis];
+  t1 -> a [label="--mode drift\n(on-demand per employee)", style=dashed];
+  af [label="Airflow DAG mapping\norchestrate/airflow_dag.py\n(not executed here)", style=dashed];
+  a -> af [style=invis];
+}
