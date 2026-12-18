@@ -1,18 +1,18 @@
 {
   "event_latency_ms": {
-    "EVT-001": 51,
-    "EVT-002": 59,
-    "EVT-003": 55,
-    "EVT-004": 43,
-    "EVT-005": 50
+    "EVT-001": 88,
+    "EVT-002": 92,
+    "EVT-003": 90,
+    "EVT-004": 77,
+    "EVT-005": 104
   },
   "stage_ms": {
-    "evidence": 113,
-    "features": 330,
-    "gates": 240,
-    "ingest": 85,
-    "plans": 170,
-    "schedule": 267,
-    "storage": 445
+    "evidence": 244,
+    "features": 774,
+    "gates": 508,
+    "ingest": 139,
+    "plans": 338,
+    "schedule": 464,
+    "storage": 1022
   }
 }

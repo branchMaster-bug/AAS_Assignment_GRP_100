@@ -20,7 +20,7 @@ The brief leaves tools open but asks for each choice to be documented and justif
 | Event intake | JSON-lines events + idempotent listener | `s5_schedule/listener.py` | easy to replay and test; event IDs make re-delivery harmless | Kafka or Azure Event Grid topics per HR signal |
 | Plan and rubric generation | rules + retrieval; no LLM in the scored path | `s4_plan/` | reproducible results and a plain explanation for every module; nothing generated is unverifiable | an LLM to draft rubric wording, with versioned prompts and human review |
 | Logging and audit | JSON-lines logger + append-only audit log with content hashes | `common/logging.py` | machine-readable lineage; every line states its purpose (DPDP) | a central log platform with retention policies |
-| Testing | pytest 9.2 (118 tests) | `tests/` | unit, regression and end-to-end checks, including reproducibility and marking-trap sweeps | the same suite in CI on every pull request |
+| Testing | pytest 9.2 (120 tests) | `tests/` | unit, regression and end-to-end checks, including reproducibility and marking-trap sweeps | the same suite in CI on every pull request |
 
 ## Trade-offs we accepted
 

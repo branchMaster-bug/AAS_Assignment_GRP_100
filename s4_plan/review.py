@@ -14,7 +14,9 @@ import json
 from common import oltp
 from common.contracts import StageError
 from common.logging import get_logger
-from common.util import sha256_obj, write_json
+from common.util import sha256_obj, write_json, pseudonymise
+from common.stores import bronze_dir
+from s2_quality.pii import mask_text, load_name_lexicon
 from s4_plan.rubric import evaluate
 
 PLAN_DECISIONS = ("SIGNED_OFF", "CHANGES_REQUESTED")
@@ -62,6 +64,10 @@ def record_review(employee_id: str, role: str, run_id: str, cfg: dict, decision:
             con.close()
             raise StageError("plan sign-off is for %s, not %s" % (" or ".join(PLAN_REVIEWER_ROLES), role))
         result = ""
+    # Mask sensitive information before storing reviewer notes
+    names = load_name_lexicon(bronze_dir(cfg) / "raw" / "hr" / "people.csv")
+    note, _ = mask_text(note, names)
+    note = pseudonymise(note, cfg)
     at = lg.clock.stamp()
     con.execute("INSERT INTO reviews VALUES(?,?,?,?,?,?,?,?,?)",
                 (plan_id, v, module_id, role, decision, json.dumps(list(scores or [])), result, note, at))

@@ -102,8 +102,8 @@ def run_batch(cfg: dict, with_events: bool = True, run_id: str | None = None, re
         status, failed, err = "FAILED", (planned[len(done)] if len(done) < len(planned) else "unknown"), "%s: %s" % (type(exc).__name__, exc)
         lg.log("orchestrate", "ERROR", "run_failed", failed, err)
     write_json(run_dir / "timing.json", timings)
-    man = build_manifest(rid, cfg, run_dir, "batch", status, done, failed, err)
     lg.log("orchestrate", "INFO", "run_end", rid, "status=%s" % status)
+    man = build_manifest(rid, cfg, run_dir, "batch", status, done, failed, err)
     return {"run_id": rid, "status": status, "failed_stage": failed, "error": err, "manifest": man, "run_dir": run_dir}
 
 

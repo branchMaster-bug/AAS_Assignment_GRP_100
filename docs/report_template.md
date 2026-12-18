@@ -143,5 +143,5 @@ uv run python -m orchestrate.doctor
 uv run python -m orchestrate.run_pipeline          # batch, writes runs/RUN-20270104-0900/
 uv run python -m orchestrate.run_pipeline --mode drift
 uv run python -m orchestrate.run_pipeline --mode retention --as-of 2027-06-01
-uv run pytest                                       # 118 tests
+uv run pytest                                       # 120 tests
 ```
