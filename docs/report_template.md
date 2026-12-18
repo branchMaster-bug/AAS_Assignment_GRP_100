@@ -131,9 +131,9 @@ Only re-gating and re-planning run automatically (`--mode drift`); anything that
 - Skill lift is demonstrated on one employee (n = 1); it shows the measurement works, not a statistical result.
 - The default retrieval is TF-IDF. The LSA backend is available but on this 29-document corpus it is not clearly better (for the query "learn how to run containers and cluster orchestration" TF-IDF ranked Apache Spark Performance Tuning first and LSA ranked Data Pipeline Foundations first; neither is clearly right), and its scores need their own similarity cut-off before it could become the default. A neural encoder or managed vector database is not installed or tested.
 - The Airflow DAG is a reviewed mapping, not a tested one.
-- DPDP section numbers need verification against the gazette text; notice text, consent records, a grievance contact and Silver erasure are design items, not code.
+- DPDP citations were checked against the Gazette text of the Act and the Rules (G.S.R. 846(E)); the 90-day Bronze and 30-day quarantine retention periods are below the one-year minimum in Rules 6(1)(e) and 8(3) and need review. Notice text, consent records, a grievance contact and Silver erasure are design items, not code.
 - Names that are not in `people.csv` (vendors, clients) are not masked; that needs NER.
-- The frozen run in the repository was produced with DuckDB and Parquet; the numbers in this report were re-generated with the CSV/SQLite fallbacks and are identical apart from engine names.
+- The frozen run in the repository and the numbers in this report were both produced with DuckDB and Parquet (no CSV/SQLite fallback).
 
 # 8. Reproducing the results
 

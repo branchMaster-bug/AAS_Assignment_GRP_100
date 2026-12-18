@@ -1,24 +1,24 @@
 # === s2_quality --- Owner: C --- contract v1 ===
 # DPDP (India, Digital Personal Data Protection Act 2023, with the DPDP Rules 2025 notified 13-14 Nov 2025) control table.
-# `act_reference` cites sections and rules at the level this prototype relies on (cross-checked against published
-# summaries, not the gazette text: verify before submission; sub-clause letters are deliberately not cited). Most substantive duties commence 13 May 2027
-# under the Rules' phased timetable, after the simulated date. Retention periods are design assumptions, not legal
+# `act_reference` cites sections and rules checked against the Gazette text of the Act (No. 22 of 2023, 11 Aug 2023) and of
+# the Rules (G.S.R. 846(E), 13 Nov 2025); the corrigendum G.S.R. 892(E) was not re-read. Rules 3 and 5 to 16 commence eighteen
+# months after publication (May 2027, Rule 1(4)), after the simulated date. Retention periods are design assumptions, not legal
 # advice. `enforcement`: code = enforced and tested here; design = documented control, not enforced by this prototype.
 controls:
   - principle: Lawful basis and notice
-    act_reference: "s.4, s.5 (notice), s.6 (consent), s.7 (certain legitimate uses, incl. purposes of employment)"
+    act_reference: "s.4(1), s.7(i) (purposes of employment); s.5 (notice), s.6 (consent) and Rule 3 (notice contents) where consent is the basis"
     control: Employee data is processed for the stated L&D purposes under the employment legitimate use; the employee is told what is processed and why (notice), and consent is used where a purpose falls outside employment (for example optional PoC feedback). Every audit.log line carries a `purpose` (ld_development_plan, ld_schedule_recalculation, ld_evaluation_and_sign_off).
     where: audit.log; docs/REPORT.md section 3
     evidence: 01_ingest_summary.json, audit.log
     enforcement: code (purpose tag); design (notice text, consent record)
   - principle: Purpose limitation
-    act_reference: "s.4, s.6(1)"
+    act_reference: "s.4(1), s.6(1), s.7(i)"
     control: Outcome data (post-training scores, promotion and PoC results) sits in a separate labels store that feature code cannot open; leave, shift and travel data are used for timelines only.
     where: common/stores.py open_labels; s3_features/feature_registry.yaml fairness_scope
     evidence: 03_leakage_check.json, 03_fairness_check.json
     enforcement: code
   - principle: Data minimisation
-    act_reference: "s.5, s.6(1) (only data necessary for the purpose)"
+    act_reference: "s.6(1) (consent limited to data necessary for the specified purpose); Rule 6(1)(a) (masking, tokens)"
     control: Names, contact details, date of birth, address and government IDs are replaced by tokens before Silver. Outside Bronze and the OLTP identity map an employee appears only as a salted hash; this covers Silver (including source file paths), quarantine file names and contents, run outputs and logs.
     where: s2_quality/pii.py; common/util.py employee_key, pseudonymise
     evidence: 02_quarantine_report.csv (no raw values); tests/test_hardening.py
@@ -30,37 +30,37 @@ controls:
     evidence: 02_gate_results.csv, 02_quarantine_report.csv
     enforcement: code
   - principle: Reasonable security safeguards
-    act_reference: "s.8(5), Rule 6"
+    act_reference: "s.8(4), s.8(5), Rule 6(1)"
     control: Role-based access (default deny), masking in every log and report, salted hashing of IDs outside the OLTP store, append-only audit log with a content hash per record, pickle-free vector index. Production adds encryption at rest and in transit, access logs retained for a year and backups.
     where: s2_quality/rbac.py; common/logging.py audit(); s1_ingest/vector.py
     evidence: 02_rbac_matrix.csv, audit.log
     enforcement: code (RBAC, masking, audit); design (encryption, backups)
   - principle: Personal data breach intimation
-    act_reference: "s.8(6), Rule 7"
+    act_reference: "s.8(6), Rule 7 (employees without delay; the Board within 72 hours, Rule 7(2)(b))"
     control: Runbook, not code. The audit log and the Bronze manifest (SHA-256 per object) identify what was held and for whom; hr_admin informs the Data Protection Board and each affected employee within the Rules' timelines.
     where: docs/REPORT.md section 3
     evidence: audit.log, storage/bronze/manifest.jsonl
     enforcement: design
   - principle: Storage limitation and erasure
-    act_reference: "s.8(7), s.12(3), Rule 8"
-    control: Bronze raw copies 90 days, quarantined records 30 days, Silver and features 12 months, plans and audit log for the employment record. A retention report runs in every batch and `--mode retention --apply` deletes due Bronze raw and quarantine files with an audit line each. Silver Parquet is immutable, so due Silver rows are reported for a rebuild.
+    act_reference: "s.8(7), s.8(8), s.12(3), Rule 6(1)(e), Rule 8(3) (Rule 8(1) and the Third Schedule do not cover employers)"
+    control: Bronze raw copies 90 days, quarantined records 30 days, Silver and features 12 months, plans and audit log for the employment record. A retention report runs in every batch and `--mode retention --apply` deletes due Bronze raw and quarantine files with an audit line each. Silver Parquet is immutable, so due Silver rows are reported for a rebuild. Open issue - Rule 6(1)(e) and Rule 8(3) require personal data and processing logs to be kept for at least one year, so the 90-day Bronze and 30-day quarantine periods must be reviewed before those rules commence.
     where: s2_quality/retention.py; config.yaml retention
     evidence: 06_retention_report.csv; tests/test_hardening.py
     enforcement: code (report, purge of Bronze and quarantine); design (Silver rebuild)
   - principle: Rights of the data principal (access, correction, erasure, grievance, nomination)
-    act_reference: "s.11, s.12, s.13, s.14"
+    act_reference: "s.11, s.12 (these attach to consent-based processing, incl. s.7(a); offered here for s.7(i) processing as good practice), s.13, s.14, s.8(9), Rules 9 and 14 (grievance response within 90 days)"
     control: The OLTP identity map is the only place that links a hashed key to an employee ID, so one employee's data can be located across Bronze, Silver, features and plans. Employees may view their own plan, gaps and appraisal comments (RBAC `employee`); correction is made at the source record and re-planned on demand; erasure needs a Silver rebuild. A named grievance contact is a design item.
     where: s1_ingest/storage.py identity_map; s2_quality/rbac_matrix.yaml
     evidence: 02_rbac_matrix.csv
     enforcement: code (access, locate); design (grievance contact, nomination)
   - principle: Human oversight in decisions affecting employees
-    act_reference: "s.8(3), s.8(10) (grievance redressal)"
+    act_reference: "s.8(3), s.8(10) (grievance redressal), s.13"
     control: Every plan is PENDING_HUMAN_REVIEW; the system recommends and drafts, a named reviewer role decides, and conflicting feedback is routed to human review.
     where: common/contracts.py APPROVAL_PENDING; gate G05; s4_plan/review.py
     evidence: 04_plan_CASE-*.md; 09_reviews_*.json
     enforcement: code
   - principle: Cross-border transfer and processors
-    act_reference: "s.8(2), s.16"
+    act_reference: "s.8(2), s.16, Rule 6(1)(f) (processor contract), Rule 15"
     control: All stores are local to the deployment region; any processor (cloud, LLM or embedding API) is engaged under a contract that binds it to the same safeguards, and no personal data is sent to an external model in this prototype (retrieval is local).
     where: docs/TOOLS.md
     evidence: none (no external calls)

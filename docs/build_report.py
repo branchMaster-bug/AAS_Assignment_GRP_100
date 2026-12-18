@@ -112,7 +112,11 @@ def main() -> None:
     html = DOCS / "_report.html"
     subprocess.run(["pandoc", str(DOCS / "REPORT.md"), "-f", "markdown+pipe_tables", "-s", "--toc", "--toc-depth=2",
                     "--embed-resources", "--resource-path", str(DOCS), "-c", str(css), "-o", str(html)], check=True)
-    chrome = shutil.which("google-chrome") or shutil.which("chromium")
+    win = [r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+           r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"]
+    chrome = (shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chrome")
+              or next((p for p in win if Path(p).exists()), None))
+    assert chrome, "no headless Chrome / Chromium / Edge found"
     out = DOCS / "Architecture_and_Pipeline_Report.pdf"
     subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
                     "--print-to-pdf=" + str(out), html.as_uri()], check=True, capture_output=True)
